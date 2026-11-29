@@ -332,12 +332,14 @@
       "group": "D",
       "round": 2,
       "week": 8,
-      "home": "Raiders",
-      "away": "Huskies",
+      "home": "Huskies",
+      "away": "Raiders",
       "date": "",
       "slot": "Group GOTW",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 42,
+      "awayScore": 34,
+      "ot": true,
+      "otCount": 2
     },
     {
       "id": "GRPD04",
