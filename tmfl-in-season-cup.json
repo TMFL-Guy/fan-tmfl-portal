@@ -71,7 +71,7 @@
       "home": "Jaguars",
       "away": "Texans",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": 24,
       "awayScore": 22,
       "ot": true,
@@ -270,7 +270,7 @@
       "home": "Bengals",
       "away": "Panthers",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -322,7 +322,7 @@
       "home": "Seahawks",
       "away": "Raiders",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -374,7 +374,7 @@
       "home": "Raiders",
       "away": "Buccaneers",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -387,7 +387,7 @@
       "home": "Lions",
       "away": "Colts",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -413,7 +413,7 @@
       "home": "Jets",
       "away": "Colts",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -452,7 +452,7 @@
       "home": "Jets",
       "away": "Lions",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -478,7 +478,7 @@
       "home": "49ers",
       "away": "Bears",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -530,7 +530,7 @@
       "home": "Bears",
       "away": "Browns",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -569,7 +569,7 @@
       "home": "Chiefs",
       "away": "Vikings",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -595,7 +595,7 @@
       "home": "Packers",
       "away": "Vikings",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -634,7 +634,7 @@
       "home": "Giants",
       "away": "Eagles",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -660,7 +660,7 @@
       "home": "Giants",
       "away": "Titans",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -673,7 +673,7 @@
       "home": "Giants",
       "away": "Dolphins",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -802,9 +802,10 @@
       "away": "Sentinels",
       "home": "Texans",
       "date": "",
-      "slot": "",
+      "slot": "Group GOTW",
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "week": 8
     },
     {
       "id": "GRPA08",
@@ -862,9 +863,10 @@
       "away": "Bengals",
       "home": "Brahmas",
       "date": "",
-      "slot": "",
+      "slot": "Group GOTW",
       "homeScore": null,
-      "awayScore": null
+      "awayScore": null,
+      "week": 9
     },
     {
       "id": "GRPC09",
