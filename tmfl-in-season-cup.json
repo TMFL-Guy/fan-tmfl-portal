@@ -296,7 +296,7 @@
       "home": "Rams",
       "away": "Bengals",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -332,8 +332,8 @@
       "group": "D",
       "round": 2,
       "week": 8,
-      "home": "Chargers",
-      "away": "Raiders",
+      "home": "Raiders",
+      "away": "Huskies",
       "date": "",
       "slot": "Group GOTW",
       "homeScore": null,
@@ -774,8 +774,8 @@
       "group": "D",
       "round": 5,
       "week": 10,
-      "home": "Raiders",
-      "away": "Huskies",
+      "home": "Chargers",
+      "away": "Raiders",
       "date": "",
       "slot": "Group GOTW",
       "homeScore": null,
@@ -805,7 +805,7 @@
       "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null,
-      "week": 8
+      "week": 9
     },
     {
       "id": "GRPA08",
@@ -866,7 +866,7 @@
       "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null,
-      "week": 9
+      "week": 10
     },
     {
       "id": "GRPC09",
