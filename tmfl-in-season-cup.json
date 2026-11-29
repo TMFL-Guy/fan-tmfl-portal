@@ -71,7 +71,7 @@
       "home": "Jaguars",
       "away": "Texans",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": 24,
       "awayScore": 22,
       "ot": true,
@@ -138,7 +138,7 @@
       "home": "Cowboys",
       "away": "Jaguars",
       "date": "",
-      "slot": "Group GOTW",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -179,7 +179,7 @@
       "home": "Falcons",
       "away": "Broncos",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -335,7 +335,7 @@
       "home": "Chargers",
       "away": "Raiders",
       "date": "",
-      "slot": "",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -361,7 +361,7 @@
       "home": "Seahawks",
       "away": "Chargers",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -400,7 +400,7 @@
       "home": "Patriots",
       "away": "Jets",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -413,7 +413,7 @@
       "home": "Jets",
       "away": "Colts",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -439,7 +439,7 @@
       "home": "Patriots",
       "away": "Colts",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -478,7 +478,7 @@
       "home": "49ers",
       "away": "Bears",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -517,7 +517,7 @@
       "home": "49ers",
       "away": "Ravens",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -569,7 +569,7 @@
       "home": "Chiefs",
       "away": "Vikings",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -595,7 +595,7 @@
       "home": "Packers",
       "away": "Vikings",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -621,7 +621,7 @@
       "home": "Titans",
       "away": "Dolphins",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -647,7 +647,7 @@
       "home": "Eagles",
       "away": "Dolphins",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -673,7 +673,7 @@
       "home": "Giants",
       "away": "Dolphins",
       "date": "",
-      "slot": "Not Aired",
+      "slot": "Group GOTW",
       "homeScore": null,
       "awayScore": null
     },
@@ -699,7 +699,7 @@
       "home": "Falcons",
       "away": "Argonauts",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -712,7 +712,7 @@
       "home": "Argonauts",
       "away": "Bills",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -738,7 +738,7 @@
       "home": "Argonauts",
       "away": "Cardinals",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -751,7 +751,7 @@
       "home": "Chargers",
       "away": "Huskies",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -764,7 +764,7 @@
       "home": "Huskies",
       "away": "Buccaneers",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -790,7 +790,7 @@
       "home": "Huskies",
       "away": "Seahawks",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -815,7 +815,7 @@
       "away": "Jaguars",
       "home": "Sentinels",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -827,7 +827,7 @@
       "away": "Sentinels",
       "home": "Cowboys",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -839,7 +839,7 @@
       "away": "Commanders",
       "home": "Sentinels",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -851,7 +851,7 @@
       "away": "Brahmas",
       "home": "Saints",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -876,7 +876,7 @@
       "away": "Brahmas",
       "home": "Rams",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     },
@@ -888,7 +888,7 @@
       "away": "Panthers",
       "home": "Brahmas",
       "date": "",
-      "slot": "",
+      "slot": "Not Aired",
       "homeScore": null,
       "awayScore": null
     }
