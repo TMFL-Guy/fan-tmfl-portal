@@ -1655,8 +1655,15 @@ async function tmflLoadPublishedResults(){
    if(!Number.isFinite(a)||!Number.isFinite(h)||a<0||h<0)continue;
    valid[id]={a,h,ot:!!result.ot};
   }
-  official=valid;
-  render();
+  // Avoid repainting the entire Fan Portal on every 60-second poll when
+  // the commissioner has not published any score changes.
+  const current=official||{};
+  const changed=Object.keys(valid).length!==Object.keys(current).length||
+   Object.entries(valid).some(([id,result])=>{
+    const previous=current[id];
+    return !previous||Number(previous.a)!==result.a||Number(previous.h)!==result.h||!!previous.ot!==result.ot;
+   });
+  if(changed){official=valid;render();}
  }catch(error){console.warn('TMFL published results:',error)}
 }
 const tmflInitialResults=tmflLoadPublishedResults();
