@@ -594,7 +594,12 @@ const tmflCupSlotLabel=v=>({'CUP-GOTW':'Group GOTW','CUP-PT':'Primetime','CUP-SA
 let tmflCupJumpSelection='group-A';
 function tmflCupJumpToSelected(){
  const select=document.getElementById('tmfl-cup-jump-select');
- if(select){tmflCupJumpSelection=select.value;render();}
+ if(!select)return;
+ tmflCupJumpSelection=select.value;
+ // Refresh only the Cup view; rebuilding the entire portal on every selection
+ // needlessly reruns global navigation and view setup.
+ const app=document.getElementById('app');
+ if(app&&tab==='in-season-cup')app.innerHTML=tmflCupView();
 }
 function tmflCupView(){
  if(!tmflCupLoaded){tmflLoadCup();return '<section class="panel"><h2>TMFL In-Season Cup</h2><p>Checking Cup schedule…</p></section>'}
