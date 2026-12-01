@@ -26,6 +26,15 @@
       "message": "Hello TMFL Fans! Due to travel conflicts, there will be a league-wide bye week beginning on Wednesday, November 11, 2026, lasting until Tuesday, November 17, 2026. Week 8 will begin on Thursday, November 19, 2026. \n\nThank you,\nTMFL Commissioner",
       "date": "2026-11-08",
       "published": true
+    },
+    {
+      "id": "cms-1796106714912-9477r8",
+      "title": "TMFL COMMISSIONER PORTAL — MAJOR SYSTEM OUTAGE & RESTORATION",
+      "team": "",
+      "type": "Announcement",
+      "message": "🚨 TMFL COMMISSIONER PORTAL — MAJOR SYSTEM OUTAGE & RESTORATION\n\nAt approximately 8:30 PM tonight, the TMFL Commissioner Portal suffered a major system-wide crash.\n\nThis was not an isolated glitch or a problem with one editor. The outage affected the entire portal. Navigation was completely disrupted, dropdowns became unresponsive, and the Commissioner was effectively locked out of the system.\n\nDuring the outage, virtually no normal portal operations could be performed. The Commissioner could not move between sections, access league management tools, or carry out routine administrative work.\n\nAs a direct result, nothing could be published to the TMFL Fan Portal during the outage. League updates, results, announcements, and other portal content could not be pushed through the Commissioner Portal while the system was down.\n\nAfter extensive troubleshooting, the underlying JavaScript issue was identified and repaired. The system has now been restored, and the Official Results week selector is functioning again.\n\nWe apologize for the major disruption and thank our fans for their patience while the Commissioner Portal was brought back online.\n\nThe outage is over. TMFL operations and Fan Portal publishing have resumed.\n\n— TMFL Commissioner’s Office",
+      "date": "2026-11-30",
+      "published": true
     }
   ]
 }
