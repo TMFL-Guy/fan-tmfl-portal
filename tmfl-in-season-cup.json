@@ -12,8 +12,7 @@
       "Texans",
       "Jaguars",
       "Cowboys",
-      "Commanders",
-      "Sentinels"
+      "Commanders"
     ],
     "B": [
       "Falcons",
@@ -26,8 +25,7 @@
       "Saints",
       "Bengals",
       "Rams",
-      "Panthers",
-      "Brahmas"
+      "Panthers"
     ],
     "D": [
       "Chargers",
@@ -791,104 +789,6 @@
       "week": 10,
       "home": "Huskies",
       "away": "Seahawks",
-      "date": "",
-      "slot": "Not Aired",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "GRPA07",
-      "stage": "group",
-      "group": "A",
-      "round": 4,
-      "away": "Sentinels",
-      "home": "Texans",
-      "date": "",
-      "slot": "Group GOTW",
-      "homeScore": null,
-      "awayScore": null,
-      "week": 9
-    },
-    {
-      "id": "GRPA08",
-      "stage": "group",
-      "group": "A",
-      "round": 4,
-      "away": "Jaguars",
-      "home": "Sentinels",
-      "date": "",
-      "slot": "Not Aired",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "GRPA09",
-      "stage": "group",
-      "group": "A",
-      "round": 5,
-      "away": "Sentinels",
-      "home": "Cowboys",
-      "date": "",
-      "slot": "Not Aired",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "GRPA10",
-      "stage": "group",
-      "group": "A",
-      "round": 5,
-      "away": "Commanders",
-      "home": "Sentinels",
-      "date": "",
-      "slot": "Not Aired",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "GRPC07",
-      "stage": "group",
-      "group": "C",
-      "round": 4,
-      "away": "Brahmas",
-      "home": "Saints",
-      "date": "",
-      "slot": "Not Aired",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "GRPC08",
-      "stage": "group",
-      "group": "C",
-      "round": 4,
-      "away": "Bengals",
-      "home": "Brahmas",
-      "date": "",
-      "slot": "Group GOTW",
-      "homeScore": null,
-      "awayScore": null,
-      "week": 10
-    },
-    {
-      "id": "GRPC09",
-      "stage": "group",
-      "group": "C",
-      "round": 5,
-      "away": "Brahmas",
-      "home": "Rams",
-      "date": "",
-      "slot": "Not Aired",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "GRPC10",
-      "stage": "group",
-      "group": "C",
-      "round": 5,
-      "away": "Panthers",
-      "home": "Brahmas",
       "date": "",
       "slot": "Not Aired",
       "homeScore": null,
