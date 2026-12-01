@@ -540,7 +540,7 @@ let tmflDisciplineMode='IR';
 function tmflDisciplineView(){
  if(tmflDisciplineData===null){tmflLoadDiscipline();return '<section class="panel"><h2>IR &amp; Suspensions</h2><p>Loading official league updates…</p></section>'}
  const rows=tmflDisciplineData.filter(e=>e.published!==false);
- const isCleared=e=>/^(cleared|returned|lifted|reinstated|active)$/i.test(String(e.status||'').trim())||tmflEffectiveDisciplineStatus(e).status==='Lifted';
+ const isCleared=e=>/^(cleared|returned|lifted|reinstated)$/i.test(String(e.status||'').trim())||tmflEffectiveDisciplineStatus(e).status==='Lifted';
  const isSuspension=e=>['Suspension','SSPD'].includes(e.type);
  const archived=rows.filter(isCleared);
  const active=rows.filter(e=>!isCleared(e));
