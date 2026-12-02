@@ -179,7 +179,36 @@ const tmflDivRecord=t=>(tmflDivisionRecordCache||tmflDivisionRecords())[t]||{w:0
 const tmflDivPct=t=>winPct(tmflDivRecord(t));
 const tmflHomeAwayPct=x=>winPct(x);
 const tmflStreak=x=>x.streakCount?x.streakType+x.streakCount:'—';
-const compare=(a,b,r)=>winPct(r[b])-winPct(r[a])||tmflDivPct(b)-tmflDivPct(a)||r[b].pts-r[a].pts||r[b].ps-r[a].ps||r[a].pa-r[b].pa||(r[b].ps-r[b].pa)-(r[a].ps-r[a].pa)||tmflHomeAwayPct(r[b].home)-tmflHomeAwayPct(r[a].home)||tmflHomeAwayPct(r[b].away)-tmflHomeAwayPct(r[a].away)||a.localeCompare(b);
+function tmflCommonOpponentRecords(teamA,teamB){
+ const opponentsA=new Set(),opponentsB=new Set();
+ for(const g of SCHEDULE){
+  if(!officialResult(g))continue;
+  if(g.away===teamA)opponentsA.add(g.home);else if(g.home===teamA)opponentsA.add(g.away);
+  if(g.away===teamB)opponentsB.add(g.home);else if(g.home===teamB)opponentsB.add(g.away);
+ }
+ const common=[...opponentsA].filter(t=>opponentsB.has(t));
+ const out={[teamA]:{w:0,l:0,ties:0},[teamB]:{w:0,l:0,ties:0}};
+ for(const g of SCHEDULE){
+  const v=officialResult(g);if(!v)continue;
+  const opponent=g.away===teamA?g.home:g.home===teamA?g.away:null;
+  if(opponent&&common.includes(opponent)){
+   const won=g.away===teamA?v.a>v.h:v.h>v.a,tied=v.a===v.h;
+   if(tied)out[teamA].ties++;else if(won)out[teamA].w++;else out[teamA].l++;
+  }
+  const opponentB=g.away===teamB?g.home:g.home===teamB?g.away:null;
+  if(opponentB&&common.includes(opponentB)){
+   const won=g.away===teamB?v.a>v.h:v.h>v.a,tied=v.a===v.h;
+   if(tied)out[teamB].ties++;else if(won)out[teamB].w++;else out[teamB].l++;
+  }
+ }
+ return {common,out};
+}
+const compare=(a,b,r)=>{
+ const base=winPct(r[b])-winPct(r[a])||tmflDivPct(b)-tmflDivPct(a)||r[b].pts-r[a].pts||r[b].ps-r[a].ps||r[a].pa-r[b].pa||(r[b].ps-r[b].pa)-(r[a].ps-r[a].pa)||tmflHomeAwayPct(r[b].home)-tmflHomeAwayPct(r[a].home)||tmflHomeAwayPct(r[b].away)-tmflHomeAwayPct(r[a].away);
+ if(base)return base;
+ const common=tmflCommonOpponentRecords(a,b).out;
+ return winPct(common[b])-winPct(common[a])||a.localeCompare(b);
+};
 function seeds(r){let o={};for(const c of ['AFC','NFC']){let winners=Object.entries(DIVS).filter(([d])=>d.startsWith(c)).map(([,ts])=>[...ts].sort((a,b)=>compare(a,b,r))[0]).sort((a,b)=>compare(a,b,r));let wc=TEAMS.filter(t=>conf(t)===c&&!winners.includes(t)).sort((a,b)=>compare(a,b,r)).slice(0,3);o[c]=[...winners,...wc]}return o}
 const fmt=v=>v===null?'—':String(v);
 
@@ -1033,10 +1062,11 @@ function favoriteTeamDetailView(){
 const tmflWinLabel=(g,v,t)=>!v?'Pending':v.a===v.h?'Tie':(v.a>v.h?g.away:g.home)===t?'Win':'Loss';
 function headToHeadView(){
  const a=TEAMS.includes(window.tmflCompareA)?window.tmflCompareA:'Broncos',b=TEAMS.includes(window.tmflCompareB)?window.tmflCompareB:'Chiefs',r=officialRecords();
+ const common=tmflCommonOpponentRecords(a,b),commonRecord=x=>common.out[x].w+'-'+common.out[x].l+'-'+common.out[x].ties;
  const picker=(team,key)=>'<select aria-label="'+key+' team" onchange="window.tmflCompare'+key+'=this.value;render()">'+TEAMS.slice().sort().map(t=>'<option '+(t===team?'selected':'')+' value="'+esc(t)+'">'+esc(t)+'</option>').join('')+'</select>';
  const games=SCHEDULE.filter(g=>(g.away===a&&g.home===b)||(g.away===b&&g.home===a));
  const rows=[['Record',x=>x.w+'-'+x.l+'-'+x.ties],['TMFL points',x=>x.pts],['Win percentage',x=>(100*winPct(x)).toFixed(1)+'%'],['Points scored',x=>x.ps],['Points allowed',x=>x.pa],['Point differential',x=>x.ps-x.pa]];
- return '<div class="panel"><h2>Head-to-Head Comparison</h2><p class="muted">Compare two teams using official results only.</p><div class="row">'+picker(a,'A')+' <strong>vs.</strong> '+picker(b,'B')+'</div><div class="tmfl-fav-scroll"><table><thead><tr><th>Statistic</th><th>'+esc(a)+'</th><th>'+esc(b)+'</th></tr></thead><tbody>'+rows.map(([label,fn])=>'<tr><td>'+label+'</td><td>'+fn(r[a])+'</td><td>'+fn(r[b])+'</td></tr>').join('')+'</tbody></table></div><h3>Scheduled Meetings</h3>'+(games.length?games.map(g=>'<div class="mini-row">Week '+g.week+': '+esc(g.away)+' @ '+esc(g.home)+' · '+(officialResult(g)?scoreLine(g,officialResult(g)):'Not final')+'</div>').join(''):'<p class="muted">No regular-season meetings scheduled.</p>')+'</div>';
+ return '<div class="panel"><h2>Head-to-Head Comparison</h2><p class="muted">Compare two teams using official results only.</p><div class="row">'+picker(a,'A')+' <strong>vs.</strong> '+picker(b,'B')+'</div><div class="tmfl-fav-scroll"><table><thead><tr><th>Statistic</th><th>'+esc(a)+'</th><th>'+esc(b)+'</th></tr></thead><tbody>'+rows.map(([label,fn])=>'<tr><td>'+label+'</td><td>'+fn(r[a])+'</td><td>'+fn(r[b])+'</td></tr>').join('')+'<tr><td>Common-opponent record</td><td>'+commonRecord(a)+'</td><td>'+commonRecord(b)+'</td></tr></tbody></table></div><p class="muted">Common opponents: '+(common.common.length?common.common.map(esc).join(', '):'No common opponents with official results yet')+'. This is the final standings tiebreaker, after away winning percentage.</p><h3>Scheduled Meetings</h3>'+(games.length?games.map(g=>'<div class="mini-row">Week '+g.week+': '+esc(g.away)+' @ '+esc(g.home)+' · '+(officialResult(g)?scoreLine(g,officialResult(g)):'Not final')+'</div>').join(''):'<p class="muted">No regular-season meetings scheduled.</p>')+'</div>';
 }
 function predictionHistoryView(){
  const picks=bracket().games;
@@ -1345,7 +1375,7 @@ function standingsView(){
  const movement=(t,i,prior)=>{if(!prior)return '—';const delta=prior.get(t)-i;return delta>0?'<span style="color:#65e89a;font-weight:700">▲ '+delta+'</span>':delta<0?'<span style="color:#ff9ca5;font-weight:700">▼ '+Math.abs(delta)+'</span>':'—'};
  const modes=[['division','Divisions'],['conference','Conferences'],['overall','Overall League']];
  const controls=`<div class="row" role="group" aria-label="Standings view">${modes.map(([id,label])=>`<button class="${standingsMode===id?'active':''}" onclick="setStandingsMode('${id}')">${label}</button>`).join('')}</div>`;
- const table=(teams,numbered=false)=>{const prior=previousRanks(teams);return `<p class="muted" style="margin:8px 0">Scroll to view rest of table</p><div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:1180px"><thead><tr>${numbered?'<th>#</th>':''}<th>Team</th><th>Record</th><th>Win %</th><th>Div. Record</th><th>Pts</th><th>PS</th><th>PA</th><th>Diff</th><th>Home</th><th>Away</th><th>Streak</th><th>Move</th></tr></thead><tbody>${rank(teams).map((t,i)=>`<tr class="${s[conf(t)].includes(t)?'seeded':''}">${numbered?`<td>${i+1}</td>`:''}<td>${esc(t)}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td><td>${winPct(r[t]).toFixed(3)}</td><td>${tmflDivRecord(t).w}-${tmflDivRecord(t).l}-${tmflDivRecord(t).ties}</td><td>${r[t].pts}</td><td>${r[t].ps}</td><td>${r[t].pa}</td><td>${r[t].ps-r[t].pa}</td><td>${r[t].home.w}-${r[t].home.l}-${r[t].home.ties}</td><td>${r[t].away.w}-${r[t].away.l}-${r[t].away.ties}</td><td>${tmflStreak(r[t])}</td><td>${movement(t,i,prior)}</td></tr>`).join('')}</tbody></table></div>`};
+ const table=(teams,numbered=false)=>{const prior=previousRanks(teams);return `<p class="muted" style="margin:8px 0">Scroll to view rest of table</p><div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:1320px"><thead><tr><th>#</th><th>Team</th><th>Record</th><th>Win %</th><th>Pts</th><th>PS</th><th>PA</th><th>Diff</th><th>Div. Record</th><th>Home</th><th>Away</th><th>Streak</th><th>Move</th></tr></thead><tbody>${rank(teams).map((t,i)=>`<tr class="${s[conf(t)].includes(t)?'seeded':''}"><td>${i+1}</td><td>${esc(t)}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td><td>${winPct(r[t]).toFixed(3)}</td><td>${r[t].pts}</td><td>${r[t].ps}</td><td>${r[t].pa}</td><td>${r[t].ps-r[t].pa}</td><td>${tmflDivRecord(t).w}-${tmflDivRecord(t).l}-${tmflDivRecord(t).ties}</td><td>${r[t].home.w}-${r[t].home.l}-${r[t].home.ties}</td><td>${r[t].away.w}-${r[t].away.l}-${r[t].away.ties}</td><td>${tmflStreak(r[t])}</td><td>${movement(t,i,prior)}</td></tr>`).join('')}</tbody></table></div>`};
  const divisionWinners=new Set([...s.AFC.slice(0,4),...s.NFC.slice(0,4)]);
  let sections;
  if(standingsMode==='division')sections=Object.entries(DIVS).map(([name,ts])=>`<div class="panel"><h3>${name}</h3>${table(ts)}</div>`).join('');
