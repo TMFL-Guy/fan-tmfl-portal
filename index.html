@@ -1381,7 +1381,7 @@ function standingsView(){
  if(standingsMode==='division')sections=Object.entries(DIVS).map(([name,ts])=>`<div class="panel"><h3>${name}</h3>${table(ts)}</div>`).join('');
  else if(standingsMode==='conference')sections=['AFC','NFC'].map(c=>`<div class="panel"><h3>${c} Standings</h3>${table(TEAMS.filter(t=>conf(t)===c),true)}</div>`).join('');
  else sections=`<div class="panel"><h3>Overall TMFL Standings — All 32 Teams</h3>${table(TEAMS,true)}</div>`;
- return `<h2>Standings</h2><div class="panel">${controls}<p class="muted note">Ranked by winning percentage → division winning percentage → TMFL points → points scored → points allowed → point differential → home winning percentage → away winning percentage. Streak is displayed only and is not a tiebreaker. Highlighted teams currently occupy playoff positions. Predictions and official results both affect projections.</p></div><div class="tables">${sections}</div>`;
+ return `<h2>Standings</h2><div class="panel">${controls}<p class="muted note">Ranked by winning percentage → division winning percentage → TMFL points → points scored → points allowed → point differential → home winning percentage → away winning percentage → common-opponent winning percentage. Common-opponent records are not shown in this table. Streak is displayed only and is not a tiebreaker. Highlighted teams currently occupy playoff positions. Predictions and official results both affect projections.</p></div><div class="tables">${sections}</div>`;
 }
 // One canonical 32-team prediction, shared by division, conference and league views.
 // Initial order: AFC divisions first, followed by NFC divisions. Division adjustments
