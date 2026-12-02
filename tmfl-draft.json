@@ -93,7 +93,7 @@
     "year": "2026",
     "round": 3,
     "roundPick": 1,
-    "overall": 11,
+    "overall": "11",
     "team": "Argonauts",
     "player": "Damonte Coxie",
     "college": "Memphis"
@@ -102,10 +102,19 @@
     "year": "2026",
     "round": 3,
     "roundPick": 2,
-    "overall": 12,
+    "overall": "12",
     "team": "Huskies",
     "player": "Ja'Kobi Lane",
     "college": "USC",
     "number": "8"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "1",
+    "overall": "13",
+    "team": "Saints",
+    "player": "Drew Brees",
+    "college": "Purdue"
   }
 ]
