@@ -35,6 +35,15 @@
       "message": "At approximately 8:30 PM tonight, the TMFL Commissioner Portal suffered a major system-wide crash.\n\nThis was not an isolated glitch or a problem with one editor. The outage affected the entire portal. Navigation was completely disrupted, dropdowns became unresponsive, and the Commissioner was effectively locked out of the system.\n\nDuring the outage, virtually no normal portal operations could be performed. The Commissioner could not move between sections, access league management tools, or carry out routine administrative work.\n\nAs a direct result, nothing could be published to the TMFL Fan Portal during the outage. League updates, results, announcements, and other portal content could not be pushed through the Commissioner Portal while the system was down.\n\nAfter extensive troubleshooting, the underlying JavaScript issue was identified and repaired. The system has now been restored, and the Official Results week selector is functioning again.\n\nWe apologize for the major disruption and thank our fans for their patience while the Commissioner Portal was brought back online.\n\nThe outage is over. TMFL operations and Fan Portal publishing have resumed.\n\n— TMFL Commissioner’s Office",
       "date": "2026-11-30",
       "published": true
+    },
+    {
+      "id": "cms-1796256726722-ovtwev",
+      "title": "TMFL ANNOUNCEMENT: IN-SEASON CUP DISCONTINUED",
+      "team": "",
+      "type": "Breaking News",
+      "message": "After reviewing the league's direction, the TMFL In-Season Cup has officially been discontinued.\n\nThe decision will allow us to put our full focus back on the regular season and the rivalries, games, highlights, and coverage that make the TMFL what it is.\n\nAs part of this change, all In-Season Cup games, schedules, standings, brackets, replays, and highlights have been removed from the Fan Portal and Commissioner Portal.\n\nThe regular season will continue as normal. Thank you for following the TMFL as we move forward!",
+      "date": "2026-12-02",
+      "published": true
     }
   ]
 }
