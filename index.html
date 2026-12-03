@@ -1386,10 +1386,10 @@ function playoffPictureView(){
    const eligible=TEAMS.filter(t=>conf(t)===c);
    const winners=s[c].slice(0,4), wildcards=s[c].slice(4,7);
    const remaining=rank(eligible.filter(t=>!divisionWinners.has(t)&&!wildcards.includes(t)));
-   const positions=[...winners,...wildcards,...remaining].slice(0,13);
+   const positions=[...winners,...wildcards,...remaining].slice(0,16);
    return `<div class="panel"><h3>${c} Playoff Picture</h3><p class="muted">Seeds 1–4: division leaders • 5–7: wild cards • 8–13: In the Hunt</p><table><thead><tr><th>Seed</th><th>Team</th><th>Status</th><th>Pts</th><th>W-L-T</th></tr></thead><tbody>${positions.map((t,i)=>{const status=tmflPlayoffStatus(t,r);const current=i<7?(i<4?(i===0?'Division leader · Bye':'Division leader'):'Wild Card'):'In the Hunt';const label=status.key==='eliminated'||status.key==='clinched'?status.label:current;return `<tr class="${i<7?'seeded':''}"><td>${i+1}</td><td>${esc(t)}</td><td>${label}</td><td>${r[t].pts}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td></tr>`}).join('')}</tbody></table></div>`;
  };
- return `<h2>Playoff Picture — Top 13 per Conference</h2><p class="muted">Statuses update from official regular-season results. Clinched means a berth is mathematically secured. Eliminated means both the division-title and wild-card paths are closed; unresolved tiebreakers are treated as still possible. The tiebreaker order includes common-opponent record as the final step.</p><div class="tables">${picture('AFC')}${picture('NFC')}</div>`;
+ return `<h2>Playoff Picture — All 16 Teams per Conference</h2><p class="muted">Statuses update from official regular-season results. Clinched means a berth is mathematically secured. Eliminated means both the division-title and wild-card paths are closed; unresolved tiebreakers are treated as still possible. The tiebreaker order includes common-opponent record as the final step.</p><div class="tables">${picture('AFC')}${picture('NFC')}</div>`;
 }
 
 function playoffFinalsStatus(){
