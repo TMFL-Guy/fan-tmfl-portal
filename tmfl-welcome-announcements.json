@@ -11,18 +11,6 @@
       "college": "Purdue",
       "imageUrl": "https://tmfl-guy.github.io/fan-tmfl-portal/announcement-images/1796278176188-09f2cd92-f130-4687-8c76-25cd93737977.png",
       "published": true
-    },
-    {
-      "id": "cms-1796318552414-g3d84e",
-      "year": 2026,
-      "player": "Gene Upshaw",
-      "team": "Raiders",
-      "round": 4,
-      "pick": 2,
-      "overall": 14,
-      "college": "Texas A&M-Kingsville",
-      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796318475098-screenshot-2026-12-03-at-10-21-01-am.png",
-      "published": true
     }
   ]
 }
