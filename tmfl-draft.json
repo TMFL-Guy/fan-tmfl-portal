@@ -116,5 +116,14 @@
     "team": "Saints",
     "player": "Drew Brees",
     "college": "Purdue"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "2",
+    "overall": "14",
+    "team": "Raiders",
+    "player": "Gene Upshaw",
+    "college": "Texas A&M-Kingsville"
   }
 ]
