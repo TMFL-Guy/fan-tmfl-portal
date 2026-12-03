@@ -166,7 +166,7 @@ function tmflDivisionRecords(throughWeek=Infinity){
  for(const g of SCHEDULE){
   if(g.week>throughWeek)continue;
   if(tmflDivisionOf(g.away)!==tmflDivisionOf(g.home))continue;
-  const v=result(g);if(!v)continue;
+  const v=officialResult(g);if(!v)continue;
   const a=out[g.away],h=out[g.home];
   if(v.a>v.h){a.w++;h.l++}
   else if(v.h>v.a){h.w++;a.l++}
@@ -791,11 +791,10 @@ function tmflRegularScheduleView(){
 const officialResult=g=>normalize(g,official[g.id]);
 const officialGamesForWeek=w=>gamesByWeek(w).filter(g=>officialResult(g));
 const scoreLine=(g,v)=>`${esc(g.away)} ${v.a} – ${v.h} ${esc(g.home)}${v.ot?' (OT)':''}`;
-const officialRecords=()=>{
+const officialRecords=(throughWeek=Infinity)=>{
  const saved=bracket().games;
- // records() normally combines fan picks with official scores; temporarily provide
- // only official finals while calculating informational league standings.
- try {bracket().games={};return records()} finally {bracket().games=saved}
+ // Exclude fan predictions so informational records reflect published finals only.
+ try {bracket().games={};return records(throughWeek)} finally {bracket().games=saved}
 };
 const completedWeeks=()=>Array.from({length:18},(_,i)=>i+1).filter(w=>gamesByWeek(w).length>0&&gamesByWeek(w).every(g=>!!officialResult(g)));
 const latestCompletedWeek=()=>Math.max(0,...completedWeeks());
@@ -1261,10 +1260,10 @@ async function tmflLoadStandingsExtras(){
 const tmflInitialStandingsExtras=tmflLoadStandingsExtras();
 function standingsView(){
  tmflDivisionRecordCache=tmflDivisionRecords();
- const r=records(), s=seeds(r);
- const latestWeek=Math.max(0,...SCHEDULE.filter(g=>result(g)).map(g=>g.week));
+ const r=officialRecords(), s=seeds(r);
+ const latestWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>g.week));
  const priorWeek=latestWeek-1;
- const priorRecords=priorWeek>0?records(priorWeek):null;
+ const priorRecords=priorWeek>0?officialRecords(priorWeek):null;
  const currentDivisionCache=tmflDivisionRecordCache;
  const previousDivisionCache=priorRecords?tmflDivisionRecords(priorWeek):null;
  const rank=(teams)=>[...teams].sort((a,b)=>compare(a,b,r));
