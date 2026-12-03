@@ -64,5 +64,35 @@
     "gameId": "W09G01",
     "announceTeam": "Seahawks",
     "publishedAt": "2026-11-29"
+  },
+  {
+    "id": "hl-1795649421163",
+    "title": "Arizona Upsets Denver in 3OT to Win the Group B Week One Game of the Week 32-30",
+    "fileId": "1_2k7bvBlLdj9sXTn2rTMg57nIS8L5O7w",
+    "week": 8,
+    "competition": "cup",
+    "gameId": "",
+    "announceTeam": "Cardinals",
+    "publishedAt": "2026-11-25"
+  },
+  {
+    "id": "hl-1795650966067",
+    "title": "Carolina Wins on Walkoff Touchdown",
+    "fileId": "1xQzYjGelUKEBDKxWJI3T0w7nkYxDl6mA",
+    "week": 8,
+    "competition": "cup",
+    "gameId": "",
+    "announceTeam": "Panthers",
+    "publishedAt": "2026-11-25"
+  },
+  {
+    "id": "hl-1796271054890",
+    "title": "PIT Walks it Off with the Game Winning FG in OT for their First Win of the Season",
+    "fileId": "10Gsal_nAesQgDCeCiOUNPHqUPU7ugYf1",
+    "week": 9,
+    "competition": "regular",
+    "gameId": "W09G07",
+    "announceTeam": "",
+    "publishedAt": ""
   }
 ]
