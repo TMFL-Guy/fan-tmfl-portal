@@ -206,7 +206,7 @@ function tmflCommonOpponentRecords(teamA,teamB,officialOnly=false){
 const compare=(a,b,r)=>{
  const base=winPct(r[b])-winPct(r[a])||tmflDivPct(b)-tmflDivPct(a)||r[b].pts-r[a].pts||r[b].ps-r[a].ps||r[a].pa-r[b].pa||(r[b].ps-r[b].pa)-(r[a].ps-r[a].pa)||tmflHomeAwayPct(r[b].home)-tmflHomeAwayPct(r[a].home)||tmflHomeAwayPct(r[b].away)-tmflHomeAwayPct(r[a].away);
  if(base)return base;
- const common=tmflCommonOpponentRecords(a,b).out;
+ const common=tmflCommonOpponentRecords(a,b,true).out;
  return winPct(common[b])-winPct(common[a])||a.localeCompare(b);
 };
 function seeds(r){let o={};for(const c of ['AFC','NFC']){let winners=Object.entries(DIVS).filter(([d])=>d.startsWith(c)).map(([,ts])=>[...ts].sort((a,b)=>compare(a,b,r))[0]).sort((a,b)=>compare(a,b,r));let wc=TEAMS.filter(t=>conf(t)===c&&!winners.includes(t)).sort((a,b)=>compare(a,b,r)).slice(0,3);o[c]=[...winners,...wc]}return o}
@@ -1349,8 +1349,37 @@ function finalStandingsView(){
  const status=lock.locked?`<p class="warning"><strong>Predictions locked — Week ${lock.week} in progress (${lock.done}/${lock.total} official finals).</strong> Your picks remain visible. Editing unlocks when every scheduled Week ${lock.week} game has a final score.</p>`:'<p class="muted"><strong>Predictions unlocked.</strong> Editing will lock during any partially completed week.</p>';
  return `<h2>Final Standings Predictor</h2><div class="panel">${controls}${status}${accuracyHeading}<p class="muted note"><strong>Start with divisions, then conferences, then the league.</strong> The default league order places all 16 AFC teams first (1–16), then all 16 NFC teams (17–32). Changes in any view update the other views using one shared order. Within each view, arrows rearrange only the teams in that group. Green means the predicted position matches the current official position; red means it differs. ↑ means the team is officially ranked higher than predicted, ↓ means lower, with the number of places shown. ${latestOfficialWeek?'Accuracy uses the latest fully completed week and remains provisional until Week 18 is complete.':'Accuracy appears after every scheduled game in a week has an official final.'} Your prediction is saved to <strong>${esc(state.current)}</strong>.</p><button onclick="clearFinalStandings()" ${lock.locked?'disabled':''}>Reset All Standings Predictions</button></div><div class="tables">${sections}</div>`;
 }
+function tmflPlayoffStatus(team,r){
+ const conference=conf(team),division=tmflDivisionOf(team);
+ const remainingByTeam=Object.fromEntries(TEAMS.map(t=>[t,0]));
+ for(const g of SCHEDULE)if(!officialResult(g)){remainingByTeam[g.away]++;remainingByTeam[g.home]++;}
+ const left=remainingByTeam[team]||0;
+ const minimum=t=>({w:r[t].w,l:r[t].l+(remainingByTeam[t]||0),ties:r[t].ties});
+ const maximum=t=>({w:r[t].w+(remainingByTeam[t]||0),l:r[t].l,ties:r[t].ties});
+ const allDone=t=>(remainingByTeam[t]||0)===0;
+ const guaranteedAhead=[],possibleAhead=[];
+ for(const rival of TEAMS.filter(t=>conf(t)===conference&&t!==team)){
+  const rivalMin=minimum(rival),teamMax=maximum(team);
+  const minPct=winPct(rivalMin),maxPct=winPct(teamMax);
+  let guaranteed=minPct>maxPct;
+  let possible=winPct(maximum(rival))>winPct(minimum(team));
+  if(minPct===maxPct&&allDone(rival)&&allDone(team)){
+   const order=compare(rival,team,r);
+   guaranteed=order<0;possible=order<0;
+  }else if(winPct(maximum(rival))===winPct(minimum(team))){
+   // An unresolved tie stays possible until every relevant official result is final.
+   possible=true;
+  }
+  if(guaranteed)guaranteedAhead.push(rival);
+  if(possible)possibleAhead.push(rival);
+ }
+ const divisionRivals=guaranteedAhead.filter(t=>tmflDivisionOf(t)===division).length;
+ if(guaranteedAhead.length>=7&&divisionRivals===3)return {key:'eliminated',label:'Eliminated'};
+ if(possibleAhead.length<7)return {key:'clinched',label:'Clinched Playoff Berth'};
+ return {key:'alive',label:'In the Hunt'};
+}
 function playoffPictureView(){
- const r=records(),s=seeds(r);
+ const r=officialRecords(),s=seeds(r);
  const rank=(teams)=>[...teams].sort((a,b)=>compare(a,b,r));
  const divisionWinners=new Set([...s.AFC.slice(0,4),...s.NFC.slice(0,4)]);
  const picture=(c)=>{
@@ -1358,9 +1387,9 @@ function playoffPictureView(){
    const winners=s[c].slice(0,4), wildcards=s[c].slice(4,7);
    const remaining=rank(eligible.filter(t=>!divisionWinners.has(t)&&!wildcards.includes(t)));
    const positions=[...winners,...wildcards,...remaining].slice(0,13);
-   return `<div class="panel"><h3>${c} Playoff Picture</h3><p class="muted">Seeds 1–4: division leaders • 5–7: wild cards • 8–13: In the Hunt</p><table><thead><tr><th>Seed</th><th>Team</th><th>Status</th><th>Pts</th><th>W-L-T</th></tr></thead><tbody>${positions.map((t,i)=>`<tr class="${i<7?'seeded':''}"><td>${i+1}</td><td>${esc(t)}</td><td>${i===0?'Division leader · Bye':i<4?'Division leader':i<7?'Wild Card':'In the Hunt'}</td><td>${r[t].pts}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td></tr>`).join('')}</tbody></table></div>`;
+   return `<div class="panel"><h3>${c} Playoff Picture</h3><p class="muted">Seeds 1–4: division leaders • 5–7: wild cards • 8–13: In the Hunt</p><table><thead><tr><th>Seed</th><th>Team</th><th>Status</th><th>Pts</th><th>W-L-T</th></tr></thead><tbody>${positions.map((t,i)=>{const status=tmflPlayoffStatus(t,r);const current=i<7?(i<4?(i===0?'Division leader · Bye':'Division leader'):'Wild Card'):'In the Hunt';const label=status.key==='eliminated'||status.key==='clinched'?status.label:current;return `<tr class="${i<7?'seeded':''}"><td>${i+1}</td><td>${esc(t)}</td><td>${label}</td><td>${r[t].pts}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td></tr>`}).join('')}</tbody></table></div>`;
  };
- return `<h2>Playoff Picture — Top 13 per Conference</h2><p class="muted">Seeds 1–7 are currently in the playoff field. Seeds 8–13 are <strong>In the Hunt</strong>. These are projected positions, not elimination or clinching calculations. The playoff bracket still uses only seeds 1–7.</p><div class="tables">${picture('AFC')}${picture('NFC')}</div>`;
+ return `<h2>Playoff Picture — Top 13 per Conference</h2><p class="muted">Statuses update from official regular-season results. Clinched means a berth is mathematically secured. Eliminated means both the division-title and wild-card paths are closed; unresolved tiebreakers are treated as still possible. The tiebreaker order includes common-opponent record as the final step.</p><div class="tables">${picture('AFC')}${picture('NFC')}</div>`;
 }
 
 function playoffFinalsStatus(){
