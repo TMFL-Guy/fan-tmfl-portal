@@ -486,7 +486,15 @@ async function tmflPublishedDraftView(){
  const nav='<div class="panel"><h2>Draft Central</h2><p class="muted">Official TMFL draft selections and player announcements.</p><div class="row" role="group"><button class="'+(tmflDraftCentralMode==='draft'?'active selected':'')+'" aria-pressed="'+(tmflDraftCentralMode==='draft')+'" onclick="tmflDraftCentralMode=\'draft\';render()">Regular Draft</button><button class="'+(tmflDraftCentralMode==='expansion'?'active selected':'')+'" aria-pressed="'+(tmflDraftCentralMode==='expansion')+'" onclick="tmflDraftCentralMode=\'expansion\';render()">Expansion Draft</button><button class="'+(tmflDraftCentralMode==='welcome'?'active selected':'')+'" aria-pressed="'+(tmflDraftCentralMode==='welcome')+'" onclick="tmflDraftCentralMode=\'welcome\';render()">Welcome to the League</button></div></div>';
  if(tmflDraftCentralMode==='expansion')return nav+await tmflExpansionDraftView();
  if(tmflDraftCentralMode==='welcome'){
-  return nav+'<section class="panel"><h3>Welcome to the League</h3><p class="muted">Official TMFL player welcome announcements.</p><div class="panel"><h3>Player Announcements</h3><p class="muted">No player announcements have been added to the gallery yet.</p></div></section>';
+  try{
+   const response=await fetch('./tmfl-welcome-announcements.json?updated='+Date.now(),{cache:'no-store'});
+   if(response.status===404)return nav+'<section class="panel"><h3>Welcome to the League</h3><p class="muted">Official TMFL player welcome announcements.</p><p>No player announcements have been added to the gallery yet.</p></section>';
+   if(!response.ok)throw Error('Unable to load player announcements');
+   const data=await response.json(),entries=(Array.isArray(data)?data:Array.isArray(data.entries)?data.entries:[]).filter(x=>x&&x.published!==false&&x.imageUrl).sort((a,b)=>Number(b.year)-Number(a.year)||String(a.player||'').localeCompare(String(b.player||'')));
+   const years=[...new Set(entries.map(x=>x.year||'Other'))];
+   const groups=years.map(year=>'<section class="panel"><h3>'+esc(String(year))+'</h3><div class="grid">'+entries.filter(x=>String(x.year||'Other')===String(year)).map(x=>'<article class="game"><img src="'+esc(x.imageUrl)+'" alt="'+esc((x.player||'TMFL player')+' announcement graphic')+'" loading="lazy" style="width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:7px;background:#0c1017"><h3>'+esc(x.player||'TMFL Player')+'</h3><p class="muted">'+esc(x.team||'')+(x.college?' · '+esc(x.college):'')+'</p>'+(x.round||x.overall?'<p class="muted">'+(x.round?'Round '+esc(String(x.round)):'')+(x.pick?' · Pick '+esc(String(x.pick)):'')+(x.overall?' · Overall '+esc(String(x.overall)):'')+'</p>':'')+'</article>').join('')+'</div></section>').join('');
+   return nav+'<section class="panel"><h3>Welcome to the League</h3><p class="muted">Official TMFL player welcome announcements.</p>'+(entries.length?groups:'<p>No player announcements have been published yet.</p>')+'</section>';
+  }catch(error){console.warn('TMFL rookie announcements:',error);return nav+'<section class="panel"><h3>Welcome to the League</h3><p>Player announcements are temporarily unavailable. Try again shortly.</p></section>'}
  }
  try{
   const response=await fetch('./tmfl-draft.json?updated='+Date.now(),{cache:'no-store'});
