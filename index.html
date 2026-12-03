@@ -1362,6 +1362,26 @@ function rivalryStandingsView(){
 }
 let standingsMode='division';
 window.setStandingsMode=mode=>{if(['division','conference','overall'].includes(mode)){standingsMode=mode;render()}};
+let tmflStandingsNotes=[],tmflStandingsLegend=[],tmflStandingsExtrasLoaded=false,tmflStandingsExtrasRequest=null;
+async function tmflLoadStandingsExtras(){
+ if(tmflStandingsExtrasRequest)return tmflStandingsExtrasRequest;
+ tmflStandingsExtrasRequest=(async()=>{
+  const readFeed=async file=>{
+   const response=await fetch('./'+file+'?updated='+Date.now(),{cache:'no-store'});
+   if(!response.ok){if(response.status===404)return [];throw Error('Unable to load '+file)}
+   const data=await response.json();
+   return Array.isArray(data?.entries)?data.entries.filter(x=>x&&x.published!==false):[];
+  };
+  try{
+   const [notes,legend]=await Promise.all([readFeed('tmfl-standings-notes.json'),readFeed('tmfl-standings-legend.json')]);
+   const byOrder=(a,b)=>Number(a.order||0)-Number(b.order||0);
+   tmflStandingsNotes=notes.sort(byOrder);tmflStandingsLegend=legend.sort(byOrder);
+  }catch(error){console.warn('TMFL standings notes / legend:',error)}
+  tmflStandingsExtrasLoaded=true;if(tab==='standings')render();
+ })();
+ try{return await tmflStandingsExtrasRequest}finally{tmflStandingsExtrasRequest=null}
+}
+const tmflInitialStandingsExtras=tmflLoadStandingsExtras();
 function standingsView(){
  tmflDivisionRecordCache=tmflDivisionRecords();
  const r=records(), s=seeds(r);
@@ -1381,7 +1401,10 @@ function standingsView(){
  if(standingsMode==='division')sections=Object.entries(DIVS).map(([name,ts])=>`<div class="panel"><h3>${name}</h3>${table(ts)}</div>`).join('');
  else if(standingsMode==='conference')sections=['AFC','NFC'].map(c=>`<div class="panel"><h3>${c} Standings</h3>${table(TEAMS.filter(t=>conf(t)===c),true)}</div>`).join('');
  else sections=`<div class="panel"><h3>Overall TMFL Standings — All 32 Teams</h3>${table(TEAMS,true)}</div>`;
- return `<h2>Standings</h2><div class="panel">${controls}<p class="muted note">Ranked by winning percentage → division winning percentage → TMFL points → points scored → points allowed → point differential → home winning percentage → away winning percentage → common-opponent winning percentage. Common-opponent records are not shown in this table. Streak is displayed only and is not a tiebreaker. Highlighted teams currently occupy playoff positions. Predictions and official results both affect projections.</p></div><div class="tables">${sections}</div>`;
+ const notesHtml=tmflStandingsNotes.length?'<section class="panel"><h3>Standings Tiebreaker Notes</h3>'+tmflStandingsNotes.map(n=>'<div class="game"><strong>'+esc(n.title||'Commissioner Note')+'</strong><p>'+esc(n.body||'')+'</p></div>').join('')+'</section>':'';
+ const legendHtml=tmflStandingsLegend.length?'<section class="panel"><h3>Standings Symbol Legend</h3><div class="grid">'+tmflStandingsLegend.map(x=>'<div class="game"><strong>'+esc(x.symbol||'')+' — '+esc(x.meaning||'')+'</strong>'+(x.explanation?'<p class="muted">'+esc(x.explanation)+'</p>':'')+'</div>').join('')+'</div></section>':'';
+ const loadingExtras=!tmflStandingsExtrasLoaded?'<p class="muted">Loading commissioner standings notes and symbol legend…</p>':'';
+ return `<h2>Standings</h2><div class="panel">${controls}<p class="muted note">Ranked by winning percentage → division winning percentage → TMFL points → points scored → points allowed → point differential → home winning percentage → away winning percentage → common-opponent winning percentage. Common-opponent records are not shown in this table. Streak is displayed only and is not a tiebreaker. Highlighted teams currently occupy playoff positions. Predictions and official results both affect projections.</p></div><div class="tables">${sections}</div>${loadingExtras}${notesHtml}${legendHtml}`;
 }
 // One canonical 32-team prediction, shared by division, conference and league views.
 // Initial order: AFC divisions first, followed by NFC divisions. Division adjustments
