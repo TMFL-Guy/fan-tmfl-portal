@@ -270,7 +270,7 @@ async function tmflLoadHighlights(){
 }
 function tmflHighlightsView(){
  const highlights=tmflHighlights.filter(h=>h.competition!=='cup').sort((a,b)=>Number(b.week)-Number(a.week));
- return '<div class="panel"><div class="row space"><div><h2>'+(competition==='cup'?'In-Season Cup Highlights':'Game Highlights')+'</h2><p class="muted">'+(competition==='cup'?'Top plays and highlight reels from the In-Season Cup.':'Top plays and highlight reels from the regular season and preseason.')+'</p></div><button onclick="tmflLoadHighlights()">Refresh Highlights</button></div>'
+ return '<div class="panel"><div class="row space"><div><h2>Game Highlights</h2><p class="muted">Top plays and highlight reels from the regular season and preseason.</p></div><button onclick="tmflLoadHighlights()">Refresh Highlights</button></div>'
 
  +(highlights.length?'<div class="tmsn-cards">'+highlights.map(h=>'<div class="tmsn-card"><div class="tmsn-live">'+(Number(h.week)===-1?'PRESEASON':'WEEK '+esc(h.week))+' · HIGHLIGHTS</div><h3>'+esc(h.title)+'</h3><button onclick="tmflOpenHighlight('+JSON.stringify(h.fileId).replace(/"/g,'&quot;')+')"> Watch Highlights</button></div>').join('')+'</div>':!tmflHighlightsLoaded?'<p>Loading highlights…</p>':'<p class="muted">No highlight reels published yet. Check back soon.</p>')+'</div>';
 }
@@ -559,49 +559,6 @@ function tmflDisciplineView(){
 }
 
 
-/* In-Season Cup reads commissioner-published data only. */
-let tmflCup=null,tmflCupLoaded=false;
-function tmflCupValid(d){
- if(!d||!Array.isArray(d.games)||!d.groups)return false;
- const keys='ABCDEFGH'.split(''),games=d.games.filter(g=>g.stage==='group'),teams=keys.flatMap(k=>d.groups[k]||[]);
- if(teams.length<32||new Set(teams).size!==teams.length||!teams.every(t=>PROFILE_TEAMS.includes(t))||!TEAMS.every(t=>teams.includes(t))||new Set(games.map(g=>g.id)).size!==games.length)return false;
- return games.every(g=>keys.includes(g.group))&&keys.every(k=>{const group=d.groups[k];if(!Array.isArray(group)||group.length<2)return false;const list=games.filter(g=>g.group===k);return list.length===group.length*(group.length-1)/2&&list.every(g=>group.includes(g.home)&&group.includes(g.away)&&g.home!==g.away)&&new Set(list.map(g=>[g.home,g.away].sort().join('|'))).size===list.length});
-}
-async function tmflLoadCup(){
- try{const r=await fetch('./tmfl-in-season-cup.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('In-Season Cup schedule not published');const d=await r.json();tmflCup=tmflCupValid(d)?d:null}catch(e){tmflCup=null}
- tmflCupLoaded=true;if(tab==='tmsn')render();
-}
-
-function tmflCupBracket(d){
- const counts=[8,8,8,4,2,1],labels=['Opening Round','Second Round','Third Round','Quarterfinals','Semifinals','Championship'];
- return counts.map((count,i)=>Array.from({length:count},(_,j)=>({id:'CUP-K'+(i+1)+'-'+(j+1),round:i+1,label:labels[i],data:(d.knockout||{})['CUP-K'+(i+1)+'-'+(j+1)]||{}})));
-}
-function tmflCupFinalStatus(g){return g.ot?'Final/'+(Number.isSafeInteger(g.otCount)&&g.otCount>=2?g.otCount:'')+'OT':'Final'}
-function tmflCupBracketHTML(d,editable){
- const escCup=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const rounds=tmflCupBracket(d),centers=[
-  Array.from({length:8},(_,i)=>100+i*112),
-  Array.from({length:8},(_,i)=>100+i*112),
-  Array.from({length:8},(_,i)=>100+i*112),
-  Array.from({length:4},(_,i)=>156+i*224),
-  Array.from({length:2},(_,i)=>268+i*448),
-  [492]
- ];
- const columnWidth=232,gap=56,step=columnWidth+gap,height=1000,width=6*step-gap;
- const paths=[];
- for(let ri=0;ri<5;ri++)for(let i=0;i<rounds[ri].length;i++){
-  const target=ri<2?i:Math.floor(i/2),x1=ri*step+columnWidth,x2=(ri+1)*step,y1=centers[ri][i],y2=centers[ri+1][target];
-  paths.push('<path d="M'+x1+' '+y1+' H'+(x1+gap/2)+' V'+y2+' H'+x2+'" />');
- }
- const links='<svg class="tmfl-cup-connectors" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'" aria-hidden="true">'+paths.join('')+'</svg>';
- const html=rounds.map((matches,i)=>'<div class="tmfl-cup-round" style="left:'+(i*step)+'px;width:'+columnWidth+'px"><h4>'+matches[0].label+'</h4>'+matches.map((m,j)=>{
- const line=k=>{const t=m.data[k]||{},seed=t.seed??'',team=t.team||'',score=t.score??'';return '<div class="tmfl-cup-team"><span class="tmfl-cup-seed">'+escCup(seed||'–')+'</span><span class="tmfl-cup-name">'+escCup(team||'TBD')+'</span><strong class="tmfl-cup-score">'+escCup(score===''?'–':score)+'</strong></div>'};
- return '<div class="tmfl-cup-match" style="top:'+(centers[i][j]-37)+'px"><small>'+m.id+(Number.isFinite(m.data.a?.score)&&Number.isFinite(m.data.b?.score)?' · '+tmflCupFinalStatus(m.data):'')+'</small>'+line('a')+line('b')+'</div>';
- }).join('')+'</div>').join('');
- return '<section class="panel" id="tmfl-cup-jump-knockout"><h3>32-Team Knockout Bracket</h3><p>Seeds 1–8 enter Round 3; 9–16 enter Round 2; 17–32 enter Round 1. Matchups and results are entered manually by the Commissioner.</p><div class="tmfl-cup-scroll"><div class="tmfl-cup-bracket tmfl-cup-connected" style="width:'+width+'px;height:'+height+'px">'+links+html+'</div></div></section>';
-}
-const tmflCupSlotLabel=v=>({'CUP-GOTW':'Group GOTW','CUP-PT':'Primetime','CUP-SAT':'Primetime','CUP-SUN':'Primetime','CUP-SF':'Cup Semifinal','CUP-FINAL':'Cup Final','Not Aired':''}[v]||v||'');
-let tmflCupJumpSelection='group-A';
 /* Separate prediction competitions. Entries remain browser-local until a verified
    multi-user submission and scoring service is configured. */
 const TMFL_POOL_KEY='tmfl-independent-predictions-v1';
@@ -817,10 +774,10 @@ function tmflGameCenterView(g){
 function tmflRegularScheduleView(){
  const week=tmflScheduleWeek,games=gamesByWeek(week),selected=SCHEDULE.find(g=>g.id===tmflSelectedGameId);
  const options=Array.from({length:18},(_,i)=>'<option value="'+(i+1)+'" '+(week===i+1?'selected':'')+'>Week '+(i+1)+'</option>').join('');
- const tabs='<div class="panel"><h2>TMFL Regular Season Schedule</h2><div class="tmfl-tv-main-tabs"><button class="'+(tmflScheduleMode==='games'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;games&quot;)">Weekly Schedule</button><button class="'+(tmflScheduleMode==='tv'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;tv&quot;)">TV Schedule</button><button class="'+(tmflScheduleMode==='cup-tv'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;cup-tv&quot;)">In-Season Cup TV Schedule</button></div></div>';
+ const tabs='<div class="panel"><h2>TMFL Regular Season Schedule</h2><div class="tmfl-tv-main-tabs"><button class="'+(tmflScheduleMode==='games'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;games&quot;)">Weekly Schedule</button><button class="'+(tmflScheduleMode==='tv'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;tv&quot;)">TV Schedule</button></div></div>';
  const center=selected?tmflGameCenterView(selected):'';
  if(tmflScheduleMode==='tv')return tabs+center+tmflTVScheduleView();
- if(tmflScheduleMode==='cup-tv')return tabs+tmflCupTVScheduleView();
+ 
  return tabs+center+'<div class="panel"><p class="muted">Browse every regular-season game and open its Game Center.</p>'+
  '<div class="tmfl-schedule-toolbar"><button onclick="tmflScheduleSetWeek('+Math.max(1,week-1)+')" '+(week===1?'disabled':'')+'>← Previous</button><label>Week <select aria-label="Select regular season week" onchange="tmflScheduleSetWeek(this.value)">'+options+'</select></label><button onclick="tmflScheduleSetWeek('+Math.min(18,week+1)+')" '+(week===18?'disabled':'')+'>Next →</button></div>'+
  '<p class="muted">'+games.length+' games · '+games.filter(g=>officialResult(g)).length+' official finals</p></div>'+
