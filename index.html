@@ -159,7 +159,7 @@ const normalize=(g,v)=>{if(!v||!validScore(v.a)||!validScore(v.h))return null;le
 const result=g=>normalize(g,official[g.id])||normalize(g,bracket().games[g.id]);
 function records(throughWeek=Infinity){let out=Object.fromEntries(TEAMS.map(t=>[t,{t,w:0,l:0,ties:0,otw:0,otl:0,ps:0,pa:0,pts:0,perfect:true,played:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0},streakType:'',streakCount:0}]));for(const g of SCHEDULE){if(g.week>throughWeek)continue;let v=result(g);if(!v)continue;let a=out[g.away],h=out[g.home],aw=v.a,hw=v.h;a.ps+=aw;a.pa+=hw;h.ps+=hw;h.pa+=aw;let win=aw>hw?a:hw>aw?h:null,lose=win===a?h:a;if(!win){a.ties++;h.ties++;a.pts+=3;h.pts+=3;a.perfect=false;h.perfect=false}else{let shutout=(win===a?hw:aw)===0;let winPts=v.ot?4:shutout?6:5;win.pts+=winPts;if(g.week>1&&win.perfect&&win.played>0)win.pts+=2;win.w++;lose.l++;if(v.ot){win.otw++;lose.otl++;lose.pts+=1}else if(shutout){lose.pts-=1}lose.perfect=false}const ar=a.away,hr=h.home;const updateStreak=(team,type)=>{team.streakCount=team.streakType===type?team.streakCount+1:1;team.streakType=type};if(aw>hw){ar.w++;hr.l++;updateStreak(a,'W');updateStreak(h,'L')}else if(hw>aw){hr.w++;ar.l++;updateStreak(h,'W');updateStreak(a,'L')}else{ar.ties++;hr.ties++;updateStreak(a,'T');updateStreak(h,'T')}a.played++;h.played++;if(g.week>1){if(a.l===0&&a.ties>0)a.pts+=1;if(h.l===0&&h.ties>0)h.pts+=1}}return out}
 const winPct=x=>(x.w+x.ties*0.5)/Math.max(1,x.w+x.l+x.ties);
-// Division record is the first tiebreaker after overall winning percentage.
+// Division record is used after point differential and before home record.
 const tmflDivisionOf=team=>Object.keys(DIVS).find(d=>DIVS[d].includes(team))||'';
 function tmflDivisionRecords(throughWeek=Infinity){
  const out=Object.fromEntries(TEAMS.map(t=>[t,{w:0,l:0,ties:0}]));
@@ -204,7 +204,7 @@ function tmflCommonOpponentRecords(teamA,teamB,officialOnly=false){
  return {common,out};
 }
 const compare=(a,b,r)=>{
- const base=winPct(r[b])-winPct(r[a])||tmflDivPct(b)-tmflDivPct(a)||r[b].pts-r[a].pts||r[b].ps-r[a].ps||r[a].pa-r[b].pa||(r[b].ps-r[b].pa)-(r[a].ps-r[a].pa)||tmflHomeAwayPct(r[b].home)-tmflHomeAwayPct(r[a].home)||tmflHomeAwayPct(r[b].away)-tmflHomeAwayPct(r[a].away);
+ const base=winPct(r[b])-winPct(r[a])||r[b].pts-r[a].pts||r[b].ps-r[a].ps||r[a].pa-r[b].pa||(r[b].ps-r[b].pa)-(r[a].ps-r[a].pa)||tmflDivPct(b)-tmflDivPct(a)||tmflHomeAwayPct(r[b].home)-tmflHomeAwayPct(r[a].home)||tmflHomeAwayPct(r[b].away)-tmflHomeAwayPct(r[a].away);
  if(base)return base;
  const common=tmflCommonOpponentRecords(a,b,true).out;
  return winPct(common[b])-winPct(common[a])||a.localeCompare(b);
