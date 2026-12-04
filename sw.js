@@ -1,4 +1,4 @@
-const CACHE='tmfl-fan-v18-intro-playback';
+const CACHE='tmfl-fan-v19-ir-refresh';
 const ASSETS=['./index.html','./manifest.webmanifest','./tmfl-icon-512.png','./tmfl-news.json','./tmfl-draft.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
@@ -55,7 +55,8 @@ self.addEventListener('fetch',event=>{
   return;
  }
  // Published data is network-first: updates appear as soon as GitHub Pages serves them.
- if(/\/(tmfl-news|tmfl-draft)\.json$/.test(url.pathname)){
+ // Include the IR/suspensions feed so it refreshes explicitly and has an offline fallback.
+ if(/\/(tmfl-news|tmfl-draft|tmfl-ir-suspensions)\.json$/.test(url.pathname)){
   event.respondWith((async()=>{
    const cache=await caches.open(CACHE);
    try{
