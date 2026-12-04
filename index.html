@@ -372,8 +372,16 @@ function tmsnView(){
 let tmflAuthMessage='';
 let tmflAuthBusy=false;
 async function accountView(){
- return '<section class="panel"><h2>TMFL Fan Account — GitHub</h2><p>Create Account or Log In Using GitHub Now!</p><p><a href="https://github.com/login" target="_blank" rel="noopener noreferrer">Sign in to GitHub</a> or <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">create a free GitHub account</a>.</p><p>Enter both scores in the Game Predictor and click <strong>Submit Prediction to GitHub</strong>. Review and confirm your public submission on GitHub.</p><p><a href="https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?template=tmfl-prediction.yml" target="_blank" rel="noopener noreferrer">Submit a TMFL prediction</a></p><p class="muted">Browser-saved picks are not automatically submitted to the public leaderboard. Confirm each GitHub submission to enter the leaderboard.</p></section>';
+ const user=tmflLocalCurrentUser();
+ if(user)return '<section class="panel"><h2>Fan Account</h2><p>You are logged in as <strong>'+esc(user.displayName||user.username)+'</strong>.</p><p class="muted">Your fan account is saved in this browser. It will not automatically transfer to another browser or device.</p><div class="actions"><button onclick="tmflLocalSignOut()">Log Out</button></div><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
+ const mode=window.tmflAccountMode||'login';
+ const create=mode==='create';
+ return '<section class="panel"><h2>TMFL Fan Account</h2><p>Sign in to your local TMFL fan account, or create one to save your fan profile in this browser.</p><div class="actions"><button class="'+(!create?'active':'')+'" onclick="tmflSetAccountMode(\'login\')">Log In</button><button class="'+(create?'active':'')+'" onclick="tmflSetAccountMode(\'create\')">Create Account</button></div>'
+ +(create?'<label>Username<input id="tmfl-username" maxlength="24" autocomplete="username" placeholder="Choose a username"></label><label>Display Name<input id="tmfl-display-name" maxlength="24" autocomplete="nickname" placeholder="How your name appears"></label><label>Password<input id="tmfl-password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><label>Confirm Password<input id="tmfl-password-confirm" type="password" autocomplete="new-password" placeholder="Enter your password again"></label><button onclick="tmflCreateLocalAccount()">Create Account</button>'
+ :'<label>Username<input id="tmfl-username" maxlength="24" autocomplete="username" placeholder="Your username"></label><label>Password<input id="tmfl-password" type="password" autocomplete="current-password" placeholder="Your password"></label><button onclick="tmflLocalSignIn()">Log In</button>')
+ +'<p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p><p class="muted">Accounts are stored only in this browser. Clearing browser data or switching devices can make the account unavailable. This is a convenience feature, not secure identity verification.</p></section>';
 }
+
 function tmflFanProfileLink(user){const name=String(user||'');return /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(name)?'<a href="https://github.com/'+encodeURIComponent(name)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)}
 window.tmflShowFanProfile=user=>{window.tmflProfileUser=String(user||'');tab='fan-profile';render()};
 async function tmflFanProfileView(){
@@ -388,95 +396,50 @@ async function tmflLeaderboardView(){
   return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Free GitHub-powered leaderboard. GitHub Actions updates rankings from submitted prediction issues and official results.</p><p><a href="https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?template=tmfl-prediction.yml" target="_blank" rel="noopener noreferrer">Submit a prediction with GitHub</a></p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>GitHub fan</th><th>Points</th><th>Correct</th><th>Exact</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.rank)+'</td><td>'+tmflFanProfileLink(r.user)+'</td><td>'+esc(r.points)+'</td><td>'+esc(r.correct)+'</td><td>'+esc(r.exact)+'</td><td>'+esc(r.scored)+'</td><td>'+esc(r.submitted)+'</td></tr>').join('')+'</tbody></table></div>':'<p>No submitted predictions yet.</p>')+'<p class="muted">'+esc(data.scoring||'')+'. First submission for each game counts. Public GitHub issues are visible to everyone.</p><button onclick="render()">Refresh leaderboard</button></section>';
  }catch(e){return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Leaderboard is not available yet: '+esc(e.message||'Unknown error')+'</p><button onclick="render()">Try again</button></section>';}
 }
-async function tmflDeleteAccount(){
- const client=window.tmflSupabase;
- if(!client){tmflShowAuthMessage('Account services are unavailable.');return;}
- if(!window.confirm('Permanently delete this TMFL fan account and its cloud profile/predictions? This cannot be undone. Your browser-saved predictions on this device will remain.'))return;
- tmflAuthBusy=true;tmflShowAuthMessage('Deleting account…');
+const TMFL_LOCAL_ACCOUNTS='tmfl-local-fan-accounts-v1';
+const TMFL_LOCAL_SESSION='tmfl-local-fan-session-v1';
+window.tmflAccountMode='login';
+function tmflLocalAccounts(){try{const v=JSON.parse(localStorage.getItem(TMFL_LOCAL_ACCOUNTS)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
+function tmflLocalCurrentUser(){try{const key=localStorage.getItem(TMFL_LOCAL_SESSION);return key?tmflLocalAccounts()[key]||null:null}catch{return null}}
+function tmflSetAccountMode(mode){window.tmflAccountMode=mode==='create'?'create':'login';tmflAuthMessage='';render()}
+async function tmflPasswordHash(password,salt){
+ if(!window.crypto?.subtle)throw new Error('Password protection is unavailable in this browser. Open the Fan Portal over HTTPS and try again.');
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:120000,hash:'SHA-256'},material,256);
+ return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function tmflAuthFields(){return {username:document.getElementById('tmfl-username')?.value.trim()||'',displayName:document.getElementById('tmfl-display-name')?.value.trim()||'',password:document.getElementById('tmfl-password')?.value||'',confirm:document.getElementById('tmfl-password-confirm')?.value||''}}
+function tmflShowAuthMessage(message){tmflAuthMessage=message;const el=document.getElementById('tmfl-auth-message');if(el)el.textContent=message}
+async function tmflCreateLocalAccount(){
+ if(tmflAuthBusy)return;const f=tmflAuthFields(),key=f.username.toLowerCase();
+ if(!/^[a-zA-Z0-9_]{3,24}$/.test(f.username)){tmflShowAuthMessage('Username must be 3–24 characters and use only letters, numbers, or underscores.');return}
+ if(f.password.length<8){tmflShowAuthMessage('Choose a password with at least 8 characters.');return}
+ if(f.password!==f.confirm){tmflShowAuthMessage('The passwords do not match.');return}
+ const accounts=tmflLocalAccounts();if(accounts[key]){tmflShowAuthMessage('That username is already registered in this browser.');return}
+ tmflAuthBusy=true;tmflShowAuthMessage('Creating your account…');
  try{
-  const {data,error}=await client.functions.invoke('delete-account');
-  if(error)throw error;
-  const {error:signOutError}=await client.auth.signOut();
-  if(signOutError)throw signOutError;
-  tmflAuthMessage='Account deleted. Browser-saved predictions on this device remain unchanged.';
-  render();
- }catch(e){tmflShowAuthMessage(e.message||'Could not delete account. The secure account-deletion function may not be deployed yet.');}
- finally{tmflAuthBusy=false;}
+  const salt=Array.from(crypto.getRandomValues(new Uint8Array(16)));
+  const passwordHash=await tmflPasswordHash(f.password,salt);
+  accounts[key]={username:f.username,displayName:f.displayName||f.username,salt,passwordHash,createdAt:new Date().toISOString()};
+  localStorage.setItem(TMFL_LOCAL_ACCOUNTS,JSON.stringify(accounts));localStorage.setItem(TMFL_LOCAL_SESSION,key);
+  tmflAuthMessage='Your local fan account has been created.';window.tmflAccountMode='login';render();
+ }catch(e){tmflShowAuthMessage(e.message||'Could not create your account.')}
+ finally{tmflAuthBusy=false}
 }
-async function tmflEnsureProfile(user, displayName){
- const client=window.tmflSupabase;
- const {data:existing,error:readError}=await client.from('fan_profiles').select('user_id,display_name').eq('user_id',user.id).maybeSingle();
- if(readError)throw readError;
- if(existing)return existing;
- const chosen=(displayName||user.user_metadata?.display_name||'').trim();
- if(chosen.length<2||chosen.length>24)throw new Error('Choose a display name between 2 and 24 characters.');
- const {data,error}=await client.from('fan_profiles').insert({user_id:user.id,display_name:chosen}).select('user_id,display_name').single();
- if(error)throw error;
- return data;
-}
-function tmflTogglePassword(){
- const input=document.getElementById('tmfl-password');
- const button=document.querySelector('.password-toggle');
- if(!input||!button)return;
- const show=input.type==='password';
- input.type=show?'text':'password';
- button.textContent=show?'Hide password':'Show password';
- button.setAttribute('aria-pressed',String(show));
-}
-function tmflAuthFields(){return {email:document.getElementById('tmfl-email')?.value.trim()||'',password:document.getElementById('tmfl-password')?.value||'',displayName:document.getElementById('tmfl-display-name')?.value.trim()||''};}
-function tmflShowAuthMessage(message){tmflAuthMessage=message;const el=document.getElementById('tmfl-auth-message');if(el)el.textContent=message;}
-async function tmflSignUp(){
- if(tmflAuthBusy)return;const client=window.tmflSupabase;const f=tmflAuthFields();
- if(!client){tmflShowAuthMessage('Account services are unavailable. Refresh and try again.');return;}
- if(f.displayName.length<2||f.displayName.length>24){tmflShowAuthMessage('Display name must be 2–24 characters.');return;}
- if(!f.email||f.password.length<8){tmflShowAuthMessage('Enter a valid email and a password of at least 8 characters.');return;}
- tmflAuthBusy=true;
+async function tmflLocalSignIn(){
+ if(tmflAuthBusy)return;const f=tmflAuthFields(),key=f.username.toLowerCase(),user=tmflLocalAccounts()[key];
+ if(!user){tmflShowAuthMessage('No local account was found with that username.');return}
+ if(!f.password){tmflShowAuthMessage('Enter your password.');return}
+ tmflAuthBusy=true;tmflShowAuthMessage('Signing in…');
  try{
-  const {data,error}=await client.auth.signUp({email:f.email,password:f.password,options:{data:{display_name:f.displayName},emailRedirectTo:location.origin+location.pathname}});
-  if(error)throw error;
-  if(data.session&&data.user&&data.user.email_confirmed_at){await tmflEnsureProfile(data.user,f.displayName);tmflAuthMessage='Account created and email verified.';}
-  else tmflAuthMessage='Account created or request received. Check your email for the confirmation link before using verified account features.';
-  render();
- }catch(e){tmflShowAuthMessage(e.message||'Could not create account.');}
- finally{tmflAuthBusy=false;}
+  const hash=await tmflPasswordHash(f.password,user.salt);
+  if(hash!==user.passwordHash)throw new Error('Incorrect password. Please try again.');
+  localStorage.setItem(TMFL_LOCAL_SESSION,key);tmflAuthMessage='You are logged in.';render();
+ }catch(e){tmflShowAuthMessage(e.message||'Could not sign in.')}
+ finally{tmflAuthBusy=false}
 }
-async function tmflResendConfirmation(){
- if(tmflAuthBusy)return;
- const client=window.tmflSupabase;
- const {data:{session}}=await client.auth.getSession();
- const email=session?.user?.email||tmflAuthFields().email;
- if(!email){tmflShowAuthMessage('Enter the email address you used to register.');return;}
- tmflAuthBusy=true;
- try{
-  const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:location.origin+location.pathname}});
-  if(error)throw error;
-  tmflShowAuthMessage('If this account can receive a confirmation email, a new message has been requested. Check your inbox and spam folder.');
- }catch(e){tmflShowAuthMessage(e.message||'Could not resend confirmation email.');}
- finally{tmflAuthBusy=false;}
-}
-async function tmflSignIn(){
- if(tmflAuthBusy)return;const client=window.tmflSupabase;const f=tmflAuthFields();
- if(!client){tmflShowAuthMessage('Account services are unavailable. Refresh and try again.');return;}
- if(!f.email||!f.password){tmflShowAuthMessage('Enter your email and password.');return;}
- tmflAuthBusy=true;
- try{
-  const {data,error}=await client.auth.signInWithPassword({email:f.email,password:f.password});
-  if(error)throw error;
-  if(data.user&&!data.user.email_confirmed_at){await client.auth.signOut();throw new Error('Your email is not verified yet. Open the confirmation link from your email, then sign in again.');}
-  if(data.user)await tmflEnsureProfile(data.user,f.displayName);
-  tmflAuthMessage='You are signed in with a verified email. Your local predictions remain untouched.';
-  render();
- }catch(e){tmflShowAuthMessage(e.message||'Could not sign in.');}
- finally{tmflAuthBusy=false;}
-}
-async function tmflResetPassword(){
- const client=window.tmflSupabase;const email=document.getElementById('tmfl-email')?.value.trim()||'';
- if(!client||!email){tmflShowAuthMessage('Enter your email address first.');return;}
- try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;tmflShowAuthMessage('If an account exists for that address, a password-reset email will be sent.');}
- catch(e){tmflShowAuthMessage(e.message||'Could not request a password reset.');}
-}
-async function tmflSignOut(){try{const {error}=await window.tmflSupabase.auth.signOut();if(error)throw error;tmflAuthMessage='You have signed out. Your local predictions remain saved on this device.';render();}catch(e){tmflShowAuthMessage(e.message||'Could not sign out.');}}
-window.tmflSignUp=tmflSignUp;window.tmflSignIn=tmflSignIn;window.tmflResetPassword=tmflResetPassword;window.tmflSignOut=tmflSignOut;
+function tmflLocalSignOut(){try{localStorage.removeItem(TMFL_LOCAL_SESSION)}catch{}tmflAuthMessage='You have logged out. Your local account remains saved in this browser.';window.tmflAccountMode='login';render()}
+window.tmflCreateLocalAccount=tmflCreateLocalAccount;window.tmflLocalSignIn=tmflLocalSignIn;window.tmflLocalSignOut=tmflLocalSignOut;
 
 // Draft Central now contains only the regular league draft.
 
