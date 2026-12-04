@@ -828,10 +828,8 @@ function tmflBuildNotifications(){
  const favorites=new Set(getFavoriteTeams()),items=[],prefs=tmflNotificationPrefs();
  for(const v of (prefs.alerts?tmsnNewsVideos:[])){if(v.announce)items.push({id:tmflNotificationKey('tmsn-news',v.id),team:'League',kind:'TMSN League News',title:v.title,detail:v.description||'New league broadcast',sort:v.date||'',open:'tmsn-news'})}
  for(const a of (prefs.news?tmflNewsCache||[]:[])){
-  const team=String(a.team||'').trim();
-  if(!favorites.has(team))continue;
-  const id=tmflNotificationKey('news',a.id||[a.title,a.date,team].join('|'));
-  items.push({id,team,kind:'News',title:a.title,detail:String(a.date||''),sort:String(a.date||''),open:'news'});
+  const id=tmflNotificationKey('news-story',a.id||[a.title,a.date,a.category].join('|'));
+  items.push({id,team:'League',kind:'New News Story',title:'New News Story',detail:'There is a new story! Go check it out in the News Center!',sort:String(a.date||''),open:'news'});
  }
  for(const a of (prefs.alerts?tmflPublishedAlerts:[])){
   const team=String(a.team||'').trim();
