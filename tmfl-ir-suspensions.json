@@ -54,6 +54,28 @@
       "details": "Fighting Disqualification",
       "date": "2026-12-03",
       "published": true
+    },
+    {
+      "id": "cms-1796355002827-405zn5",
+      "player": "Earl Campbell",
+      "team": "Titans",
+      "type": "IR",
+      "status": "Out",
+      "duration": "3 Games",
+      "details": "Minor Concussion after Targeting",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796355044894-xbd4dy",
+      "player": "Trevor Lawrence",
+      "team": "Jaguars",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "1 Game",
+      "details": "Targeting Disqualification",
+      "date": "2026-12-03",
+      "published": true
     }
   ]
 }
