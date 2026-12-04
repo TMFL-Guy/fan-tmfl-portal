@@ -53,6 +53,15 @@
       "message": "There's a new news story! Check it out in the News Center!",
       "date": "2026-12-03",
       "published": true
+    },
+    {
+      "id": "cms-1796357651423-6pipuo",
+      "title": "New News Story",
+      "team": "",
+      "type": "Announcement",
+      "message": "There is a new story! Go check it out in the News Center!",
+      "date": "2026-12-03",
+      "published": true
     }
   ]
 }
