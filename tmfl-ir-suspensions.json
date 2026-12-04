@@ -21,6 +21,39 @@
       "details": "Mild Concussion",
       "date": "2026-10-29",
       "published": true
+    },
+    {
+      "id": "cms-1796344774832-g9q4h7",
+      "player": "Ladd McConkey",
+      "team": "Chargers",
+      "type": "IR",
+      "status": "Out",
+      "duration": "Indefinite",
+      "details": "Multiple Chest Injuries\n\nDiagnosed injuries\n- Sternal fracture\n- Suspected cardiac contusion\n\nNext step: Hospital evaluation and cardiac clearance before any return to football.",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796344830365-bxajx9",
+      "player": "Brock Purdy",
+      "team": "49ers",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "5 Games",
+      "details": "Fighting Disqualification and Dangerous Hit",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796344856931-equemn",
+      "player": "Joey Bosa",
+      "team": "Chargers",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "3 Games",
+      "details": "Fighting Disqualification",
+      "date": "2026-12-03",
+      "published": true
     }
   ]
 }
