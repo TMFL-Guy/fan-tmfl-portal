@@ -866,6 +866,10 @@ function tmflBuildNotifications(){
   if(!team||!favorites.has(team))continue;
   items.push({id:tmflNotificationKey('highlight',h.id+':'+team),team,kind:'New Highlights',title:String(h.title||'New Highlight Reel'),detail:'New highlight reel available in TMSN Watch',sort:String(h.publishedAt||'2026-10-28'),open:'tmsn'});
  }
+ for(const g of (prefs.gotw!==false?SCHEDULE:[])){
+  if(g.slot!=='GOTW')continue;
+  items.push({id:tmflNotificationKey('gotw-set','week-'+g.week),team:'League',kind:'Game of the Week Set',title:'Week '+g.week+' Game of the Week Set',detail:'The Game of the Week is set! Check it out on the TV Schedule in "Regular Season Schedule" in "Season Center"!',sort:'week-'+String(g.week).padStart(2,'0'),open:'regular-schedule'});
+ }
  for(const g of (prefs.finals?SCHEDULE:[])){
   const interested=[g.away,g.home].filter(t=>favorites.has(t));
   const v=officialResult(g);
@@ -928,12 +932,12 @@ window.tmflOpenNotification=id=>{
  const n=tmflNotifications.find(x=>x.id===id);if(!n)return;
  try{localStorage.setItem(TMFL_NOTIFICATIONS_SEEN,JSON.stringify([...new Set([...tmflSeenNotifications(),id])].slice(-1500)))}catch{}
  if(n.open==='team'){window.tmflFavoriteDetail=n.team;tab='favorite-detail'}
- else if(n.open==='tmsn-news'){tmsnReplayMode='news';tab='tmsn'}else tab=n.open==='tmsn'?'tmsn':'news';
+ else if(n.open==='tmsn-news'){tmsnReplayMode='news';tab='tmsn'}else tab=n.open==='regular-schedule'?'regular-schedule':n.open==='tmsn'?'tmsn':'news';
  tmflUpdateNotificationBadge();render();
 };
 function tmflNotificationsView(){
  const favorites=getFavoriteTeams(),seen=new Set(tmflSeenNotifications()),prefs=tmflNotificationPrefs();
- const preferences='<div class="game"><h3>Notification Preferences</h3>'+[['news','Team news'],['alerts','League announcements'],['highlights','TMSN highlights'],['finals','Final scores']].map(([key,label])=>'<label style="display:inline-flex;align-items:center;gap:6px;margin:8px 14px 8px 0"><input type="checkbox" '+(prefs[key]!==false?'checked':'')+' onchange="tmflSetNotificationPref(\''+key+'\',this.checked)">'+label+'</label>').join('')+'<p class="muted">Saved on this device. No push notifications are sent.</p></div>';
+ const preferences='<div class="game"><h3>Notification Preferences</h3>'+[['news','Team news'],['alerts','League announcements'],['highlights','TMSN highlights'],['finals','Final scores'],['gotw','Game of the Week announcements']].map(([key,label])=>'<label style="display:inline-flex;align-items:center;gap:6px;margin:8px 14px 8px 0"><input type="checkbox" '+(prefs[key]!==false?'checked':'')+' onchange="tmflSetNotificationPref(\''+key+'\',this.checked)">'+label+'</label>').join('')+'<p class="muted">Saved on this device. No push notifications are sent.</p></div>';
  return '<div class="panel"><h2> Team Notifications</h2><p class="muted">In-app updates for your followed teams. Alerts refresh when you open the portal or select Refresh. Device push notifications are not enabled.</p><div class="row"><button onclick="tmflRefreshNotifications()">Refresh Alerts</button><button onclick="tmflMarkAllNotificationsRead()">Mark All Read</button><button onclick="tab=\'favorite-team\';render()">Manage Favorite Teams</button></div>'+(favorites.length?'<p class="muted">Following: '+favorites.map(esc).join(', ')+'</p>':'<p>Follow a team in Favorite Team Dashboard to receive alerts.</p>')+preferences+(!tmflNotificationFeedLoaded?'<p>Loading team updates…</p>':'')+(tmflNotifications.length?tmflNotifications.map(n=>'<div class="game tmfl-notif-item"><div class="row space"><strong>'+esc(n.team)+' · '+esc(n.kind)+'</strong>'+(seen.has(n.id)?'':'<span class="pill">New</span>')+'</div><p>'+esc(n.title)+'</p><p class="muted">'+esc(n.detail)+'</p><button onclick="tmflOpenNotification(\''+esc(n.id)+'\')">Open Update</button></div>').join(''):'<p class="muted">No published updates for your favorite teams yet.</p>')+'</div>';
 }
 function favoriteTeamDashboardView(){
