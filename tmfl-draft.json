@@ -125,5 +125,14 @@
     "team": "Raiders",
     "player": "Gene Upshaw",
     "college": "Texas A&M-Kingsville"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "3",
+    "overall": "15",
+    "team": "Chiefs",
+    "player": "Priest Holmes",
+    "college": "Texas"
   }
 ]
