@@ -850,14 +850,23 @@ function tmflBuildNotifications(){
    items.push({id:tmflNotificationKey('final',g.id+':'+team+':'+v.a+':'+v.h+':'+Number(v.ot)),team,kind:'Final Score',title:g.away+' '+v.a+' – '+v.h+' '+g.home,detail:'Week '+g.week,sort:'week-'+String(g.week).padStart(2,'0'),open:'team'});
   }
  }
- // Newest first. Dated news/announcements sort by date; final scores lack
- // calendar dates, so group those by week (newest week first).
+ // Newest first, using each notification's posting date when available.
+ // Items without a calendar date (such as legacy final-score alerts) fall back
+ // to their week ordering and remain below dated posts.
+ const notificationDate=value=>{
+  const raw=String(value||'').trim();
+  if(!raw||/^week-/i.test(raw))return null;
+  const parsed=Date.parse(raw);
+  return Number.isFinite(parsed)?parsed:null;
+ };
  tmflNotifications=items.sort((a,b)=>{
-  const aDate=/^\d{4}-\d{2}-\d{2}$/.test(a.sort);
-  const bDate=/^\d{4}-\d{2}-\d{2}$/.test(b.sort);
-  if(aDate!==bDate)return aDate?-1:1;
-  const order=b.sort.localeCompare(a.sort);
-  return order||a.team.localeCompare(b.team)||a.title.localeCompare(b.title);
+  const ad=notificationDate(a.sort),bd=notificationDate(b.sort);
+  if(ad!==null&&bd!==null&&ad!==bd)return bd-ad;
+  if(ad!==null&&bd===null)return -1;
+  if(ad===null&&bd!==null)return 1;
+  const aw=/^week-(\d+)$/i.exec(String(a.sort||'')),bw=/^week-(\d+)$/i.exec(String(b.sort||''));
+  if(aw&&bw&&Number(aw[1])!==Number(bw[1]))return Number(bw[1])-Number(aw[1]);
+  return String(b.sort||'').localeCompare(String(a.sort||''))||a.team.localeCompare(b.team)||a.title.localeCompare(b.title);
  });
  tmflUpdateNotificationBadge();
 }
