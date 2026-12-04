@@ -76,6 +76,17 @@
       "details": "Targeting Disqualification",
       "date": "2026-12-03",
       "published": true
+    },
+    {
+      "id": "cms-1796357458608-dafpw0",
+      "player": "Michael Irvin",
+      "team": "Cowboys",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "1 Game",
+      "details": "Personal Foul Out on Last Play",
+      "date": "2026-12-03",
+      "published": true
     }
   ]
 }
