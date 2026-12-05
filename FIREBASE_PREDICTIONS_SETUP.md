@@ -14,7 +14,7 @@ This branch prepares a Firestore-only prediction backend for the existing Fireba
 Private profile data. Only the signed-in owner can read or write it. Keep email addresses here only if needed; do not copy them into public prediction documents.
 
 ### `gamePredictions/{uid_gameId}`
-Public game prediction entries. Each document stores the fan's Firebase UID, display name, game ID, week, teams, predicted scores, overtime choice, and update timestamp. It must never contain an email address or password.
+Public game prediction entries. Each document stores the fan's Firebase UID, display name, game ID, week, teams, predicted scores, overtime choice, and server submission timestamp. One immutable document per fan and game preserves the first submitted pick. It must never contain an email address or password.
 
 ### `poolPredictions/{uid_competition_group_week}`
 Public entries for the remaining standings pools: rivalry, division, conference, and league. ISC prediction types are intentionally excluded.
@@ -32,4 +32,4 @@ Public read-only lock documents. The commissioner manages these from Firebase Co
 
 ## Important scoring note
 
-Firestore stores fan-submitted picks, not fan-submitted scores or points. The Fan Portal must calculate leaderboard points from the official schedule/results data it already loads. That keeps clients from writing their own scores. Prediction documents are public so the portal can build public leaderboards without a server function; only the owning fan can create or change their own documents, and lock documents prevent edits after the commissioner closes a competition.
+Firestore stores fan-submitted picks, not fan-submitted scores or points. The Fan Portal calculates leaderboard points from the official schedule/results data it already loads. A fan's first game submission is immutable, matching the previous first-submission scoring rule. That keeps clients from writing their own scores. Prediction documents are public so the portal can build public leaderboards without a server function; only the owning fan can create or change their own documents, and lock documents prevent edits after the commissioner closes a competition.
