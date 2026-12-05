@@ -54,7 +54,11 @@ window.tmflInitSupabase();
 </style>
 <style>
 .tmfl-cup-scroll{overflow-x:auto;padding:8px 0 18px}.tmfl-cup-bracket{display:flex;align-items:stretch;gap:18px;min-width:max-content}.tmfl-cup-round{width:220px;display:flex;flex-direction:column;gap:12px}.tmfl-cup-round h4{margin:0 0 4px}.tmfl-cup-match{border:1px solid #8886;border-radius:8px;padding:8px;background:rgba(128,128,128,.06)}.tmfl-cup-match small{display:block;opacity:.7;margin-bottom:5px}.tmfl-cup-team{display:flex;align-items:center;gap:8px;min-height:29px;border-top:1px solid #8883}.tmfl-cup-seed{min-width:19px;text-align:right;opacity:.8;font-weight:700}.tmfl-cup-name{flex:1;min-width:0;font-size:13px}.tmfl-cup-score{min-width:22px;text-align:right}.tmfl-cup-team input{width:53px;min-width:53px;padding:3px}
-</style><style>.categorized-nav .season-center-nav .nav-menu{width:min(270px,calc(100vw - 24px));min-width:0;max-width:calc(100vw - 24px);box-sizing:border-box;gap:8px}.season-center-nav .season-menu-hint{font-size:12px;line-height:1.4;color:#c7d6e8;margin:0;padding:2px 3px;white-space:normal}.season-center-nav .season-menu-scroll{display:flex;flex-direction:column;gap:5px;max-height:min(235px,55vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-gutter:stable}.categorized-nav .season-center-nav .nav-menu button{flex:0 0 auto;min-height:43px;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:10px 12px;box-sizing:border-box}</style><style>.season-scroll-layout{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:4px;min-height:0;height:min(235px,55vh);grid-template-rows:minmax(0,1fr)}.season-center-nav .season-menu-scroll{display:block;height:min(235px,55vh);overflow-y:scroll;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none}.season-menu-scroll::-webkit-scrollbar{display:none}.season-center-nav .season-menu-scroll button{display:block;margin-bottom:5px}.season-scroll-rail{display:flex;align-items:stretch;justify-content:center;background:#283347;border-radius:8px;padding:0;min-height:0;overflow:hidden}.season-scroll-slider{writing-mode:vertical-lr;direction:ltr;width:12px!important;height:min(235px,55vh);min-height:0;margin:0;accent-color:#c7d6e8;cursor:ns-resize;touch-action:none}</style><style>.expansion-nav>summary{display:block;white-space:nowrap}.expansion-nav>summary:after{content:" ▾";color:#c7d6e8}</style><script data-goatcounter="https://tmfl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body><div id="tmfl-startup-splash" role="status" aria-label="TMFL Fan Portal loading"><div class="loading-panel"><h2>TMFL LOADING</h2><p class="tmfl-loading-message">Loading the TMFL Fan Portal…</p><div class="tmfl-kick-scoreboard">POINTS <strong class="tmfl-kick-points">0</strong></div><div class="kick-field"><div class="kick-goal"></div><div class="kick-arrow"></div><div class="kick-ball"></div></div><div class="kick-instruction" aria-live="polite">While the portal loads, try a field goal! Lock aim, then time your power.</div><div class="kick-meter"><div class="kick-needle"></div></div><button type="button" class="kick-action">LOCK AIM</button></div></div><script>
+</style><style>.categorized-nav .season-center-nav .nav-menu{width:min(270px,calc(100vw - 24px));min-width:0;max-width:calc(100vw - 24px);box-sizing:border-box;gap:8px}.season-center-nav .season-menu-hint{font-size:12px;line-height:1.4;color:#c7d6e8;margin:0;padding:2px 3px;white-space:normal}.season-center-nav .season-menu-scroll{display:flex;flex-direction:column;gap:5px;max-height:min(235px,55vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-gutter:stable}.categorized-nav .season-center-nav .nav-menu button{flex:0 0 auto;min-height:43px;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:10px 12px;box-sizing:border-box}</style><style>.season-scroll-layout{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:4px;min-height:0;height:min(235px,55vh);grid-template-rows:minmax(0,1fr)}.season-center-nav .season-menu-scroll{display:block;height:min(235px,55vh);overflow-y:scroll;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none}.season-menu-scroll::-webkit-scrollbar{display:none}.season-center-nav .season-menu-scroll button{display:block;margin-bottom:5px}.season-scroll-rail{display:flex;align-items:stretch;justify-content:center;background:#283347;border-radius:8px;padding:0;min-height:0;overflow:hidden}.season-scroll-slider{writing-mode:vertical-lr;direction:ltr;width:12px!important;height:min(235px,55vh);min-height:0;margin:0;accent-color:#c7d6e8;cursor:ns-resize;touch-action:none}</style><style>.expansion-nav>summary{display:block;white-space:nowrap}.expansion-nav>summary:after{content:" ▾";color:#c7d6e8}</style><script data-goatcounter="https://tmfl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="./firebase-client.js"></script>
+</head><body><div id="tmfl-startup-splash" role="status" aria-label="TMFL Fan Portal loading"><div class="loading-panel"><h2>TMFL LOADING</h2><p class="tmfl-loading-message">Loading the TMFL Fan Portal…</p><div class="tmfl-kick-scoreboard">POINTS <strong class="tmfl-kick-points">0</strong></div><div class="kick-field"><div class="kick-goal"></div><div class="kick-arrow"></div><div class="kick-ball"></div></div><div class="kick-instruction" aria-live="polite">While the portal loads, try a field goal! Lock aim, then time your power.</div><div class="kick-meter"><div class="kick-needle"></div></div><button type="button" class="kick-action">LOCK AIM</button></div></div><script>
 (function(){
  const splash=document.getElementById('tmfl-startup-splash');
  // Show the interactive kick only once per app-opening session, not on refreshes.
@@ -397,74 +401,97 @@ let tmflAuthMessage='';
 let tmflAuthBusy=false;
 async function accountView(){
  const user=tmflLocalCurrentUser();
- if(user)return '<section class="panel"><h2>Fan Account</h2><p>You are logged in as <strong>'+esc(user.displayName||user.username)+'</strong>.</p><p class="muted">Your fan account is saved in this browser. It will not automatically transfer to another browser or device.</p><div class="actions"><button onclick="tmflLocalSignOut()">Log Out</button></div><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
+ if(user)return '<section class="panel"><h2>Fan Account</h2><p>You are signed in as <strong>'+esc(user.displayName||'TMFL Fan')+'</strong>.</p><p class="muted">Your TMFL Fan Account is available across devices when you sign in with the same email or Google account.</p><div class="actions"><button onclick="tmflLocalSignOut()">Log Out</button></div><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
  const mode=window.tmflAccountMode||'login';
  const create=mode==='create';
- return '<section class="panel"><h2>TMFL Fan Account</h2><p>Sign in to your local TMFL fan account, or create one to save your fan profile in this browser.</p><div class="actions"><button class="'+(!create?'active':'')+'" onclick="tmflSetAccountMode(\'login\')">Log In</button><button class="'+(create?'active':'')+'" onclick="tmflSetAccountMode(\'create\')">Create Account</button></div>'
- +(create?'<label>Username<input id="tmfl-username" maxlength="24" autocomplete="username" placeholder="Choose a username"></label><label>Display Name<input id="tmfl-display-name" maxlength="24" autocomplete="nickname" placeholder="How your name appears"></label><label>Password<input id="tmfl-password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password\',this)">Show password</button><label>Confirm Password<input id="tmfl-password-confirm" type="password" autocomplete="new-password" placeholder="Enter your password again"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password-confirm\',this)">Show password</button><button onclick="tmflCreateLocalAccount()">Create Account</button>'
- :'<label>Username<input id="tmfl-username" maxlength="24" autocomplete="username" placeholder="Your username"></label><label>Password<input id="tmfl-password" type="password" autocomplete="current-password" placeholder="Your password"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password\',this)">Show password</button><button onclick="tmflLocalSignIn()">Log In</button>')
- +'<p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p><p class="muted">Accounts are stored only in this browser. Clearing browser data or switching devices can make the account unavailable. This is a convenience feature, not secure identity verification.</p></section>';
+ return '<section class="panel"><h2>TMFL Fan Account</h2><p>Use Google or your email address and TMFL password. You do not need a GitHub account.</p><div class="actions"><button class="'+(!create?'active':'')+'" onclick="tmflSetAccountMode(\'login\')">Log In</button><button class="'+(create?'active':'')+'" onclick="tmflSetAccountMode(\'create\')">Create Account</button></div>'
+ +(create?'<label>Email Address<input id="tmfl-email" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Display Name<input id="tmfl-display-name" maxlength="40" autocomplete="nickname" placeholder="How your name appears"></label><label>Password<input id="tmfl-password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password\',this)">Show password</button><label>Confirm Password<input id="tmfl-password-confirm" type="password" autocomplete="new-password" placeholder="Enter your password again"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password-confirm\',this)">Show password</button><button onclick="tmflCreateLocalAccount()">Create TMFL Fan Account</button>'
+ :'<label>Email Address<input id="tmfl-email" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="tmfl-password" type="password" autocomplete="current-password" placeholder="Your TMFL password"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password\',this)">Show password</button><button onclick="tmflLocalSignIn()">Log In</button><div class="actions"><button type="button" onclick="tmflGoogleSignIn()">Continue with Google</button></div>')
+ +'<p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p><p class="muted">Your email address is used for account access and is not displayed on public prediction leaderboards.</p></section>';
 }
 
-function tmflFanProfileLink(user){const name=String(user||'');return /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(name)?'<a href="https://github.com/'+encodeURIComponent(name)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)}
+function tmflFanProfileLink(user){return esc(String(user||''))}
 window.tmflShowFanProfile=user=>{window.tmflProfileUser=String(user||'');tab='fan-profile';render()};
 async function tmflFanProfileView(){
  const user=window.tmflProfileUser||'',url='./tmfl-leaderboard.json?ts='+Date.now();
- try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Leaderboard unavailable');const data=await response.json();const p=(Array.isArray(data.players)?data.players:[]).find(x=>String(x.user).toLowerCase()===user.toLowerCase());return '<section class="panel"><h2>Fan Profile</h2>'+(p?'<h3>'+tmflFanProfileLink(p.user)+'</h3><p>Rank: '+esc(p.rank)+' · Points: '+esc(p.points)+'</p><p>Correct outcomes: '+esc(p.correct)+' · Exact scores: '+esc(p.exact)+'</p><p>Scored predictions: '+esc(p.scored)+' · Submissions: '+esc(p.submitted)+'</p>':'<p>This fan has no published leaderboard entry yet.</p>')+'<p class="muted">Public leaderboard statistics only. GitHub authentication and private account details are not accessed.</p><button onclick="tab=\'leaderboard\';render()">Back to Leaderboard</button></section>'}catch(e){return '<section class="panel"><h2>Fan Profile</h2><p>'+esc(e.message)+'</p></section>'}
+ try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Leaderboard unavailable');const data=await response.json();const p=(Array.isArray(data.players)?data.players:[]).find(x=>String(x.user).toLowerCase()===user.toLowerCase());return '<section class="panel"><h2>Fan Profile</h2>'+(p?'<h3>'+tmflFanProfileLink(p.user)+'</h3><p>Rank: '+esc(p.rank)+' · Points: '+esc(p.points)+'</p><p>Correct outcomes: '+esc(p.correct)+' · Exact scores: '+esc(p.exact)+'</p><p>Scored predictions: '+esc(p.scored)+' · Submissions: '+esc(p.submitted)+'</p>':'<p>This fan has no published leaderboard entry yet.</p>')+'<p class="muted">Public leaderboard statistics only. Private account details are not displayed.</p><button onclick="tab=\'leaderboard\';render()">Back to Leaderboard</button></section>'}catch(e){return '<section class="panel"><h2>Fan Profile</h2><p>'+esc(e.message)+'</p></section>'}
 }
 async function tmflLeaderboardView(){
  try{
-  const response=await fetch('./tmfl-leaderboard.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('Leaderboard feed unavailable');
-  const data=await response.json(),rows=Array.isArray(data.players)?data.players:[];
-  return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Free GitHub-powered leaderboard. GitHub Actions updates rankings from submitted prediction issues and official results.</p><p><a href="https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?template=tmfl-prediction.yml" target="_blank" rel="noopener noreferrer">Submit a prediction with GitHub</a></p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>GitHub fan</th><th>Points</th><th>Correct</th><th>Exact</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.rank)+'</td><td>'+tmflFanProfileLink(r.user)+'</td><td>'+esc(r.points)+'</td><td>'+esc(r.correct)+'</td><td>'+esc(r.exact)+'</td><td>'+esc(r.scored)+'</td><td>'+esc(r.submitted)+'</td></tr>').join('')+'</tbody></table></div>':'<p>No submitted predictions yet.</p>')+'<p class="muted">'+esc(data.scoring||'')+'. First submission for each game counts. Public GitHub issues are visible to everyone.</p><button onclick="render()">Refresh leaderboard</button></section>';
- }catch(e){return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Leaderboard is not available yet: '+esc(e.message||'Unknown error')+'</p><button onclick="render()">Try again</button></section>';}
+  const docs=await window.TMFLFirebase.getPublicGamePredictions();
+  docs.sort((a,b)=>{
+   const ta=a.submittedAt&&a.submittedAt.toDate?a.submittedAt.toDate().getTime():0;
+   const tb=b.submittedAt&&b.submittedAt.toDate?b.submittedAt.toDate().getTime():0;
+   return ta-tb;
+  });
+  const seen=new Set(),totals=new Map();
+  for(const pick of docs){
+   const key=String(pick.uid||'')+'|'+String(pick.gameId||'');
+   if(!pick.uid||!pick.gameId||seen.has(key))continue;
+   seen.add(key);
+   if(!totals.has(pick.uid))totals.set(pick.uid,{user:pick.displayName||'TMFL Fan',points:0,correct:0,exact:0,scored:0,submitted:0});
+   const row=totals.get(pick.uid);row.submitted++;
+   const final=official[pick.gameId];
+   if(!final||!Number.isInteger(final.a)||!Number.isInteger(final.h))continue;
+   row.scored++;
+   const predicted=Math.sign(pick.awayScore-pick.homeScore),actual=Math.sign(final.a-final.h);
+   if(predicted===actual){row.correct++;row.points++}
+   if(pick.awayScore===final.a&&pick.homeScore===final.h){row.exact++;row.points+=2}
+  }
+  const rows=[...totals.values()].sort((a,b)=>b.points-a.points||b.exact-a.exact||b.correct-a.correct||a.user.localeCompare(b.user));
+  return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Correct outcome = 1 point; exact score = 2 additional points. The first submission for each fan and game counts.</p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>TMFL Fan</th><th>Points</th><th>Correct</th><th>Exact</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.user)+'</td><td>'+r.points+'</td><td>'+r.correct+'</td><td>'+r.exact+'</td><td>'+r.scored+'</td><td>'+r.submitted+'</td></tr>').join('')+'</tbody></table></div>':'<p>No TMFL Fan Account predictions have been submitted yet.</p>')+'<button onclick="render()">Refresh leaderboard</button></section>';
+ }catch(e){return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Leaderboard is not available yet: '+esc(e.message||'Unknown error')+'</p><button onclick="render()">Try again</button></section>'}
 }
-const TMFL_LOCAL_ACCOUNTS='tmfl-local-fan-accounts-v1';
-const TMFL_LOCAL_SESSION='tmfl-local-fan-session-v1';
 window.tmflAccountMode='login';
-function tmflLocalAccounts(){try{const v=JSON.parse(localStorage.getItem(TMFL_LOCAL_ACCOUNTS)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
-function tmflLocalCurrentUser(){try{const key=localStorage.getItem(TMFL_LOCAL_SESSION);return key?tmflLocalAccounts()[key]||null:null}catch{return null}}
-function tmflSetAccountMode(mode){window.tmflAccountMode=mode==='create'?'create':'login';tmflAuthMessage='';render()}
-async function tmflPasswordHash(password,salt){
- if(!window.crypto?.subtle)throw new Error('Password protection is unavailable in this browser. Open the Fan Portal over HTTPS and try again.');
- const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:120000,hash:'SHA-256'},material,256);
- return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
+function tmflLocalCurrentUser(){
+ const user=window.TMFLFirebase?.auth?.currentUser;
+ return user?{uid:user.uid,email:user.email||'',displayName:user.displayName||'TMFL Fan'}:null;
 }
+function tmflSetAccountMode(mode){window.tmflAccountMode=mode==='create'?'create':'login';tmflAuthMessage='';render()}
+function tmflAuthFields(){return {
+ email:document.getElementById('tmfl-email')?.value.trim()||'',
+ displayName:document.getElementById('tmfl-display-name')?.value.trim()||'',
+ password:document.getElementById('tmfl-password')?.value||'',
+ confirm:document.getElementById('tmfl-password-confirm')?.value||''
+}}
 function tmflToggleLocalPassword(inputId,button){const input=document.getElementById(inputId);if(!input||!button)return;const show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'Hide password':'Show password';button.setAttribute('aria-pressed',String(show))}
-function tmflAuthFields(){return {username:document.getElementById('tmfl-username')?.value.trim()||'',displayName:document.getElementById('tmfl-display-name')?.value.trim()||'',password:document.getElementById('tmfl-password')?.value||'',confirm:document.getElementById('tmfl-password-confirm')?.value||''}}
 function tmflShowAuthMessage(message){tmflAuthMessage=message;const el=document.getElementById('tmfl-auth-message');if(el)el.textContent=message}
 async function tmflCreateLocalAccount(){
- if(tmflAuthBusy)return;const f=tmflAuthFields(),key=f.username.toLowerCase();
- if(!/^[a-zA-Z0-9_]{3,24}$/.test(f.username)){tmflShowAuthMessage('Username must be 3–24 characters and use only letters, numbers, or underscores.');return}
+ if(tmflAuthBusy)return;
+ const f=tmflAuthFields();
+ if(!f.email||!f.email.includes('@')){tmflShowAuthMessage('Enter a valid email address.');return}
  if(f.password.length<8){tmflShowAuthMessage('Choose a password with at least 8 characters.');return}
  if(f.password!==f.confirm){tmflShowAuthMessage('The passwords do not match.');return}
- const accounts=tmflLocalAccounts();if(accounts[key]){tmflShowAuthMessage('That username is already registered in this browser.');return}
- tmflAuthBusy=true;tmflShowAuthMessage('Creating your account…');
+ tmflAuthBusy=true;tmflShowAuthMessage('Creating your TMFL Fan Account…');
  try{
-  const salt=Array.from(crypto.getRandomValues(new Uint8Array(16)));
-  const passwordHash=await tmflPasswordHash(f.password,salt);
-  accounts[key]={username:f.username,displayName:f.displayName||f.username,salt,passwordHash,createdAt:new Date().toISOString()};
-  localStorage.setItem(TMFL_LOCAL_ACCOUNTS,JSON.stringify(accounts));localStorage.setItem(TMFL_LOCAL_SESSION,key);
-  tmflAuthMessage='Your local fan account has been created.';window.tmflAccountMode='login';render();
+  await window.TMFLFirebase.createEmailAccount(f.email,f.password,f.displayName);
+  tmflAuthMessage='Your TMFL Fan Account has been created.';
+  window.tmflAccountMode='login';render();
  }catch(e){tmflShowAuthMessage(e.message||'Could not create your account.')}
  finally{tmflAuthBusy=false}
 }
 async function tmflLocalSignIn(){
- if(tmflAuthBusy)return;const f=tmflAuthFields(),key=f.username.toLowerCase(),user=tmflLocalAccounts()[key];
- if(!user){tmflShowAuthMessage('No local account was found with that username.');return}
- if(!f.password){tmflShowAuthMessage('Enter your password.');return}
+ if(tmflAuthBusy)return;
+ const f=tmflAuthFields();
+ if(!f.email||!f.password){tmflShowAuthMessage('Enter your email address and password.');return}
  tmflAuthBusy=true;tmflShowAuthMessage('Signing in…');
- try{
-  const hash=await tmflPasswordHash(f.password,user.salt);
-  if(hash!==user.passwordHash)throw new Error('Incorrect password. Please try again.');
-  localStorage.setItem(TMFL_LOCAL_SESSION,key);tmflAuthMessage='You are logged in.';render();
- }catch(e){tmflShowAuthMessage(e.message||'Could not sign in.')}
+ try{await window.TMFLFirebase.signInEmail(f.email,f.password);tmflAuthMessage='You are signed in.';render()}
+ catch(e){tmflShowAuthMessage(e.message||'Could not sign in.')}
  finally{tmflAuthBusy=false}
 }
-function tmflLocalSignOut(){try{localStorage.removeItem(TMFL_LOCAL_SESSION)}catch{}tmflAuthMessage='You have logged out. Your local account remains saved in this browser.';window.tmflAccountMode='login';render()}
-window.tmflCreateLocalAccount=tmflCreateLocalAccount;window.tmflLocalSignIn=tmflLocalSignIn;window.tmflLocalSignOut=tmflLocalSignOut;
+async function tmflGoogleSignIn(){
+ try{await window.TMFLFirebase.signInGoogle();tmflAuthMessage='You are signed in.';render()}
+ catch(e){tmflShowAuthMessage(e.message||'Google sign-in failed.')}
+}
+async function tmflLocalSignOut(){
+ try{await window.TMFLFirebase.signOut();tmflAuthMessage='You have logged out.';window.tmflAccountMode='login';render()}
+ catch(e){tmflShowAuthMessage(e.message||'Could not log out.')}
+}
+window.tmflCreateLocalAccount=tmflCreateLocalAccount;
+window.tmflLocalSignIn=tmflLocalSignIn;
+window.tmflLocalSignOut=tmflLocalSignOut;
+window.tmflGoogleSignIn=tmflGoogleSignIn;
+window.addEventListener('tmfl-firebase-auth-changed',()=>{if(typeof render==='function')render()});
 
 // Draft Central now contains only the regular league draft.
 
@@ -603,8 +630,8 @@ function tmflPoolSavePick(key,team){tmflPoolWrite(key,team);render()}
 function tmflPoolView(){
  const type=tmflPoolType,contexts=tmflPoolContext(type),isRanking=contexts.length>0;
  const nav='<div class="actions" style="display:flex;flex-wrap:wrap;gap:8px">'+TMFL_POOL_TYPES.filter(([id])=>tmflPoolAllowed.includes(id)).map(([id,label])=>'<button type="button" class="'+(type===id?'active':'')+'" onclick="tmflPoolChoose(\''+id+'\')">'+esc(label)+'</button>').join('')+'</div>';
- const intro='<section class="panel"><h2>Independent TMFL Prediction Pools</h2><p>Each pool has its own predictions, scoring and leaderboard. Picks save to this browser. Submit your saved predictions with GitHub to enter the public leaderboard.</p>'+nav+'</section>';
- const leaderboard='<p><button type="button" onclick="tmflSubmitPool(&quot;'+type+'&quot;)">Submit Saved Predictions with GitHub</button></p>';
+ const intro='<section class="panel"><h2>Independent TMFL Prediction Pools</h2><p>Each pool has its own predictions, scoring and leaderboard. Picks save in this browser until you submit them to your TMFL Fan Account.</p>'+nav+'</section>';
+ const leaderboard='<p><button type="button" onclick="tmflSubmitPool(&quot;'+type+'&quot;)">Submit Predictions</button></p>';
  if(isRanking){
  const names=contexts.map(x=>x[0]);if(!names.includes(tmflPoolGroup))tmflPoolGroup=names[0];
  const teams=contexts.find(x=>x[0]===tmflPoolGroup)[1],weekly=['division','conference','league'].includes(type),key=type+'|'+(weekly?'week-'+tmflPoolWeek+'|':'')+tmflPoolGroup,data=tmflPoolRead(),saved=Array.isArray(data[key])?data[key]:[];
@@ -620,29 +647,49 @@ function tmflPoolPage(types,initial){
  return tmflPoolView();
 }
 const TMFL_PUBLIC_POOL_BOARDS=[['rivalry','Rivalry Standings Predictor'],['division','End-of-Week Division Standings'],['conference','End-of-Week Conference Standings'],['league','End-of-Week League Standings']];
-function tmflSubmitPool(type){
+async function tmflSubmitPool(type){
+ if(!tmflLocalCurrentUser()){alert('Log in to your TMFL Fan Account to submit predictions.');tab='account';render();return}
  const saved=tmflPoolRead();
  let entries=Object.entries(saved).filter(([key,value])=>key.startsWith(type+'|')&&value!==''&&value!=null);
  if(!entries.length){alert('Make a prediction in this competition before submitting.');return}
  if(['division','conference','league','rivalry'].includes(type)){
-  const group=tmflPoolGroup,week=tmflPoolWeek;
-  const key=type+'|'+(['division','conference','league'].includes(type)?'week-'+week+'|':'')+group;
+  const key=type+'|'+(['division','conference','league'].includes(type)?'week-'+tmflPoolWeek+'|':'')+tmflPoolGroup;
   if(Object.prototype.hasOwnProperty.call(saved,key))entries=[[key,saved[key]]];
  }
- const payload={version:1,competition:type,picks:Object.fromEntries(entries)};
- const body='TMFL public prediction submission. This issue is public. Do not include personal information.\n\n'+
-  '```json\n'+JSON.stringify(payload,null,2)+'\n```';
- const title='TMFL Pool Prediction: '+type;
- const url='https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
- if(url.length>7800){alert('This submission is too large for a GitHub issue URL.');return}
- window.open(url,'_blank','noopener,noreferrer');
+ try{
+  for(const [key,value] of entries){
+   const parts=key.split('|');
+   let week=0,group='';
+   if(parts.length===3){week=Number((parts[1].match(/week-(\\d+)/)||[])[1]||0);group=parts[2]}
+   else group=parts[1]||'Overall';
+   const list=Array.isArray(value)?value:[];
+   const picks=Object.fromEntries(list.map((team,index)=>[String(index+1),team]).filter(([,team])=>!!team));
+   if(!Object.keys(picks).length)continue;
+   await window.TMFLFirebase.savePoolPrediction({competition:type,group,week,picks});
+  }
+  alert('Your '+type+' prediction has been submitted to the TMFL Fan Portal.');
+ }catch(e){alert(e.message||'Your prediction could not be submitted.')}
 }
 async function tmflPublicPoolLeaderboard(type){
  try{
-  const response=await fetch('./tmfl-pool-leaderboards.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('Public leaderboard feed is not published yet');
-  const data=await response.json(),rows=Array.isArray(data.boards?.[type])?data.boards[type]:[];
-  return rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>GitHub fan</th><th>Points</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.rank)+'</td><td>'+tmflFanProfileLink(r.user)+'</td><td>'+esc(r.points)+'</td><td>'+esc(r.scored)+'</td><td>'+esc(r.submitted)+'</td></tr>').join('')+'</tbody></table></div>':'<p>No public submissions for this competition yet.</p>';
+  const docs=await window.TMFLFirebase.getPublicPoolPredictions(type);
+  const totals=new Map(),seenEntries=new Set();
+  for(const doc of docs){
+   if(!doc.uid)continue;
+   const entryKey=[doc.uid,doc.competition,doc.group,Number(doc.week)||0].join('|');
+   if(seenEntries.has(entryKey))continue;
+   seenEntries.add(entryKey);
+   if(!totals.has(doc.uid))totals.set(doc.uid,{user:doc.displayName||'TMFL Fan',points:0,scored:0,submitted:0});
+   const row=totals.get(doc.uid);row.submitted++;
+   const actual=tmflPoolActual(type,doc.group,Number(doc.week)||0);
+   const picks=doc.picks&&typeof doc.picks==='object'?Object.keys(doc.picks).sort((a,b)=>Number(a)-Number(b)).map(k=>doc.picks[k]):[];
+   if(actual&&picks.length===actual.length&&new Set(picks).size===picks.length){
+    const points=tmflPoolPoints(picks,actual);
+    if(points!==null){row.points+=points;row.scored++}
+   }
+  }
+  const rows=[...totals.values()].sort((a,b)=>b.points-a.points||b.scored-a.scored||b.submitted-a.submitted||a.user.localeCompare(b.user));
+  return rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>TMFL Fan</th><th>Points</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.user)+'</td><td>'+r.points+'</td><td>'+r.scored+'</td><td>'+r.submitted+'</td></tr>').join('')+'</tbody></table></div>':'<p>No public TMFL Fan Account submissions for this competition yet.</p>';
  }catch(e){return '<p class="muted">'+esc(e.message||'Leaderboard unavailable')+'.</p>'}
 }
 let tmflLeaderboardMode='regular';
@@ -657,7 +704,7 @@ function tmflPoolLeaderboardsView(){
   return header+'<div id="tmfl-selected-leaderboard"><section class="panel"><h3>Game Predictor Leaderboard</h3>'+tmflLoadingHTML()+'</section></div>';
  }
  tmflPublicPoolLeaderboard(tmflLeaderboardMode).then(html=>{if(tab==='pool-leaderboards'&&tmflLeaderboardMode===selected[0]){const el=document.getElementById('tmfl-selected-leaderboard');if(el)el.innerHTML=html}});
- return header+'<section class="panel"><h3>'+esc(selected[1])+' Leaderboard</h3><p class="muted">Public GitHub submissions only. Browser-saved predictions are not automatically public.</p><button onclick="tmflSubmitPool(\''+selected[0]+'\')">Submit Saved Predictions with GitHub</button><div id="tmfl-selected-leaderboard">'+tmflLoadingHTML()+'</div></section>';
+ return header+'<section class="panel"><h3>'+esc(selected[1])+' Leaderboard</h3><p class="muted">Public TMFL Fan Account submissions.</p><button onclick="tmflSubmitPool(\''+selected[0]+'\')">Submit Predictions</button><div id="tmfl-selected-leaderboard">'+tmflLoadingHTML()+'</div></section>';
 }
 function render(){tmflDivisionRecordCache=null;const tmflSignedIn=!!tmflLocalCurrentUser();const tmflRestrictedTabs=['notifications','favorite-team','favorite-detail','games','standings-predictor','rivalry-predictor','final-standings','playoffs','brackets','prediction-history','accuracy','weekly-picks','achievements','pool-leaderboards','prediction-pools'];if(!tmflSignedIn&&tmflRestrictedTabs.includes(tab))tab='home';if(tmflSignedIn&&!document.querySelector('nav button[data-tab="'+tab+'"]')&&tab!=='favorite-detail')tab='home';try{sessionStorage.setItem(TMFL_LAST_TAB,tab)}catch{}const tmflNavGroups=[...document.querySelectorAll('nav.categorized-nav > details')];tmflNavGroups.forEach(group=>{group.hidden=!tmflSignedIn&&group.classList.contains('predictions-nav');});document.querySelectorAll('nav button').forEach(b=>{b.hidden=!tmflSignedIn&&tmflRestrictedTabs.includes(b.dataset.tab);b.classList.toggle('active',b.dataset.tab===tab)});const tmflNotifBell=document.getElementById('tmfl-notif-bell');if(tmflNotifBell)tmflNotifBell.hidden=!tmflSignedIn;try{document.getElementById('app').innerHTML=({home:homeView,account:()=>{const el=document.createElement("div");el.innerHTML="<section><h2>Fan Account</h2>'+tmflLoadingHTML()+'</section>";accountView().then(html=>{if(tab==="account")document.getElementById("app").innerHTML=html});return el.innerHTML},"regular-draft":()=>{tmflPublishedDraftView("regular").then(html=>{if(tab==="regular-draft")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Regular Draft</h2><p>Loading published draft…</p></section>'},"expansion-draft-central":()=>{tmflPublishedDraftView("expansion").then(html=>{if(tab==="expansion-draft-central")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion Draft</h2><p>Loading published expansion draft…</p></section>'},"welcome-league":()=>{tmflPublishedDraftView("welcome").then(html=>{if(tab==="welcome-league")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Welcome to the League</h2><p>Loading player announcements…</p></section>'},"fan-profile":()=>{tmflFanProfileView().then(html=>{if(tab==='fan-profile')document.getElementById('app').innerHTML=html});return '<section class="panel"><h2>Fan Profile</h2><p>Loading public statistics…</p></section>'},leaderboard:()=>{const el=document.createElement("div");el.innerHTML="<section class='panel'><h2>Fan Leaderboard</h2>'+tmflLoadingHTML()+'</section>";tmflLeaderboardView().then(html=>{if(tab==="leaderboard")document.getElementById("app").innerHTML=html});return el.innerHTML},"prediction-pools":tmflPoolView,"standings-predictor":()=>tmflPoolPage(["division","conference","league"],"division"),"rivalry-predictor":()=>tmflPoolPage(["rivalry"],"rivalry"),"pool-leaderboards":tmflPoolLeaderboardsView,games:gamesView,"prediction-history":predictionHistoryView,"season-records":seasonRecordsView,"regular-schedule":tmflRegularScheduleView,standings:standingsView,"rivalry-standings":rivalryStandingsView,accuracy:accuracyView,recaps:recapsView,tmsn:tmsnView,history:historyView,expansion:tmflExpansionView,"expansion-announcements":tmflExpansionAnnouncementsView,"expansion-graphics":()=>{tmflExpansionGraphicsView().then(html=>{if(tab==="expansion-graphics")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion Announcement Graphics</h2><p>Loading published graphics…</p></section>'},"expansion-league-schedule":()=>{tmflExpansionLeagueView("schedule").then(html=>{if(tab==="expansion-league-schedule")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Schedule</h2><p>Loading published information…</p></section>'},"expansion-league-standings":()=>{tmflExpansionLeagueView("standings").then(html=>{if(tab==="expansion-league-standings")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Standings</h2><p>Loading published information…</p></section>'},"expansion-league-results":()=>{tmflExpansionLeagueView("results").then(html=>{if(tab==="expansion-league-results")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Results</h2><p>Loading published information…</p></section>'},"expansion-league-playoffs":()=>{tmflExpansionLeagueView("playoffs").then(html=>{if(tab==="expansion-league-playoffs")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Playoff Seeding &amp; Bracket</h2><p>Loading published information…</p></section>'},"expansion-draft":()=>{tmflExpansionDraftView().then(html=>{if(tab==="expansion-draft")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion Draft</h2><p>Loading published expansion draft…</p></section>'},rules:rulesView,"final-standings":finalStandingsView,picture:playoffPictureView,playoffs:playoffsView,"playoff-results":playoffResultsView,brackets:bracketsView,"favorite-team":favoriteTeamDashboardView,notifications:()=>{if(!tmflNotificationFeedLoaded)tmflRefreshNotifications();if(!tmflHighlightsLoaded&&!tmflHighlightsRequest)tmflLoadHighlights();return tmflNotificationsView()},"favorite-detail":favoriteTeamDetailView,teams:teamProfilesView,"head-to-head":headToHeadView,"fan-polls":()=>{if(!tmflPollCache.ready){loadTmflPolls()}return fanPollsView()},news:()=>{if(tmflNewsCache===null)loadTmflNews();return newsCenterView()},"ir-suspensions":tmflDisciplineView,"weekly-picks":weeklyPicksView,achievements:achievementsView,awards:weeklyAwardsView,records:leagueRecordsView,archive:seasonArchiveView,hof:hallOfFameView,"gotw-request":gotwRequestView}[tab])()}catch(error){console.error('TMFL dashboard render failed:',error);const app=document.getElementById('app');if(app)app.innerHTML='<section class="panel"><h2>TMFL could not finish loading this view</h2><p>The page shell is running, but this view encountered a script error.</p><p class="muted">'+esc(String(error&&error.message||error))+'</p><button type="button" onclick="location.reload()">Reload Portal</button></section>'}}
 
@@ -924,7 +971,7 @@ function predictionHistoryView(){
  const picks=bracket().games;
  const rows=SCHEDULE.filter(g=>normalize(g,picks[g.id])).sort((a,b)=>b.week-a.week||a.id.localeCompare(b.id));
  const correct=(a,b)=>Math.sign(a.a-a.h)===Math.sign(b.a-b.h);
- return '<div class="panel"><h2>My Prediction History</h2><p class="muted">Locally saved predictions for '+esc(state.current)+'. These are not proof of GitHub leaderboard submission.</p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Game</th><th>Matchup</th><th>My pick</th><th>Official</th><th>Points</th></tr></thead><tbody>'+rows.map(g=>{const p=normalize(g,picks[g.id]),o=officialResult(g),points=o?(correct(p,o)?1:0)+(p.a===o.a&&p.h===o.h?2:0):null;return '<tr><td>'+esc(g.id)+'</td><td>'+esc(g.away)+' @ '+esc(g.home)+'</td><td>'+p.a+'–'+p.h+(p.ot?' OT':'')+'</td><td>'+(o?o.a+'–'+o.h:'Pending')+'</td><td>'+(points===null?'—':points)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p>No saved predictions yet.</p>')+'</div>';
+ return '<div class="panel"><h2>My Prediction History</h2><p class="muted">Locally saved predictions for '+esc(state.current)+'. Submit them from the Game Predictor to enter the public TMFL leaderboard.</p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Game</th><th>Matchup</th><th>My pick</th><th>Official</th><th>Points</th></tr></thead><tbody>'+rows.map(g=>{const p=normalize(g,picks[g.id]),o=officialResult(g),points=o?(correct(p,o)?1:0)+(p.a===o.a&&p.h===o.h?2:0):null;return '<tr><td>'+esc(g.id)+'</td><td>'+esc(g.away)+' @ '+esc(g.home)+'</td><td>'+p.a+'–'+p.h+(p.ot?' OT':'')+'</td><td>'+(o?o.a+'–'+o.h:'Pending')+'</td><td>'+(points===null?'—':points)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p>No saved predictions yet.</p>')+'</div>';
 }
 function seasonRecordsView(){
  const finals=SCHEDULE.map(g=>({g,r:officialResult(g)})).filter(x=>x.r);
@@ -1146,17 +1193,18 @@ window.deleteHistoryEntry=year=>{if(!confirm('Delete TMFL history for '+year+'?'
 
 function rulesView(){return `<div class="panel"><h2>TMFL Rules & Scoring Guide</h2><p class="muted">How standings, predictions, and the postseason work.</p></div><div class="grid"><div class="panel"><h3>Regular-season TMFL points</h3><table><tbody><tr><td>Shutout win (regulation)</td><td>+6</td></tr><tr><td>Regulation win</td><td>+5</td></tr><tr><td>Overtime win</td><td>+4</td></tr><tr><td>Tie (including OT tie)</td><td>+3 each</td></tr><tr><td>Overtime loss</td><td>+1</td></tr><tr><td>Regulation loss</td><td>0</td></tr><tr><td>Shutout loss (regulation)</td><td>−1</td></tr><tr><td>Undefeated win bonus after Week 1</td><td>+2</td></tr><tr><td>Lossless bonus per game after Week 1 (0 losses, at least 1 tie)</td><td>+1</td></tr></tbody></table><p class="muted">The undefeated bonus applies to wins after Week 1 while a team's played games remain all wins. A bye does not end the streak; a loss or tie does. The lossless bonus awards +1 for each game played in Week 2 or later when a team finishes that game with zero losses and at least one tie. This includes the first tie and subsequent wins or ties while lossless. A bye awards no points. A loss ends future lossless bonuses; points already earned remain.</p></div><div class="panel"><h3>Standings order</h3><p>Teams are ranked by win percentage, division winning percentage, TMFL points, points scored, points allowed, point differential, home winning percentage (sixth tiebreaker), then away winning percentage (seventh tiebreaker). Streak (W, L, or T followed by consecutive games) is displayed but never used to break ties. Alphabetical order is the final display fallback.</p><p class="muted">Win percentage is the primary ranking criterion, not merely a displayed statistic.</p></div><div class="panel"><h3>Playoff format</h3><p>Seven teams from each conference qualify: four division winners and three wild cards. The #1 seed receives a bye. Wild Card matchups are #2 vs #7, #3 vs #6, and #4 vs #5. The Divisional Round reseeds the surviving teams. Playoff games must have a winner.</p></div><div class="panel"><h3>Prediction rules</h3><p>Game predictions are stored locally per prediction set. Official finals lock game score predictions and enable green/red score comparisons. Standings predictions lock after the first official final of a week and unlock once every scheduled game in that week is final. Standings accuracy updates only after a fully completed week.</p><p>Playoff predictions close after the first official playoff final. The public portal unlocks playoff predictions after all 18 regular-season weeks have official finals.</p></div><div class="panel"><h3>Published results</h3><p>Only the site owner can publish shared official results by updating the public HTML file. Fan predictions are personal to each browser and are not submitted to the site owner.</p></div></div>`}
 
-function submitGitHubPrediction(id){
+async function submitTMFLPrediction(id){
  const g=SCHEDULE.find(g=>g.id===id);
- if(!g){alert('Game not found.');return;}
- if(officialResult(g)||isPredictionWeekLocked(g.week)){alert('Predictions are locked for this game.');return;}
- const away=document.getElementById(id+'-a')?.value;
- const home=document.getElementById(id+'-h')?.value;
- if(away===''||home===''||!Number.isInteger(Number(away))||!Number.isInteger(Number(home))||Number(away)<0||Number(home)<0||Number(away)>999||Number(home)>999){alert('Enter a valid whole-number score for both teams first.');return;}
+ if(!g){alert('Game not found.');return}
+ if(officialResult(g)||isPredictionWeekLocked(g.week)){alert('Predictions are locked for this game.');return}
+ const away=document.getElementById(id+'-a')?.value,home=document.getElementById(id+'-h')?.value;
+ if(away===''||home===''||!Number.isInteger(Number(away))||!Number.isInteger(Number(home))||Number(away)<0||Number(home)<0||Number(away)>999||Number(home)>999){alert('Enter a valid whole-number score for both teams first.');return}
+ if(!tmflLocalCurrentUser()){alert('Log in to your TMFL Fan Account to submit predictions.');tab='account';render();return}
  const overtime=!!document.getElementById(id+'-ot')?.checked;
- const body='### Game ID\\n\\n'+id+'\\n\\n### Away score\\n\\n'+away+'\\n\\n### Home score\\n\\n'+home+'\\n\\n### Overtime\\n\\n'+(overtime?'Yes':'No');
- const url='https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?title='+encodeURIComponent('TMFL Prediction')+'&body='+encodeURIComponent(body);
- window.open(url,'_blank','noopener,noreferrer');
+ try{
+  await window.TMFLFirebase.saveGamePrediction({gameId:id,week:Number(g.week),awayTeam:g.away,homeTeam:g.home,awayScore:Number(away),homeScore:Number(home),overtime});
+  alert('Your prediction has been submitted to the TMFL Fan Portal.');
+ }catch(e){alert(e.message||'Your prediction could not be submitted.')}
 }
 function gameCard(g,admin=false){
  let final=normalize(g,official[g.id]),pick=normalize(g,bracket().games[g.id]);
@@ -1164,7 +1212,7 @@ function gameCard(g,admin=false){
  const outcome=v=>v.a===v.h?'T':v.a>v.h?'A':'H';
  const correct=final&&pick&&outcome(final)===outcome(pick);
  const verdict=!admin&&final&&pick?`<div class="muted" style="margin-top:8px"><strong>Official final: ${esc(g.away)} ${final.a} – ${final.h} ${esc(g.home)}${final.ot?' (OT)':''}</strong></div>`:'';
- return `<div class="game"><div class="row space"><strong>${esc(g.away)} @ ${esc(g.home)}</strong><span class="pill">${esc(g.slot==='GOTW'?'Game of the Week':g.slot||'Not Aired')}</span></div><div class="muted">${id} ${final?'• OFFICIAL FINAL':v?'• Projected':'• Unpicked'}</div><div class="teamrow"><strong>${esc(g.away)}</strong><input aria-label="${esc(g.away)} score" class="score" type="number" min="0" max="999" id="${id}-a" value="${vA}" ${locked?'disabled':''}></div><div class="teamrow"><strong>${esc(g.home)}</strong><input aria-label="${esc(g.home)} score" class="score" type="number" min="0" max="999" id="${id}-h" value="${vH}" ${locked?'disabled':''}></div><label><input type="checkbox" id="${id}-ot" ${display?.ot?'checked':''} ${locked?'disabled':''}> Overtime</label><div class="actions"><button ${locked?'disabled':''} onclick="setScore('${id}',${admin})">${admin?'Set Official Result':'Save Prediction'}</button><button ${locked?'disabled':''} onclick="clearScore('${id}',${admin})">Clear</button></div>${!admin&&!final?`<div class="actions"><button ${locked?'disabled title="Predictions locked"':''} onclick="submitGitHubPrediction(\'${id}\')">Submit Prediction to GitHub</button></div>`:""}${verdict}${v&&v.a===v.h?'<p class="muted">Tie: 3 points each, including overtime ties.</p>':''}${v&&v.ot&&(v.a===0||v.h===0)?'<p class="warning">OT shutout requires a TMFL ruling.</p>':''}</div>`
+ return `<div class="game"><div class="row space"><strong>${esc(g.away)} @ ${esc(g.home)}</strong><span class="pill">${esc(g.slot==='GOTW'?'Game of the Week':g.slot||'Not Aired')}</span></div><div class="muted">${id} ${final?'• OFFICIAL FINAL':v?'• Projected':'• Unpicked'}</div><div class="teamrow"><strong>${esc(g.away)}</strong><input aria-label="${esc(g.away)} score" class="score" type="number" min="0" max="999" id="${id}-a" value="${vA}" ${locked?'disabled':''}></div><div class="teamrow"><strong>${esc(g.home)}</strong><input aria-label="${esc(g.home)} score" class="score" type="number" min="0" max="999" id="${id}-h" value="${vH}" ${locked?'disabled':''}></div><label><input type="checkbox" id="${id}-ot" ${display?.ot?'checked':''} ${locked?'disabled':''}> Overtime</label><div class="actions"><button ${locked?'disabled':''} onclick="setScore('${id}',${admin})">${admin?'Set Official Result':'Save Prediction'}</button><button ${locked?'disabled':''} onclick="clearScore('${id}',${admin})">Clear</button></div>${!admin&&!final?`<div class="actions"><button ${locked?'disabled title="Predictions locked"':''} onclick="submitTMFLPrediction(\'${id}\')">Submit Prediction</button></div>`:""}${verdict}${v&&v.a===v.h?'<p class="muted">Tie: 3 points each, including overtime ties.</p>':''}${v&&v.ot&&(v.a===0||v.h===0)?'<p class="warning">OT shutout requires a TMFL ruling.</p>':''}</div>`
 }
 const regularClearStatus=()=>{const weeks=Array.from({length:18},(_,i)=>i+1).map(w=>({week:w,games:gamesByWeek(w)})).filter(w=>w.games.length);const partial=weeks.find(w=>{const posted=w.games.filter(g=>officialResult(g)).length;return posted>0&&posted<w.games.length});const latestFinal=weeks.reduce((max,w)=>w.games.some(g=>officialResult(g))?Math.max(max,w.week):max,0);const cutoff=Math.max(latestFinal,0,...readLockedWeeks());return {partial,cutoff,weeksLeft:Math.max(0,18-cutoff)};};
 function gamesView(){let gs=gamesByWeek(state.week),playing=new Set(gs.flatMap(g=>[g.away,g.home])),byes=TEAMS.filter(t=>!playing.has(t));const weekLocked=isPredictionWeekLocked(state.week),clearStatus=regularClearStatus();return `<div class="panel"><div class="row space"><h2>Week ${state.week}</h2><button ${weekLocked?'disabled title="Predictions are locked for this week"':''} onclick="clearWeekPredictions()">Clear Week Predictions</button><button onclick="clearAllRegularPredictions()">Clear Next ${clearStatus.weeksLeft} ${clearStatus.weeksLeft===1?'Week':'Weeks'}</button><label>Choose week <select onchange="state.week=Number(this.value);persist();render()">${Array.from({length:18},(_,i)=>`<option value="${i+1}" ${state.week===i+1?'selected':''}>Week ${i+1}</option>`).join('')}</select></label></div><p class="muted note">Enter predicted scores and mark overtime when needed. A week locks permanently as soon as its first official final is published; saved predictions remain visible but cannot be changed. Official results override fan predictions in the standings. Once a game is final, your saved prediction remains visible for comparison: green scores are exact, red scores are incorrect, and ✓ / ✕ shows whether you picked the correct winner. Every fan's predictions are saved independently in their browser.</p>${weekLocked?'<p class="warning"><strong>Predictions locked.</strong> The first official final has been published for this week. You can still view your saved predictions, but this week will not reopen.</p>':''}${byes.length?`<p class="muted">Bye: ${byes.map(esc).join(', ')}</p>`:''}</div><div class="grid">${gs.map(g=>gameCard(g)).join('')}</div>`}
