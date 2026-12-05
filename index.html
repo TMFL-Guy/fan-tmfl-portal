@@ -440,6 +440,7 @@ window.tmflFirebaseSignIn=tmflFirebaseSignIn;
 window.tmflFirebaseGoogleSignIn=tmflFirebaseGoogleSignIn;
 window.tmflFirebaseSignOut=tmflFirebaseSignOut;
 window.tmflFirebaseAuth.onAuthStateChanged(()=>{if(typeof tab!=='undefined'&&['account','fan-polls'].includes(tab))render()});
+function tmflLocalCurrentUser(){return window.tmflFirebaseAuth?.currentUser||null;}
 
 // Draft Central now contains only the regular league draft.
 
