@@ -15,8 +15,12 @@
   }
   if (!firebase.apps.length) firebase.initializeApp(config);
 
+  // Reuse the same Firebase Auth and Firestore instances used by the
+  // existing TMFL Firebase SSO implementation on the migration branch.
   const auth = firebase.auth();
   const db = firebase.firestore();
+  window.tmflFirebaseAuth = auth;
+  window.tmflFirestore = db;
   const serverTimestamp = () => firebase.firestore.FieldValue.serverTimestamp();
 
   function requireUser() {
