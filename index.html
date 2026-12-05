@@ -3,18 +3,22 @@
 :root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#f6f6f7;background:#0c1017}*{box-sizing:border-box}body{margin:0}header{background:#a80922;border-bottom:3px solid #fff;padding:20px max(18px,calc((100vw - 1160px)/2))}h1{margin:0;font-size:clamp(26px,4vw,42px)}h2{margin:8px 0 12px}h3{margin:10px 0}main{max-width:1160px;margin:auto;padding:18px}nav,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{margin-bottom:16px}button,select,input{font:inherit}button{cursor:pointer;background:#283347;color:white;border:1px solid #526078;border-radius:7px;padding:9px 11px}button:hover{background:#41516d}button.selected,button.active{background:#b70e2a;border-color:#f5a2b1}button:disabled{opacity:.55;cursor:default}input,select{background:#1e293b;border:1px solid #60708a;color:white;border-radius:6px;padding:7px;max-width:100%}input[type=number]{width:75px}input[type=file]{width:100%}.panel{background:#161e2b;border:1px solid #3b485c;border-radius:11px;padding:16px;margin-bottom:15px}.muted{color:#b4c1d2;font-size:13px}.warning{border-left:4px solid #e7b659;padding:10px;background:#3b3021}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}.game{background:#202c3d;border:1px solid #42526a;border-radius:9px;padding:12px}.teamrow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:7px 0}.teamrow strong{flex:1}.score{width:72px}.pill{display:inline-block;padding:3px 7px;border-radius:5px;background:#344258;font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:13px}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;overflow:hidden}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:7px 5px;border-bottom:1px solid #3c495b;text-align:left}th{color:#c7d6e8}tr.seeded{background:#263c4d}.bracket{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}.match{background:#233045;padding:10px;margin:7px 0;border-radius:7px}.match button{display:block;width:100%;text-align:left;margin:4px 0}.inline{display:inline-block}.space{justify-content:space-between}label{font-size:14px}.note{line-height:1.5}footer{text-align:center;color:#aebccc;padding:22px}a{color:#bcd8ff}@media(max-width:600px){main{padding:10px}.panel{padding:12px}}
 .seeded td:first-child{font-weight:700}.panel .row[role=group]{margin-bottom:10px}.panel .row[role=group] button{flex:1;min-width:115px}.standing-row-right{background:rgba(28,135,64,.17)}.standing-row-wrong{background:rgba(195,42,50,.12)}.standing-right{color:#67e895;font-weight:700}.standing-wrong{color:#ff8d93;font-weight:700}.mini-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #3c495b}.mini-row:last-child{border-bottom:0}.game h3{margin-top:0}nav button[hidden]{display:none!important}.nav-group{position:relative}.nav-group>summary{list-style:none;cursor:pointer;background:#283347;color:white;border:1px solid #526078;border-radius:7px;padding:9px 12px;user-select:none}.nav-group>summary::-webkit-details-marker{display:none}.nav-group>summary:after{content:" ▾";color:#c7d6e8}.nav-group[open]>summary,.nav-group>summary:hover{background:#41516d}.nav-menu{position:absolute;z-index:20;top:calc(100% + 5px);left:0;min-width:220px;max-width:min(290px,90vw);display:flex;flex-direction:column;gap:5px;padding:8px;background:#161e2b;border:1px solid #526078;border-radius:9px;box-shadow:0 10px 24px #0008}.nav-menu button{text-align:left;width:100%;white-space:normal}.nav-menu button.selected,.nav-menu button.active{background:#b70e2a;border-color:#f5a2b1}nav>button[data-tab="home"]{font-weight:700}@media(max-width:600px){.nav-group{flex:1 1 145px}.nav-group>summary{text-align:center}.nav-menu{left:0;right:auto;max-width:calc(100vw - 24px)}nav>button[data-tab="home"]{flex:1 1 100%}}
 .tmsn-hero{background:linear-gradient(125deg,#8c0d24,#191e2b 68%);padding:24px;border-radius:14px;border:1px solid #ad394b}.tmsn-brand{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-2px}.tmsn-brand span{color:#ff6b7e}.tmsn-sub{color:#d7dce6}.tmsn-screen{width:100%;aspect-ratio:16/9;border:0;background:#05070c;border-radius:12px}.tmsn-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}.tmsn-card{background:#19212d;border:1px solid #354253;border-radius:12px;padding:15px}.tmsn-card h3{margin:5px 0}.tmsn-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.tmsn-controls select{max-width:220px}.tmsn-live{color:#fca5a5;font-weight:700;font-size:12px;letter-spacing:1px}
-.loading-panel{text-align:center;overflow:hidden}.loading-scene{position:relative;height:112px;max-width:320px;margin:12px auto 8px;overflow:visible;background:transparent;border:0}.loading-goal{display:none}.loading-crossbar{position:absolute;right:28px;bottom:36px;width:64px;height:4px;background:#f7c948;z-index:4}.loading-left-upright{position:absolute;right:88px;bottom:36px;width:4px;height:42px;background:#f7c948;z-index:1}.loading-right-upright{position:absolute;right:28px;bottom:36px;width:4px;height:42px;background:#f7c948;z-index:4}.loading-support{position:absolute;left:calc(100% - 60px);bottom:0;width:4px;height:36px;background:#f7c948;z-index:4}.loading-football{position:absolute;z-index:2;left:6%;bottom:15px;width:34px;height:22px;animation:tmfl-kick 2.8s linear infinite}.loading-ball-spin{position:absolute;inset:2px;border-radius:50%;background:#9b542b;border:2px solid #f8e6c8;animation:tmfl-spin .65s linear infinite}.loading-ball-spin:before{content:"";position:absolute;left:8px;top:5px;width:10px;border-top:2px solid #fff0d7}.loading-ball-spin:after{content:"";position:absolute;left:12px;top:2px;height:10px;border-left:1px solid #fff0d7;box-shadow:-3px 2px 0 -0.2px #fff0d7,3px 2px 0 -0.2px #fff0d7}.loading-label{font-weight:700;letter-spacing:.04em}.loading-dots:after{content:"";animation:tmfl-dots 1.2s steps(4,end) infinite}@keyframes tmfl-kick{0%{left:6%;bottom:15px}12%{left:20%;bottom:29px}26%{left:37%;bottom:48px}42%{left:53%;bottom:62px}54%{left:64%;bottom:66px}65%{left:71%;bottom:62px}74%{left:75%;bottom:53px}82%{left:77%;bottom:43px}88%{left:77%;bottom:33px}93%{left:77%;bottom:24px}97%{left:77%;bottom:18px}100%{left:6%;bottom:15px}}@keyframes tmfl-spin{to{transform:rotate(360deg)}}@keyframes tmfl-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}@media(prefers-reduced-motion:reduce){.loading-football,.loading-ball-spin,.loading-dots:after{animation:none}.loading-football{left:calc(100% - 70px);bottom:46px}}\n.tmfl-kick-scoreboard{display:inline-flex;align-items:center;gap:12px;padding:7px 15px;margin:3px auto 8px;background:#101722;color:#fff;border:2px solid #f7c948;border-radius:9px;font-size:13px;font-weight:800;letter-spacing:.08em}.tmfl-kick-points{color:#f7c948;font-size:26px;font-variant-numeric:tabular-nums;min-width:2ch}.tmfl-kick-scoreboard.tmfl-score-flash{animation:tmfl-score-flash .45s ease-out}@keyframes tmfl-score-flash{50%{box-shadow:0 0 22px #f7c948;transform:scale(1.05)}}</style><script>
-// Public browser configuration only. Keep database access protected by Supabase RLS.
-const TMFL_SUPABASE_URL = "https://xdohsjfwzzhixurlynvj.supabase.co";
-const TMFL_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3i0U9CQdTq4aT86HozBiEw_G1U9BVSU";
-window.tmflSupabase = null;
-window.tmflInitSupabase = function(){
- if(!window.tmflSupabase && window.supabase?.createClient){
-  window.tmflSupabase=window.supabase.createClient(TMFL_SUPABASE_URL,TMFL_SUPABASE_PUBLISHABLE_KEY);
-  try{if(['account','leaderboard','fan-polls'].includes(tab)&&typeof render==='function')render()}catch(e){}
- }
+.loading-panel{text-align:center;overflow:hidden}.loading-scene{position:relative;height:112px;max-width:320px;margin:12px auto 8px;overflow:visible;background:transparent;border:0}.loading-goal{display:none}.loading-crossbar{position:absolute;right:28px;bottom:36px;width:64px;height:4px;background:#f7c948;z-index:4}.loading-left-upright{position:absolute;right:88px;bottom:36px;width:4px;height:42px;background:#f7c948;z-index:1}.loading-right-upright{position:absolute;right:28px;bottom:36px;width:4px;height:42px;background:#f7c948;z-index:4}.loading-support{position:absolute;left:calc(100% - 60px);bottom:0;width:4px;height:36px;background:#f7c948;z-index:4}.loading-football{position:absolute;z-index:2;left:6%;bottom:15px;width:34px;height:22px;animation:tmfl-kick 2.8s linear infinite}.loading-ball-spin{position:absolute;inset:2px;border-radius:50%;background:#9b542b;border:2px solid #f8e6c8;animation:tmfl-spin .65s linear infinite}.loading-ball-spin:before{content:"";position:absolute;left:8px;top:5px;width:10px;border-top:2px solid #fff0d7}.loading-ball-spin:after{content:"";position:absolute;left:12px;top:2px;height:10px;border-left:1px solid #fff0d7;box-shadow:-3px 2px 0 -0.2px #fff0d7,3px 2px 0 -0.2px #fff0d7}.loading-label{font-weight:700;letter-spacing:.04em}.loading-dots:after{content:"";animation:tmfl-dots 1.2s steps(4,end) infinite}@keyframes tmfl-kick{0%{left:6%;bottom:15px}12%{left:20%;bottom:29px}26%{left:37%;bottom:48px}42%{left:53%;bottom:62px}54%{left:64%;bottom:66px}65%{left:71%;bottom:62px}74%{left:75%;bottom:53px}82%{left:77%;bottom:43px}88%{left:77%;bottom:33px}93%{left:77%;bottom:24px}97%{left:77%;bottom:18px}100%{left:6%;bottom:15px}}@keyframes tmfl-spin{to{transform:rotate(360deg)}}@keyframes tmfl-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}@media(prefers-reduced-motion:reduce){.loading-football,.loading-ball-spin,.loading-dots:after{animation:none}.loading-football{left:calc(100% - 70px);bottom:46px}}\n.tmfl-kick-scoreboard{display:inline-flex;align-items:center;gap:12px;padding:7px 15px;margin:3px auto 8px;background:#101722;color:#fff;border:2px solid #f7c948;border-radius:9px;font-size:13px;font-weight:800;letter-spacing:.08em}.tmfl-kick-points{color:#f7c948;font-size:26px;font-variant-numeric:tabular-nums;min-width:2ch}.tmfl-kick-scoreboard.tmfl-score-flash{animation:tmfl-score-flash .45s ease-out}@keyframes tmfl-score-flash{50%{box-shadow:0 0 22px #f7c948;transform:scale(1.05)}}</style><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// TMFL Fan Portal Firebase client configuration.
+const TMFL_FIREBASE_CONFIG = {
+ apiKey: "AIzaSyB9AvTnf26hQjmhxWeP8hJiEsq8Is-Wb3I",
+ authDomain: "tmfl-d2f19.firebaseapp.com",
+ projectId: "tmfl-d2f19",
+ storageBucket: "tmfl-d2f19.firebasestorage.app",
+ messagingSenderId: "533537244636",
+ appId: "1:533537244636:web:9959a6cd12271db6513b19"
 };
-window.tmflInitSupabase();
+if(!firebase.apps.length)firebase.initializeApp(TMFL_FIREBASE_CONFIG);
+window.tmflFirebaseAuth=firebase.auth();
+window.tmflFirestore=firebase.firestore();
 </script><style>.categorized-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}.categorized-nav .nav-group{flex:1 1 190px;min-width:160px}.categorized-nav .nav-group summary{font-weight:700}.categorized-nav .nav-menu{display:flex;flex-direction:column;gap:5px}.categorized-nav .nav-menu button{text-align:left;width:100%}@media(max-width:650px){.categorized-nav .nav-group{flex:1 1 100%}}</style><style>.tmfl-draft-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #526078;border-radius:9px}.tmfl-draft-board{width:100%;min-width:730px;border-collapse:collapse;text-align:left}.tmfl-draft-board thead{background:#283347}.tmfl-draft-board th,.tmfl-draft-board td{padding:12px 14px;border-bottom:1px solid #39475c;white-space:nowrap}.tmfl-draft-board tbody tr:nth-child(even){background:rgba(255,255,255,.045)}.tmfl-draft-board tbody tr:hover{background:rgba(255,255,255,.09)}.tmfl-draft-board tbody tr:last-child td{border-bottom:none}.tmfl-draft-board th{font-weight:700}</style><style>.tmfl-fav-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.tmfl-fav-choice{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-height:45px}.tmfl-fav-choice.chosen{border:2px solid #e3a735;background:rgba(227,167,53,.14)}.tmfl-fav-card button{width:100%}.tmfl-fav-scroll{overflow-x:auto}.tmfl-fav-scroll table{min-width:570px}</style><style>.tmfl-poll-card{margin-top:14px}.tmfl-poll-controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tmfl-poll-controls select{min-width:180px;max-width:100%}.tmfl-poll-result{margin:9px 0}.tmfl-poll-label{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.tmfl-poll-track{height:9px;border-radius:999px;background:rgba(130,150,175,.25);overflow:hidden;margin-top:5px}.tmfl-poll-fill{height:100%;background:#e3a735;border-radius:999px}</style><style>.tmfl-notif-item{margin-top:12px}.tmfl-notif-item p{margin:7px 0}#tmfl-notif-nav-count{font-weight:700;color:#ffd27a}#tmfl-notif-bell{position:fixed!important;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:99999!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;gap:6px;background:#a80922!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px;padding:10px 14px;box-shadow:0 3px 12px #0009;font-weight:700;min-height:44px}#tmfl-notif-header-count:not(:empty){background:#fff;color:#a80922;border-radius:999px;padding:1px 6px}header{padding-right:160px!important}@media(max-width:600px){#tmfl-notif-bell{top:auto;bottom:max(16px,env(safe-area-inset-bottom));right:14px}header{padding-right:18px!important}body{padding-bottom:65px}}</style><style>
 .tmfl-schedule-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.tmfl-schedule-toolbar select{min-width:130px}.tmfl-schedule-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.tmfl-game-center-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tmfl-prob-grid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr);align-items:center;gap:20px}.tmfl-prob-wheel{width:min(230px,100%);aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-items:center}.tmfl-prob-wheel-inner{width:74%;height:74%;background:#161e2b;border-radius:50%;display:grid;place-items:center;text-align:center}.tmfl-prob-bar{display:flex;height:23px;border-radius:20px;overflow:hidden;background:#334155}.tmfl-prob-bar span{height:100%}.tmfl-prob-row{display:flex;justify-content:space-between;gap:10px;font-weight:700}.tmfl-prob-timeline{width:100%;height:auto;display:block}.tmfl-game-center-score{font-size:clamp(23px,4vw,38px);font-weight:800;text-align:center;margin:16px 0}@media(max-width:650px){.tmfl-prob-grid{grid-template-columns:1fr}}
 </style><style>.tmfl-poll-ranked{padding:10px 12px;margin:9px 0;border:1px solid rgba(135,150,170,.25);border-radius:10px}.tmfl-poll-rank{display:inline-block;min-width:28px;font-weight:800;font-variant-numeric:tabular-nums}.tmfl-poll-votes{text-align:right;font-size:.85em;margin-top:3px}</style><style>.tmfl-poll-correct .tmfl-poll-track .tmfl-poll-fill{background:#159947!important}.tmfl-poll-wrong .tmfl-poll-track .tmfl-poll-fill{background:#d33b45!important}.tmfl-poll-correct{border-color:#159947!important}.tmfl-poll-wrong{border-color:#d33b45!important}.tmfl-poll-tie .tmfl-poll-track .tmfl-poll-fill{background:#d6a13d!important}</style><style>
@@ -396,75 +400,46 @@ function tmsnView(){
 let tmflAuthMessage='';
 let tmflAuthBusy=false;
 async function accountView(){
- const user=tmflLocalCurrentUser();
- if(user)return '<section class="panel"><h2>Fan Account</h2><p>You are logged in as <strong>'+esc(user.displayName||user.username)+'</strong>.</p><p class="muted">Your fan account is saved in this browser. It will not automatically transfer to another browser or device.</p><div class="actions"><button onclick="tmflLocalSignOut()">Log Out</button></div><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
- const mode=window.tmflAccountMode||'login';
- const create=mode==='create';
- return '<section class="panel"><h2>TMFL Fan Account</h2><p>Sign in to your local TMFL fan account, or create one to save your fan profile in this browser.</p><div class="actions"><button class="'+(!create?'active':'')+'" onclick="tmflSetAccountMode(\'login\')">Log In</button><button class="'+(create?'active':'')+'" onclick="tmflSetAccountMode(\'create\')">Create Account</button></div>'
- +(create?'<label>Username<input id="tmfl-username" maxlength="24" autocomplete="username" placeholder="Choose a username"></label><label>Display Name<input id="tmfl-display-name" maxlength="24" autocomplete="nickname" placeholder="How your name appears"></label><label>Password<input id="tmfl-password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password\',this)">Show password</button><label>Confirm Password<input id="tmfl-password-confirm" type="password" autocomplete="new-password" placeholder="Enter your password again"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password-confirm\',this)">Show password</button><button onclick="tmflCreateLocalAccount()">Create Account</button>'
- :'<label>Username<input id="tmfl-username" maxlength="24" autocomplete="username" placeholder="Your username"></label><label>Password<input id="tmfl-password" type="password" autocomplete="current-password" placeholder="Your password"></label><button type="button" onclick="tmflToggleLocalPassword(\'tmfl-password\',this)">Show password</button><button onclick="tmflLocalSignIn()">Log In</button>')
- +'<p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p><p class="muted">Accounts are stored only in this browser. Clearing browser data or switching devices can make the account unavailable. This is a convenience feature, not secure identity verification.</p></section>';
+ const user=window.tmflFirebaseAuth?.currentUser;
+ if(user)return '<section class="panel"><h2>TMFL Fan Account</h2><p>Signed in as <strong>'+esc(user.displayName||user.email||'TMFL Fan')+'</strong>.</p><p class="muted">Your account uses Firebase and can be accessed across devices.</p><div class="actions"><button onclick="tmflFirebaseSignOut()">Log Out</button></div><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
+ const mode=window.tmflAccountMode||'login',create=mode==='create';
+ return '<section class="panel"><h2>TMFL Fan Account</h2><p>Sign in with your email and password, or use Google. Your account works across devices.</p><div class="actions"><button class="'+(!create?'active':'')+'" onclick="tmflSetAccountMode(\'login\')">Log In</button><button class="'+(create?'active':'')+'" onclick="tmflSetAccountMode(\'create\')">Create Account</button></div>'
+ +(create?'<label>Email<input id="tmfl-email" type="email" autocomplete="email" placeholder="Email address"></label><label>Password<input id="tmfl-password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label><button onclick="tmflFirebaseCreateAccount()">Create Account</button>'
+ :'<label>Email<input id="tmfl-email" type="email" autocomplete="email" placeholder="Email address"></label><label>Password<input id="tmfl-password" type="password" autocomplete="current-password" placeholder="Password"></label><button onclick="tmflFirebaseSignIn()">Log In</button>')
+ +'<button type="button" onclick="tmflFirebaseGoogleSignIn()">Continue with Google</button><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
 }
-
-function tmflFanProfileLink(user){const name=String(user||'');return /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(name)?'<a href="https://github.com/'+encodeURIComponent(name)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name)}
-window.tmflShowFanProfile=user=>{window.tmflProfileUser=String(user||'');tab='fan-profile';render()};
-async function tmflFanProfileView(){
- const user=window.tmflProfileUser||'',url='./tmfl-leaderboard.json?ts='+Date.now();
- try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Leaderboard unavailable');const data=await response.json();const p=(Array.isArray(data.players)?data.players:[]).find(x=>String(x.user).toLowerCase()===user.toLowerCase());return '<section class="panel"><h2>Fan Profile</h2>'+(p?'<h3>'+tmflFanProfileLink(p.user)+'</h3><p>Rank: '+esc(p.rank)+' · Points: '+esc(p.points)+'</p><p>Correct outcomes: '+esc(p.correct)+' · Exact scores: '+esc(p.exact)+'</p><p>Scored predictions: '+esc(p.scored)+' · Submissions: '+esc(p.submitted)+'</p>':'<p>This fan has no published leaderboard entry yet.</p>')+'<p class="muted">Public leaderboard statistics only. GitHub authentication and private account details are not accessed.</p><button onclick="tab=\'leaderboard\';render()">Back to Leaderboard</button></section>'}catch(e){return '<section class="panel"><h2>Fan Profile</h2><p>'+esc(e.message)+'</p></section>'}
-}
-async function tmflLeaderboardView(){
- try{
-  const response=await fetch('./tmfl-leaderboard.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('Leaderboard feed unavailable');
-  const data=await response.json(),rows=Array.isArray(data.players)?data.players:[];
-  return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Free GitHub-powered leaderboard. GitHub Actions updates rankings from submitted prediction issues and official results.</p><p><a href="https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?template=tmfl-prediction.yml" target="_blank" rel="noopener noreferrer">Submit a prediction with GitHub</a></p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>GitHub fan</th><th>Points</th><th>Correct</th><th>Exact</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.rank)+'</td><td>'+tmflFanProfileLink(r.user)+'</td><td>'+esc(r.points)+'</td><td>'+esc(r.correct)+'</td><td>'+esc(r.exact)+'</td><td>'+esc(r.scored)+'</td><td>'+esc(r.submitted)+'</td></tr>').join('')+'</tbody></table></div>':'<p>No submitted predictions yet.</p>')+'<p class="muted">'+esc(data.scoring||'')+'. First submission for each game counts. Public GitHub issues are visible to everyone.</p><button onclick="render()">Refresh leaderboard</button></section>';
- }catch(e){return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Leaderboard is not available yet: '+esc(e.message||'Unknown error')+'</p><button onclick="render()">Try again</button></section>';}
-}
-const TMFL_LOCAL_ACCOUNTS='tmfl-local-fan-accounts-v1';
-const TMFL_LOCAL_SESSION='tmfl-local-fan-session-v1';
+let tmflAuthMessage='';
+let tmflAuthBusy=false;
 window.tmflAccountMode='login';
-function tmflLocalAccounts(){try{const v=JSON.parse(localStorage.getItem(TMFL_LOCAL_ACCOUNTS)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
-function tmflLocalCurrentUser(){try{const key=localStorage.getItem(TMFL_LOCAL_SESSION);return key?tmflLocalAccounts()[key]||null:null}catch{return null}}
 function tmflSetAccountMode(mode){window.tmflAccountMode=mode==='create'?'create':'login';tmflAuthMessage='';render()}
-async function tmflPasswordHash(password,salt){
- if(!window.crypto?.subtle)throw new Error('Password protection is unavailable in this browser. Open the Fan Portal over HTTPS and try again.');
- const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:120000,hash:'SHA-256'},material,256);
- return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
-}
-function tmflToggleLocalPassword(inputId,button){const input=document.getElementById(inputId);if(!input||!button)return;const show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'Hide password':'Show password';button.setAttribute('aria-pressed',String(show))}
-function tmflAuthFields(){return {username:document.getElementById('tmfl-username')?.value.trim()||'',displayName:document.getElementById('tmfl-display-name')?.value.trim()||'',password:document.getElementById('tmfl-password')?.value||'',confirm:document.getElementById('tmfl-password-confirm')?.value||''}}
 function tmflShowAuthMessage(message){tmflAuthMessage=message;const el=document.getElementById('tmfl-auth-message');if(el)el.textContent=message}
-async function tmflCreateLocalAccount(){
- if(tmflAuthBusy)return;const f=tmflAuthFields(),key=f.username.toLowerCase();
- if(!/^[a-zA-Z0-9_]{3,24}$/.test(f.username)){tmflShowAuthMessage('Username must be 3–24 characters and use only letters, numbers, or underscores.');return}
- if(f.password.length<8){tmflShowAuthMessage('Choose a password with at least 8 characters.');return}
- if(f.password!==f.confirm){tmflShowAuthMessage('The passwords do not match.');return}
- const accounts=tmflLocalAccounts();if(accounts[key]){tmflShowAuthMessage('That username is already registered in this browser.');return}
+function tmflAuthFields(){return {email:document.getElementById('tmfl-email')?.value.trim()||'',password:document.getElementById('tmfl-password')?.value||''}}
+async function tmflFirebaseCreateAccount(){
+ if(tmflAuthBusy)return;const f=tmflAuthFields();
+ if(!f.email||f.password.length<8){tmflShowAuthMessage('Enter a valid email and a password with at least 8 characters.');return}
  tmflAuthBusy=true;tmflShowAuthMessage('Creating your account…');
- try{
-  const salt=Array.from(crypto.getRandomValues(new Uint8Array(16)));
-  const passwordHash=await tmflPasswordHash(f.password,salt);
-  accounts[key]={username:f.username,displayName:f.displayName||f.username,salt,passwordHash,createdAt:new Date().toISOString()};
-  localStorage.setItem(TMFL_LOCAL_ACCOUNTS,JSON.stringify(accounts));localStorage.setItem(TMFL_LOCAL_SESSION,key);
-  tmflAuthMessage='Your local fan account has been created.';window.tmflAccountMode='login';render();
- }catch(e){tmflShowAuthMessage(e.message||'Could not create your account.')}
+ try{await tmflFirebaseAuth.createUserWithEmailAndPassword(f.email,f.password);tmflAuthMessage='Your TMFL Fan Account has been created.';render()}
+ catch(e){tmflShowAuthMessage(e.message||'Could not create your account.')}
  finally{tmflAuthBusy=false}
 }
-async function tmflLocalSignIn(){
- if(tmflAuthBusy)return;const f=tmflAuthFields(),key=f.username.toLowerCase(),user=tmflLocalAccounts()[key];
- if(!user){tmflShowAuthMessage('No local account was found with that username.');return}
- if(!f.password){tmflShowAuthMessage('Enter your password.');return}
+async function tmflFirebaseSignIn(){
+ if(tmflAuthBusy)return;const f=tmflAuthFields();
+ if(!f.email||!f.password){tmflShowAuthMessage('Enter your email and password.');return}
  tmflAuthBusy=true;tmflShowAuthMessage('Signing in…');
- try{
-  const hash=await tmflPasswordHash(f.password,user.salt);
-  if(hash!==user.passwordHash)throw new Error('Incorrect password. Please try again.');
-  localStorage.setItem(TMFL_LOCAL_SESSION,key);tmflAuthMessage='You are logged in.';render();
- }catch(e){tmflShowAuthMessage(e.message||'Could not sign in.')}
+ try{await tmflFirebaseAuth.signInWithEmailAndPassword(f.email,f.password);tmflAuthMessage='You are signed in.';render()}
+ catch(e){tmflShowAuthMessage(e.message||'Could not sign in.')}
  finally{tmflAuthBusy=false}
 }
-function tmflLocalSignOut(){try{localStorage.removeItem(TMFL_LOCAL_SESSION)}catch{}tmflAuthMessage='You have logged out. Your local account remains saved in this browser.';window.tmflAccountMode='login';render()}
-window.tmflCreateLocalAccount=tmflCreateLocalAccount;window.tmflLocalSignIn=tmflLocalSignIn;window.tmflLocalSignOut=tmflLocalSignOut;
+async function tmflFirebaseGoogleSignIn(){
+ try{const provider=new firebase.auth.GoogleAuthProvider();await tmflFirebaseAuth.signInWithPopup(provider);tmflAuthMessage='You are signed in.';render()}
+ catch(e){tmflShowAuthMessage(e.message||'Google sign-in failed.')}
+}
+async function tmflFirebaseSignOut(){try{await tmflFirebaseAuth.signOut();tmflAuthMessage='You have logged out.';render()}catch(e){tmflShowAuthMessage(e.message||'Could not log out.')}}
+window.tmflFirebaseCreateAccount=tmflFirebaseCreateAccount;
+window.tmflFirebaseSignIn=tmflFirebaseSignIn;
+window.tmflFirebaseGoogleSignIn=tmflFirebaseGoogleSignIn;
+window.tmflFirebaseSignOut=tmflFirebaseSignOut;
+window.tmflFirebaseAuth.onAuthStateChanged(()=>{if(typeof tab!=='undefined'&&['account','fan-polls'].includes(tab))render()});
 
 // Draft Central now contains only the regular league draft.
 
@@ -1007,28 +982,35 @@ const tmflPublishedPollOutcome=id=>{
 const tmflPolls=()=>[{id:'champion',title:'Who will win the TMFL championship?',choices:TEAMS.slice().sort()},{id:tmflGotwPollId(tmflPublishedGotw()),title:(()=>{const g=tmflPublishedGotw();return g?'Week '+g.week+': '+g.away+' vs '+g.home+' — Featured Matchup':'Featured Matchup'})(),choices:(()=>{const g=tmflPublishedGotw();return g?[g.away,g.home]:[]})()}];
 let tmflPollCache={results:{},mine:{},ready:false,error:''};
 async function loadTmflPolls(){
- const client=window.tmflSupabase;
- if(!client){tmflPollCache={results:{},mine:{},ready:true,error:'Poll service is unavailable.'};return}
+ const db=window.tmflFirestore,user=window.tmflFirebaseAuth?.currentUser;
+ if(!db){tmflPollCache={results:{},mine:{},ready:true,error:'Firebase is unavailable. Please refresh and try again.'};return}
  try{
-  const [{data:results,error:resultError},{data:{session}}]=await Promise.all([client.rpc('tmfl_get_poll_results'),client.auth.getSession()]);
-  if(resultError)throw resultError;
-  let mine={};
-  if(session){const own=await client.rpc('tmfl_get_my_poll_votes');if(own.error)throw own.error;mine=own.data||{}}
-  tmflPollCache={results:results||{},mine,ready:true,error:''};
- }catch(e){tmflPollCache={results:{},mine:{},ready:true,error:'Shared poll results are not configured yet. The commissioner must run supabase/fan-polls.sql in Supabase.'};console.warn('TMFL poll load:',e)}
+  const results={},mine={};
+  await Promise.all(tmflPolls().map(async poll=>{
+   if(!poll.choices.length)return;
+   const voteSnap=await db.collection('tmflPolls').doc(poll.id).collection('votes').get();
+   const counts={};
+   voteSnap.forEach(doc=>{const choice=doc.data()?.choice;if(typeof choice==='string')counts[choice]=(counts[choice]||0)+1;if(user&&doc.id===user.uid)mine[poll.id]=choice});
+   results[poll.id]=counts;
+  }));
+  tmflPollCache={results,mine,ready:true,error:''};
+ }catch(e){
+  tmflPollCache={results:{},mine:{},ready:true,error:'Firebase poll data is not configured or could not be loaded. '+(e.message||'')};
+  console.warn('TMFL Firebase poll load:',e);
+ }
  if(tab==='fan-polls')document.getElementById('app').innerHTML=fanPollsView();
 }
 window.voteTmflPoll=async(id,choice)=>{
  const poll=tmflPolls().find(p=>p.id===id);
  if(!poll||!poll.choices.includes(choice))return;
  if(tmflPublishedPollOutcome(id)?.locked)return alert('This poll is closed because the official final score has been published.');
- const client=window.tmflSupabase;
- if(!client)return alert('Poll service is unavailable.');
- const {data:{session}}=await client.auth.getSession();
- if(!session)return alert('Sign in to your TMFL Fan Account to vote. You can change your vote later.');
- const result=await client.rpc('tmfl_cast_poll_vote',{p_poll_id:id,p_choice:choice});
- if(result.error)return alert('Could not save vote: '+result.error.message);
- await loadTmflPolls();
+ const user=window.tmflFirebaseAuth?.currentUser;
+ if(!user)return alert('Sign in to your TMFL Fan Account to vote. You can change your vote later.');
+ try{
+  const ref=window.tmflFirestore.collection('tmflPolls').doc(id).collection('votes').doc(user.uid);
+  await ref.set({choice,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:false});
+  await loadTmflPolls();
+ }catch(e){alert('Could not save your vote: '+(e.message||'Please try again.'))}
 };
 function fanPollsView(){
  const cache=tmflPollCache;
@@ -1709,22 +1691,8 @@ render();
 // Show the portal as soon as the initial screen is rendered; network updates continue independently.
 if(typeof window.tmflStartupDataReady==='function')window.tmflStartupDataReady();
 if(navigator.onLine)requestAnimationFrame(()=>tmflRefreshNotifications());else tmflBuildNotifications();
-// Defer account services until the first dashboard paint.
-window.tmflLoadSupabase=function(){
- if(window.tmflSupabase||document.getElementById('tmfl-supabase-loader'))return;
- const script=document.createElement('script');
- script.id='tmfl-supabase-loader';
- script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
- script.async=true;
- script.onload=()=>window.tmflInitSupabase();
- script.onerror=()=>console.warn('TMFL account services unavailable offline');
- document.head.appendChild(script);
-};
-if(navigator.onLine){
- if('requestIdleCallback' in window)requestIdleCallback(()=>window.tmflLoadSupabase(),{timeout:3000});
- else setTimeout(()=>window.tmflLoadSupabase(),1200);
-}
-window.addEventListener('online',()=>{window.tmflLoadSupabase();tmflRefreshNotifications()});
+// Firebase SDKs are loaded before the portal script; no separate account-service loader is needed.
+window.addEventListener('online',()=>tmflRefreshNotifications());
 /* Check published TMFL data every 60 seconds while fans have the page open. */
 let tmflLiveRefreshBusy=false;
 async function tmflLiveRefresh(){
