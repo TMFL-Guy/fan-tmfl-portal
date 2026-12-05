@@ -414,7 +414,7 @@ function tmflFanProfileLink(user){return esc(String(user||''))}
 window.tmflShowFanProfile=user=>{window.tmflProfileUser=String(user||'');tab='fan-profile';render()};
 async function tmflFanProfileView(){
  const user=window.tmflProfileUser||'',url='./tmfl-leaderboard.json?ts='+Date.now();
- try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Leaderboard unavailable');const data=await response.json();const p=(Array.isArray(data.players)?data.players:[]).find(x=>String(x.user).toLowerCase()===user.toLowerCase());return '<section class="panel"><h2>Fan Profile</h2>'+(p?'<h3>'+tmflFanProfileLink(p.user)+'</h3><p>Rank: '+esc(p.rank)+' · Points: '+esc(p.points)+'</p><p>Correct outcomes: '+esc(p.correct)+' · Exact scores: '+esc(p.exact)+'</p><p>Scored predictions: '+esc(p.scored)+' · Submissions: '+esc(p.submitted)+'</p>':'<p>This fan has no published leaderboard entry yet.</p>')+'<p class="muted">Public leaderboard statistics only. GitHub authentication and private account details are not accessed.</p><button onclick="tab=\'leaderboard\';render()">Back to Leaderboard</button></section>'}catch(e){return '<section class="panel"><h2>Fan Profile</h2><p>'+esc(e.message)+'</p></section>'}
+ try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Leaderboard unavailable');const data=await response.json();const p=(Array.isArray(data.players)?data.players:[]).find(x=>String(x.user).toLowerCase()===user.toLowerCase());return '<section class="panel"><h2>Fan Profile</h2>'+(p?'<h3>'+tmflFanProfileLink(p.user)+'</h3><p>Rank: '+esc(p.rank)+' · Points: '+esc(p.points)+'</p><p>Correct outcomes: '+esc(p.correct)+' · Exact scores: '+esc(p.exact)+'</p><p>Scored predictions: '+esc(p.scored)+' · Submissions: '+esc(p.submitted)+'</p>':'<p>This fan has no published leaderboard entry yet.</p>')+'<p class="muted">Public leaderboard statistics only. Private account details are not displayed.</p><button onclick="tab=\'leaderboard\';render()">Back to Leaderboard</button></section>'}catch(e){return '<section class="panel"><h2>Fan Profile</h2><p>'+esc(e.message)+'</p></section>'}
 }
 async function tmflLeaderboardView(){
  try{
@@ -673,9 +673,12 @@ async function tmflSubmitPool(type){
 async function tmflPublicPoolLeaderboard(type){
  try{
   const docs=await window.TMFLFirebase.getPublicPoolPredictions(type);
-  const totals=new Map();
+  const totals=new Map(),seenEntries=new Set();
   for(const doc of docs){
    if(!doc.uid)continue;
+   const entryKey=[doc.uid,doc.competition,doc.group,Number(doc.week)||0].join('|');
+   if(seenEntries.has(entryKey))continue;
+   seenEntries.add(entryKey);
    if(!totals.has(doc.uid))totals.set(doc.uid,{user:doc.displayName||'TMFL Fan',points:0,scored:0,submitted:0});
    const row=totals.get(doc.uid);row.submitted++;
    const actual=tmflPoolActual(type,doc.group,Number(doc.week)||0);
