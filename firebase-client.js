@@ -73,8 +73,7 @@
       throw new Error("That game prediction is incomplete or invalid.");
     }
     const displayName = await ensureProfile(user, input.displayName);
-    const docId = user.uid + "_" + safeId(input.gameId);
-    await db.collection("gamePredictions").doc(docId).set({
+    const ref = await db.collection("gamePredictions").add({
       uid: user.uid,
       displayName,
       gameId: String(input.gameId).slice(0, 32),
@@ -84,9 +83,9 @@
       awayScore,
       homeScore,
       overtime: input.overtime === true,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-    return { success: true, id: docId };
+      submittedAt: serverTimestamp()
+    });
+    return { success: true, id: ref.id };
   }
 
   async function savePoolPrediction(input) {
