@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function lockIsOpen(lockId) {
+      return !exists(/databases/$(database)/documents/predictionLocks/$(lockId))
+        || get(/databases/$(database)/documents/predictionLocks/$(lockId)).data.locked != true;
+    }
+
+    match /users/{uid} {
+      // Private fan profile. Never put email addresses in public prediction documents.
+      allow read, create, update: if signedInAs(uid);
+      allow delete: if false;
+    }
+
+    match /predictionLocks/{lockId} {
+      // Lock documents are public to read and must be managed from Firebase Console.
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /gamePredictions/{predictionId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'gameId', 'week', 'awayTeam', 'homeTeam',
+          'awayScore', 'homeScore', 'overtime', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'gameId', 'week', 'awayTeam', 'homeTeam',
+          'awayScore', 'homeScore', 'overtime', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 40
+        && request.resource.data.gameId is string
+        && request.resource.data.gameId.size() <= 32
+        && request.resource.data.week is int
+        && request.resource.data.week >= 1
+        && request.resource.data.week <= 18
+        && request.resource.data.awayTeam is string
+        && request.resource.data.homeTeam is string
+        && request.resource.data.awayScore is int
+        && request.resource.data.awayScore >= 0
+        && request.resource.data.awayScore <= 999
+        && request.resource.data.homeScore is int
+        && request.resource.data.homeScore >= 0
+        && request.resource.data.homeScore <= 999
+        && request.resource.data.overtime is bool
+        && lockIsOpen('regular-week-' + string(request.resource.data.week));
+      allow delete: if false;
+    }
+
+    match /poolPredictions/{predictionId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'competition', 'group', 'week', 'picks', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'competition', 'group', 'picks', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 40
+        && request.resource.data.competition in ['rivalry', 'division', 'conference', 'league']
+        && request.resource.data.group is string
+        && request.resource.data.group.size() <= 40
+        && request.resource.data.week is int
+        && request.resource.data.week >= 0
+        && request.resource.data.week <= 18
+        && request.resource.data.picks is map
+        && request.resource.data.picks.size() <= 100
+        && lockIsOpen(
+          request.resource.data.competition in ['division', 'conference', 'league']
+            ? 'pool-' + request.resource.data.competition + '-week-' + string(request.resource.data.week)
+            : 'pool-' + request.resource.data.competition
+        );
+      allow delete: if false;
+    }
+  }
+}
