@@ -52,7 +52,9 @@
   async function createEmailAccount(email, password, displayName) {
     if (String(password || "").length < 8) throw new Error("Use a password with at least 8 characters.");
     const result = await auth.createUserWithEmailAndPassword(String(email || "").trim(), String(password || ""));
-    await ensureProfile(result.user, displayName);
+    const cleanName = String(displayName || "").trim().slice(0, 40);
+    if (cleanName) await result.user.updateProfile({ displayName: cleanName });
+    await ensureProfile(result.user, cleanName);
     return result.user;
   }
 
@@ -73,7 +75,8 @@
       throw new Error("That game prediction is incomplete or invalid.");
     }
     const displayName = await ensureProfile(user, input.displayName);
-    const ref = await db.collection("gamePredictions").add({
+    const docId = user.uid + "_" + safeId(input.gameId);
+    await db.collection("gamePredictions").doc(docId).set({
       uid: user.uid,
       displayName,
       gameId: String(input.gameId).slice(0, 32),
@@ -85,7 +88,7 @@
       overtime: input.overtime === true,
       submittedAt: serverTimestamp()
     });
-    return { success: true, id: ref.id };
+    return { success: true, id: docId };
   }
 
   async function savePoolPrediction(input) {
