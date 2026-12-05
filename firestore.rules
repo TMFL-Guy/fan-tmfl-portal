@@ -34,15 +34,15 @@ service cloud.firestore {
 
     match /gamePredictions/{predictionId} {
       allow read: if true;
-      allow create, update: if request.auth != null
+      allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly([
           'uid', 'displayName', 'gameId', 'week', 'awayTeam', 'homeTeam',
-          'awayScore', 'homeScore', 'overtime', 'updatedAt'
+          'awayScore', 'homeScore', 'overtime', 'submittedAt'
         ])
         && request.resource.data.keys().hasAll([
           'uid', 'displayName', 'gameId', 'week', 'awayTeam', 'homeTeam',
-          'awayScore', 'homeScore', 'overtime', 'updatedAt'
+          'awayScore', 'homeScore', 'overtime', 'submittedAt'
         ])
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() > 0
@@ -62,7 +62,7 @@ service cloud.firestore {
         && request.resource.data.homeScore <= 999
         && request.resource.data.overtime is bool
         && regularWeekIsOpen(request.resource.data.week);
-      allow delete: if false;
+      allow update, delete: if false;
     }
 
     match /poolPredictions/{predictionId} {
