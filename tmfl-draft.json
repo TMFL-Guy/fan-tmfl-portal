@@ -134,5 +134,14 @@
     "team": "Chiefs",
     "player": "Priest Holmes",
     "college": "Texas"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "5",
+    "overall": "16",
+    "team": "Rams",
+    "player": "Isaac Bruce",
+    "college": "Memphis"
   }
 ]
