@@ -410,8 +410,6 @@ async function accountView(){
  :'<label>Email<input id="tmfl-email" type="email" autocomplete="email" placeholder="Email address"></label><label>Password<input id="tmfl-password" type="password" autocomplete="current-password" placeholder="Password"></label><button onclick="tmflFirebaseSignIn()">Log In</button>')
  +'<button type="button" onclick="tmflFirebaseGoogleSignIn()">Continue with Google</button><button type="button" onclick="tmflFirebaseGitHubSignIn()">Continue with GitHub</button><p id="tmfl-auth-message" class="muted">'+esc(tmflAuthMessage)+'</p></section>';
 }
-let tmflAuthMessage='';
-let tmflAuthBusy=false;
 window.tmflAccountMode='login';
 function tmflSetAccountMode(mode){window.tmflAccountMode=mode==='create'?'create':'login';tmflAuthMessage='';render()}
 function tmflShowAuthMessage(message){tmflAuthMessage=message;const el=document.getElementById('tmfl-auth-message');if(el)el.textContent=message}
@@ -448,7 +446,7 @@ window.tmflFirebaseGitHubSignIn=tmflFirebaseGitHubSignIn;
 window.tmflFirebaseSignOut=tmflFirebaseSignOut;
 window.tmflFirebaseAuth.onAuthStateChanged(async user=>{
  if(typeof tab!=='undefined'){
-  if(['account','fan-polls',...tmflRestrictedTabs].includes(tab))render();
+  render();
   if(tab==='fan-polls')await loadTmflPolls();
  }
 });
