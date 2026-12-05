@@ -418,11 +418,29 @@ async function tmflFanProfileView(){
 }
 async function tmflLeaderboardView(){
  try{
-  const response=await fetch('./tmfl-leaderboard.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('Leaderboard feed unavailable');
-  const data=await response.json(),rows=Array.isArray(data.players)?data.players:[];
-  return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Free GitHub-powered leaderboard. GitHub Actions updates rankings from submitted prediction issues and official results.</p><p><a href="https://github.com/TMFL-Guy/fan-tmfl-portal/issues/new?template=tmfl-prediction.yml" target="_blank" rel="noopener noreferrer">Submit a prediction with GitHub</a></p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>TMFL fan</th><th>Points</th><th>Correct</th><th>Exact</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.rank)+'</td><td>'+tmflFanProfileLink(r.user)+'</td><td>'+esc(r.points)+'</td><td>'+esc(r.correct)+'</td><td>'+esc(r.exact)+'</td><td>'+esc(r.scored)+'</td><td>'+esc(r.submitted)+'</td></tr>').join('')+'</tbody></table></div>':'<p>No submitted predictions yet.</p>')+'<p class="muted">'+esc(data.scoring||'')+'. First submission for each game counts. Public GitHub issues are visible to everyone.</p><button onclick="render()">Refresh leaderboard</button></section>';
- }catch(e){return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Leaderboard is not available yet: '+esc(e.message||'Unknown error')+'</p><button onclick="render()">Try again</button></section>';}
+  const docs=await window.TMFLFirebase.getPublicGamePredictions();
+  docs.sort((a,b)=>{
+   const ta=a.submittedAt&&a.submittedAt.toDate?a.submittedAt.toDate().getTime():0;
+   const tb=b.submittedAt&&b.submittedAt.toDate?b.submittedAt.toDate().getTime():0;
+   return ta-tb;
+  });
+  const seen=new Set(),totals=new Map();
+  for(const pick of docs){
+   const key=String(pick.uid||'')+'|'+String(pick.gameId||'');
+   if(!pick.uid||!pick.gameId||seen.has(key))continue;
+   seen.add(key);
+   if(!totals.has(pick.uid))totals.set(pick.uid,{user:pick.displayName||'TMFL Fan',points:0,correct:0,exact:0,scored:0,submitted:0});
+   const row=totals.get(pick.uid);row.submitted++;
+   const final=official[pick.gameId];
+   if(!final||!Number.isInteger(final.a)||!Number.isInteger(final.h))continue;
+   row.scored++;
+   const predicted=Math.sign(pick.awayScore-pick.homeScore),actual=Math.sign(final.a-final.h);
+   if(predicted===actual){row.correct++;row.points++}
+   if(pick.awayScore===final.a&&pick.homeScore===final.h){row.exact++;row.points+=2}
+  }
+  const rows=[...totals.values()].sort((a,b)=>b.points-a.points||b.exact-a.exact||b.correct-a.correct||a.user.localeCompare(b.user));
+  return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Correct outcome = 1 point; exact score = 2 additional points. The first submission for each fan and game counts.</p>'+(rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>TMFL Fan</th><th>Points</th><th>Correct</th><th>Exact</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.user)+'</td><td>'+r.points+'</td><td>'+r.correct+'</td><td>'+r.exact+'</td><td>'+r.scored+'</td><td>'+r.submitted+'</td></tr>').join('')+'</tbody></table></div>':'<p>No TMFL Fan Account predictions have been submitted yet.</p>')+'<button onclick="render()">Refresh leaderboard</button></section>';
+ }catch(e){return '<section class="panel"><h2>TMFL Fan Prediction Leaderboard</h2><p>Leaderboard is not available yet: '+esc(e.message||'Unknown error')+'</p><button onclick="render()">Try again</button></section>'}
 }
 window.tmflAccountMode='login';
 function tmflLocalCurrentUser(){
@@ -654,10 +672,21 @@ async function tmflSubmitPool(type){
 }
 async function tmflPublicPoolLeaderboard(type){
  try{
-  const response=await fetch('./tmfl-pool-leaderboards.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('Public leaderboard feed is not published yet');
-  const data=await response.json(),rows=Array.isArray(data.boards?.[type])?data.boards[type]:[];
-  return rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>GitHub fan</th><th>Points</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.rank)+'</td><td>'+tmflFanProfileLink(r.user)+'</td><td>'+esc(r.points)+'</td><td>'+esc(r.scored)+'</td><td>'+esc(r.submitted)+'</td></tr>').join('')+'</tbody></table></div>':'<p>No public submissions for this competition yet.</p>';
+  const docs=await window.TMFLFirebase.getPublicPoolPredictions(type);
+  const totals=new Map();
+  for(const doc of docs){
+   if(!doc.uid)continue;
+   if(!totals.has(doc.uid))totals.set(doc.uid,{user:doc.displayName||'TMFL Fan',points:0,scored:0,submitted:0});
+   const row=totals.get(doc.uid);row.submitted++;
+   const actual=tmflPoolActual(type,doc.group,Number(doc.week)||0);
+   const picks=doc.picks&&typeof doc.picks==='object'?Object.keys(doc.picks).sort((a,b)=>Number(a)-Number(b)).map(k=>doc.picks[k]):[];
+   if(actual&&picks.length===actual.length&&new Set(picks).size===picks.length){
+    const points=tmflPoolPoints(picks,actual);
+    if(points!==null){row.points+=points;row.scored++}
+   }
+  }
+  const rows=[...totals.values()].sort((a,b)=>b.points-a.points||b.scored-a.scored||b.submitted-a.submitted||a.user.localeCompare(b.user));
+  return rows.length?'<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>TMFL Fan</th><th>Points</th><th>Scored</th><th>Submitted</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.user)+'</td><td>'+r.points+'</td><td>'+r.scored+'</td><td>'+r.submitted+'</td></tr>').join('')+'</tbody></table></div>':'<p>No public TMFL Fan Account submissions for this competition yet.</p>';
  }catch(e){return '<p class="muted">'+esc(e.message||'Leaderboard unavailable')+'.</p>'}
 }
 let tmflLeaderboardMode='regular';
