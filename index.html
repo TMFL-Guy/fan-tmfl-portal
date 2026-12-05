@@ -585,12 +585,10 @@ function tmflPoolContext(type){
  if(type==='division')return Object.entries(DIVS);
  if(type==='conference')return ['AFC','NFC'].map(c=>[c,TEAMS.filter(t=>conf(t)===c)]);
  if(type==='league')return [['League',TEAMS]];
- if(type==='isc-seeding')return 'ABCDEFGH'.split('').map(k=>['Group '+k,(tmflCup?.groups?.[k]||[]).filter(t=>TEAMS.includes(t))]);
  if(type==='rivalry')return TMFL_RIVALRIES.map(r=>[r.name,r.teams]);
  return [];
 }
 function tmflPoolActual(type,group,week){
- if(type==='isc-seeding')return null;
  const groupTeams=tmflPoolContext(type).find(([name])=>name===group)?.[1];if(!groupTeams)return null;
  if(type==='rivalry')return null;
  const rec=records(week);
