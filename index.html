@@ -573,16 +573,13 @@ function tmflDisciplineView(){
    multi-user submission and scoring service is configured. */
 const TMFL_POOL_KEY='tmfl-independent-predictions-v1';
 const TMFL_POOL_TYPES=[
- ['cup-games','In-Season Cup Game Predictor'],
- ['cup-bracket','In-Season Cup Bracket Predictor'],
  ['rivalry','Rivalry Standings Predictor'],
  ['division','End-of-Week Division Standings'],
  ['conference','End-of-Week Conference Standings'],
- ['league','End-of-Week League Standings'],
- ['isc-seeding','Final In-Season Cup Pool Seeding Predictor']
+ ['league','End-of-Week League Standings']
 ];
 const tmflPoolRead=()=>{try{return JSON.parse(localStorage.getItem(TMFL_POOL_KEY))||{}}catch{return {}}};
-let tmflPoolType='cup-games',tmflPoolWeek=1,tmflPoolGroup='A',tmflPoolAllowed=TMFL_POOL_TYPES.map(x=>x[0]);
+let tmflPoolType='division',tmflPoolWeek=1,tmflPoolGroup='A',tmflPoolAllowed=TMFL_POOL_TYPES.map(x=>x[0]);
 function tmflPoolWrite(key,value){const data=tmflPoolRead();data[key]=value;localStorage.setItem(TMFL_POOL_KEY,JSON.stringify(data))}
 function tmflPoolContext(type){
  if(type==='division')return Object.entries(DIVS);
@@ -605,29 +602,6 @@ function tmflPoolSetWeek(v){tmflPoolWeek=Math.max(1,Math.min(18,Number(v)||1));r
 function tmflPoolSetGroup(v){tmflPoolGroup=v;render()}
 function tmflPoolSaveRank(key,index,team){const data=tmflPoolRead(),a=Array.isArray(data[key])?data[key].slice():[];a[index]=team;data[key]=a;localStorage.setItem(TMFL_POOL_KEY,JSON.stringify(data));render()}
 function tmflPoolSavePick(key,team){tmflPoolWrite(key,team);render()}
-function tmflISCSetRank(group,position,team){
- const key='isc-seeding|'+group,data=tmflPoolRead(),a=Array.isArray(data[key])?data[key].slice():[];
- if(team&&a.some((t,i)=>i!==position&&t===team)){alert('Each team can occupy only one seed in its group.');render();return}
- a[position]=team;tmflPoolWrite(key,a);render();
-}
-function tmflISCSetRecord(group,team,field,value){
- const key='isc-record|'+group,data=tmflPoolRead(),all=data[key]||{},record=all[team]||{w:'',l:''};
- record[field]=value;all[team]=record;tmflPoolWrite(key,all);render();
-}
-function tmflISCSeedingView(){
- if(!tmflCupLoaded){tmflLoadCup();return '<section class="panel"><h2>Final In-Season Cup Pool Seeding Predictor</h2><p>Loading In-Season Cup groups…</p></section>'}
- const groups=tmflPoolContext('isc-seeding'),data=tmflPoolRead();
- const panels=groups.map(([name,teams])=>{
-  const key='isc-seeding|'+name,selected=Array.isArray(data[key])?data[key]:[],records=data['isc-record|'+name]||{};
-  const rows=Array.from({length:4},(_,i)=>{
-   const team=selected[i]||'',record=records[team]||{},pick=(field)=>'<select aria-label="'+field+' for '+esc(team||'seed '+(i+1))+'" '+(!team?'disabled':'')+' onchange="tmflISCSetRecord(\''+name+'\',\''+esc(team)+'\',\''+field.toLowerCase()+'\',this.value)"><option value="">—</option>'+Array.from({length:4},(_,v)=>'<option value="'+v+'" '+(String(record[field.toLowerCase()])===String(v)?'selected':'')+'>'+v+'</option>').join('')+'</select>';
-   return '<tr><td>'+(i+1)+'</td><td><select aria-label="Group '+esc(name)+' seed '+(i+1)+'" onchange="tmflISCSetRank(\''+name+'\','+i+',this.value)"><option value="">Select team</option>'+teams.map(t=>'<option value="'+esc(t)+'" '+(t===team?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></td><td>'+pick('W')+'</td><td>'+pick('L')+'</td></tr>';
-  }).join('');
-  const complete=teams.length===4&&selected.length===4&&new Set(selected).size===4&&selected.every(t=>teams.includes(t))&&selected.every(t=>{const q=records[t]||{};return q.w!==''&&q.w!==undefined&&q.l!==''&&q.l!==undefined&&Number(q.w)+Number(q.l)===3});
-  return '<section class="panel"><h3>'+esc(name)+'</h3>'+(teams.length!==4?'<p class="muted">Awaiting four published team assignments for this group.</p>':'<p class="muted">Predict the final group standings after all three games per team.</p>')+'<div style="width:100%;overflow-x:auto"><table><thead><tr><th>Seed</th><th>Team</th><th>W</th><th>L</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted">'+(complete?'Prediction complete and saved in this browser.':'Select four different teams and a 3-game W–L record for each.')+'</p></section>';
- }).join('');
- return '<section class="panel"><h2>Final In-Season Cup Pool Seeding Predictor</h2><p>Predict the finishing order and records for each of the eight In-Season Cup groups. Each team plays three group games.</p><p class="muted">Predictions save automatically in this browser. Submit your saved predictions using GitHub to enter the public leaderboard.</p><button onclick="tmflSubmitPool(\'isc-seeding\')">Submit Saved Predictions with GitHub</button></section>'+panels;
-}
 function tmflPoolView(){
  const type=tmflPoolType,contexts=tmflPoolContext(type),isRanking=contexts.length>0;
  const nav='<div class="actions" style="display:flex;flex-wrap:wrap;gap:8px">'+TMFL_POOL_TYPES.filter(([id])=>tmflPoolAllowed.includes(id)).map(([id,label])=>'<button type="button" class="'+(type===id?'active':'')+'" onclick="tmflPoolChoose(\''+id+'\')">'+esc(label)+'</button>').join('')+'</div>';
@@ -640,38 +614,22 @@ function tmflPoolView(){
  const selectors=teams.map((_,i)=>'<tr><td>'+(i+1)+'</td><td><select aria-label="Position '+(i+1)+'" onchange="tmflPoolSaveRank(\''+esc(key)+'\','+i+',this.value)"><option value="">Choose team</option>'+teams.map(t=>'<option value="'+esc(t)+'" '+(saved[i]===t?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></td></tr>').join('');
  return intro+'<section class="panel"><h3>'+esc(TMFL_POOL_TYPES.find(x=>x[0]===type)[1])+'</h3>'+(weekly?'<label>Week <select onchange="tmflPoolSetWeek(this.value)">'+Array.from({length:18},(_,i)=>'<option value="'+(i+1)+'" '+(tmflPoolWeek===i+1?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></label>':'')+'<label>Standings <select onchange="tmflPoolSetGroup(this.value)">'+names.map(n=>'<option '+(n===tmflPoolGroup?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><p>Predict the complete standings order. Each position must contain a different team.</p><table><thead><tr><th>Rank</th><th>Predicted team</th></tr></thead><tbody>'+selectors+'</tbody></table><p>'+((saved.length===teams.length&&new Set(saved).size===teams.length&&saved.every(t=>teams.includes(t)))?'Complete prediction saved locally.':'Select every team once to complete this prediction.')+'</p>'+(points===null?'':'<p>Current accuracy score: '+points+'</p>')+'</section>'+leaderboard;
  }
- const cup=tmflCup||{games:[],knockout:{}},groupGames=(cup.games||[]).filter(g=>g.stage==='group'),knockouts=tmflCupBracket(cup).flat();
- const games=type==='cup-games'?groupGames:knockouts.map(m=>({id:m.id,away:m.data.a?.team||'TBD',home:m.data.b?.team||'TBD',homeScore:m.data.b?.score,awayScore:m.data.a?.score}));
- const picks=tmflPoolRead(),rows=games.map(g=>{const key=type+'|'+g.id,choice=picks[key]||'',options=[g.away,g.home].filter(t=>t&&t!=='TBD');return '<tr><td>'+esc(g.id)+'</td><td>'+esc(g.away)+' vs '+esc(g.home)+'</td><td><select onchange="tmflPoolSavePick(\''+esc(key)+'\',this.value)"><option value="">Choose winner</option>'+options.map(t=>'<option '+(choice===t?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></td></tr>'}).join('');
- return intro+'<section class="panel"><h3>'+esc(TMFL_POOL_TYPES.find(x=>x[0]===type)[1])+'</h3><p>Choose a predicted winner for each available matchup. Picks save to this browser.</p>'+(games.length?'<div style="overflow-x:auto"><table><thead><tr><th>Game</th><th>Matchup</th><th>Prediction</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>No In-Season Cup group fixtures have been published yet. The bracket predictor will show matchups as teams are entered.</p>')+'</section>'+leaderboard;
+ return intro+'<section class="panel"><p class="muted">Choose a standings prediction above.</p></section>';
 }
 function tmflPoolPage(types,initial){
  tmflPoolAllowed=types;
  if(!types.includes(tmflPoolType))tmflPoolType=initial;
  return tmflPoolView();
 }
-const TMFL_PUBLIC_POOL_BOARDS=[['cup-games','In-Season Cup Game Predictor'],['cup-bracket','In-Season Cup Bracket Predictor'],['rivalry','Rivalry Standings Predictor'],['division','End-of-Week Division Standings'],['conference','End-of-Week Conference Standings'],['league','End-of-Week League Standings'],['isc-seeding','Final In-Season Cup Pool Seeding Predictor']];
+const TMFL_PUBLIC_POOL_BOARDS=[['rivalry','Rivalry Standings Predictor'],['division','End-of-Week Division Standings'],['conference','End-of-Week Conference Standings'],['league','End-of-Week League Standings']];
 function tmflSubmitPool(type){
  const saved=tmflPoolRead();
- let entries=Object.entries(saved).filter(([key,value])=>(key.startsWith(type+'|')||(type==='isc-seeding'&&key.startsWith('isc-record|')))&&value!==''&&value!=null);
+ let entries=Object.entries(saved).filter(([key,value])=>key.startsWith(type+'|')&&value!==''&&value!=null);
  if(!entries.length){alert('Make a prediction in this competition before submitting.');return}
  if(['division','conference','league','rivalry'].includes(type)){
   const group=tmflPoolGroup,week=tmflPoolWeek;
   const key=type+'|'+(['division','conference','league'].includes(type)?'week-'+week+'|':'')+group;
   if(Object.prototype.hasOwnProperty.call(saved,key))entries=[[key,saved[key]]];
- }
- if(type==='isc-seeding'){
-  const groups='ABCDEFGH'.split('').filter(g=>saved['isc-seeding|Group '+g]);
-  if(!groups.length){alert('Complete at least one group before submitting.');return}
-  const group=groups.length===1?groups[0]:prompt('Which completed group do you want to submit? ('+groups.join(', ')+')',groups[0]);
-  if(!group||!groups.includes(group.toUpperCase()))return;
-  const name='Group '+group.toUpperCase();
-  entries=[['isc-seeding|'+name,saved['isc-seeding|'+name]],['isc-record|'+name,saved['isc-record|'+name]||{}]];
- }
- if(['cup-games','cup-bracket'].includes(type)&&entries.length>6){
-  const batches=Math.ceil(entries.length/6),answer=prompt('Submit which batch of 6 predictions? (1–'+batches+')','1'),batch=Number(answer);
-  if(!Number.isInteger(batch)||batch<1||batch>batches)return;
-  entries=entries.slice((batch-1)*6,batch*6);
  }
  const payload={version:1,competition:type,picks:Object.fromEntries(entries)};
  const body='TMFL public prediction submission. This issue is public. Do not include personal information.\n\n'+
