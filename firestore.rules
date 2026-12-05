@@ -5,19 +5,9 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
-    function regularWeekIsOpen(week) {
-      return !exists(/databases/$(database)/documents/predictionLocks/regular-week-$(week))
-        || get(/databases/$(database)/documents/predictionLocks/regular-week-$(week)).data.locked != true;
-    }
-
-    function poolWeekIsOpen(competition, week) {
-      return !exists(/databases/$(database)/documents/predictionLocks/pool-$(competition)-week-$(week))
-        || get(/databases/$(database)/documents/predictionLocks/pool-$(competition)-week-$(week)).data.locked != true;
-    }
-
-    function rivalryPoolIsOpen() {
-      return !exists(/databases/$(database)/documents/predictionLocks/pool-rivalry)
-        || get(/databases/$(database)/documents/predictionLocks/pool-rivalry).data.locked != true;
+    function lockIsOpen(lockId) {
+      return !exists(/databases/$(database)/documents/predictionLocks/$(lockId))
+        || get(/databases/$(database)/documents/predictionLocks/$(lockId)).data.locked != true;
     }
 
     match /users/{uid} {
@@ -61,7 +51,7 @@ service cloud.firestore {
         && request.resource.data.homeScore >= 0
         && request.resource.data.homeScore <= 999
         && request.resource.data.overtime is bool
-        && regularWeekIsOpen(request.resource.data.week);
+        && lockIsOpen('regular-week-' + string(request.resource.data.week));
       allow update, delete: if false;
     }
 
@@ -87,8 +77,8 @@ service cloud.firestore {
         && request.resource.data.picks is map
         && request.resource.data.picks.size() <= 100
         && (request.resource.data.competition == 'rivalry'
-          ? rivalryPoolIsOpen()
-          : poolWeekIsOpen(request.resource.data.competition, request.resource.data.week));
+          ? lockIsOpen('pool-rivalry')
+          : lockIsOpen('pool-' + request.resource.data.competition + '-week-' + string(request.resource.data.week)));
       allow delete: if false;
     }
   }
