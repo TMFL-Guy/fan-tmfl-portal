@@ -51,7 +51,7 @@ service cloud.firestore {
         && request.resource.data.homeScore >= 0
         && request.resource.data.homeScore <= 999
         && request.resource.data.overtime is bool
-        && lockIsOpen('regular-week-' + string(request.resource.data.week));
+        && lockIsOpen('regular-week-' + request.resource.data.week);
       allow delete: if false;
     }
 
@@ -78,7 +78,7 @@ service cloud.firestore {
         && request.resource.data.picks.size() <= 100
         && lockIsOpen(
           request.resource.data.competition in ['division', 'conference', 'league']
-            ? 'pool-' + request.resource.data.competition + '-week-' + string(request.resource.data.week)
+            ? 'pool-' + request.resource.data.competition + '-week-' + request.resource.data.week
             : 'pool-' + request.resource.data.competition
         );
       allow delete: if false;
