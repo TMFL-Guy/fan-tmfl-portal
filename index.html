@@ -666,7 +666,7 @@ async function tmflPublicPoolLeaderboard(type){
   for(const p of docs){
    if(!players.has(p.uid))players.set(p.uid,{user:p.displayName||'TMFL Fan',points:0,scored:0,submitted:0});
    const row=players.get(p.uid);row.submitted++;
-   const order=p.picks?.order,actual=tmflPoolActual(type,p.group,p.week);
+   const order=p.picks?.order,weekGames=SCHEDULE.filter(g=>g.week===Number(p.week)),weekComplete=weekGames.length>0&&weekGames.every(g=>!!officialResult(g)),actual=weekComplete?tmflPoolActual(type,p.group,p.week):null;
    if(Array.isArray(order)&&actual){const points=tmflPoolPoints(order,actual);if(points!==null){row.points+=points;row.scored++;}}
   }
   const rows=[...players.values()].sort((a,b)=>b.points-a.points||b.scored-a.scored||b.submitted-a.submitted||a.user.localeCompare(b.user));
