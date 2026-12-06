@@ -16,7 +16,9 @@ The Fan Portal continues to use Firebase Authentication for email/password, Goog
 3. Run the entire script.
 4. Confirm it completes without SQL errors.
 
-The migration stores new ballots under Firebase UID text values, keeps direct table access revoked, and checks Firebase token issuer, audience, and UID inside the vote RPCs. Public poll totals include legacy Supabase-auth ballots plus new Firebase-auth ballots. Existing Supabase users are not required for new votes.
+The migration enables Row Level Security (RLS) on both `tmfl_fan_poll_votes` and `tmfl_fan_poll_votes_firebase`, and revokes direct table access from client roles. In **Database → Policies**, each table should show a **Disable RLS** control, indicating RLS is enabled. No client-facing table policies are needed; the portal uses the secured RPC functions.
+
+The migration stores new ballots under Firebase UID text values and checks Firebase token issuer, audience, and UID inside the vote RPCs. Public poll totals include legacy Supabase-auth ballots plus new Firebase-auth ballots. Existing Supabase users are not required for new votes.
 
 ## Verify before publishing
 
