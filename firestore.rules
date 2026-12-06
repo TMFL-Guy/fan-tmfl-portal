@@ -42,7 +42,8 @@ service cloud.firestore {
         && request.resource.data.week == resource.data.week
         && validGame(request.resource.data)
         && lockIsOpen('regular-week-' + string(resource.data.week));
-      allow delete: if false;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid
+        && lockIsOpen('regular-week-' + string(resource.data.week));
     }
     match /poolPredictions/{predictionId} {
       function validPool(data) {
