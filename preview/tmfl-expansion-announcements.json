@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "cms-1796279221066-vmtz4e",
+      "year": 2026,
+      "title": "Welcome: Toronto Argonauts!",
+      "description": "",
+      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/expansion-announcement-images/1796279186953-toronto-argonauts-join-tmfl.png",
+      "published": true
+    },
+    {
+      "id": "cms-1796279290599-3t7ifh",
+      "year": 2026,
+      "title": "Welcome: Utah Huskies!",
+      "description": "",
+      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/expansion-announcement-images/1796279275552-utah-huskies-tmfl-franchise-34.png",
+      "published": true
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "hl-1793237520638",
+    "title": "Scoop and Score by Rod Smith",
+    "fileId": "1BR_i5HU9OyaKSV2uW0bxaNzqEzqqv_kX",
+    "week": 5,
+    "gameId": "W05G09",
+    "announceTeam": "Broncos",
+    "publishedAt": "2026-10-29"
+  },
+  {
+    "id": "hl-1793243816269",
+    "title": "Missed FG Seals the Win for the Titans",
+    "fileId": "1N3UWHmZIFkDaJ1ZAXrbImDWMqLdRxSSv",
+    "week": 5,
+    "gameId": "W05G08",
+    "announceTeam": "",
+    "publishedAt": ""
+  },
+  {
+    "id": "hl-1793753450375",
+    "title": "Falcons Upset by Bengals on Game Winning FG",
+    "fileId": "1GSTh-RzIGpxAhzviPw-Ba7hYPAQ86xIV",
+    "week": 6,
+    "gameId": "W06G06",
+    "announceTeam": "Bengals",
+    "publishedAt": "2026-11-04"
+  },
+  {
+    "id": "hl-1794183995520",
+    "title": "Walk-Off Punt Return Wins It for the Saints",
+    "fileId": "1F3ZZLIUYaSWhWtAt1GIAlbKan0YTh-gl",
+    "week": 7,
+    "gameId": "W07G05",
+    "announceTeam": "Saints",
+    "publishedAt": "2026-11-09"
+  },
+  {
+    "id": "hl-1795567081511",
+    "title": "Game Winning FG for Jacksonville",
+    "fileId": "1ZBCYkHBZBrqSAaDytumytqiFNp5PcK_T",
+    "week": 8,
+    "competition": "regular",
+    "gameId": "W08G07",
+    "announceTeam": "Jaguars",
+    "publishedAt": "2026-11-25"
+  },
+  {
+    "id": "hl-1795573065026",
+    "title": "Walk Off TD in Overtime to Upset the Lions 37-31",
+    "fileId": "1vS18l0AiqFeMVNdXlM1qVOOOpjl8QLQ_",
+    "week": 8,
+    "competition": "regular",
+    "gameId": "W08G01",
+    "announceTeam": "Bills",
+    "publishedAt": "2026-11-25"
+  },
+  {
+    "id": "hl-1795982248310",
+    "title": "Downhill Spiral of Events Costs LV the Loss",
+    "fileId": "1HIq459e7JmtYgmOQTvggQVJCPCa-o22A",
+    "week": 9,
+    "competition": "regular",
+    "gameId": "W09G01",
+    "announceTeam": "Seahawks",
+    "publishedAt": "2026-11-29"
+  },
+  {
+    "id": "hl-1795649421163",
+    "title": "Arizona Upsets Denver in 3OT to Win the Group B Week One Game of the Week 32-30",
+    "fileId": "1_2k7bvBlLdj9sXTn2rTMg57nIS8L5O7w",
+    "week": 8,
+    "competition": "cup",
+    "gameId": "",
+    "announceTeam": "Cardinals",
+    "publishedAt": "2026-11-25"
+  },
+  {
+    "id": "hl-1795650966067",
+    "title": "Carolina Wins on Walkoff Touchdown",
+    "fileId": "1xQzYjGelUKEBDKxWJI3T0w7nkYxDl6mA",
+    "week": 8,
+    "competition": "cup",
+    "gameId": "",
+    "announceTeam": "Panthers",
+    "publishedAt": "2026-11-25"
+  },
+  {
+    "id": "hl-1796271054890",
+    "title": "PIT Walks it Off with the Game Winning TD in OT for their First Win of the Season",
+    "fileId": "10Gsal_nAesQgDCeCiOUNPHqUPU7ugYf1",
+    "week": 9,
+    "competition": "regular",
+    "gameId": "W09G07",
+    "announceTeam": "",
+    "publishedAt": ""
+  }
+]

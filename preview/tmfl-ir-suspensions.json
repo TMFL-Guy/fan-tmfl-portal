@@ -1,0 +1,92 @@
+{
+  "entries": [
+    {
+      "id": "cms-1793315337710-y0dq9p",
+      "player": "Steve McNair",
+      "team": "Titans",
+      "type": "Suspension",
+      "status": "In Effect",
+      "duration": "2 Weeks",
+      "details": "Targeting Disqualification",
+      "date": "2026-10-29",
+      "published": true
+    },
+    {
+      "id": "cms-1793315865022-lwrii1",
+      "player": "Brian Robinson Jr.",
+      "team": "Commanders",
+      "type": "IR",
+      "status": "Cleared",
+      "duration": "4 weeks",
+      "details": "Mild Concussion",
+      "date": "2026-10-29",
+      "published": true
+    },
+    {
+      "id": "cms-1796344774832-g9q4h7",
+      "player": "Ladd McConkey",
+      "team": "Chargers",
+      "type": "IR",
+      "status": "Out",
+      "duration": "Indefinite",
+      "details": "Multiple Chest Injuries\n\nDiagnosed injuries\n- Sternal fracture\n- Cardiac contusion",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796344830365-bxajx9",
+      "player": "Brock Purdy",
+      "team": "49ers",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "5 Games",
+      "details": "Fighting Disqualification and Dangerous Hit",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796344856931-equemn",
+      "player": "Joey Bosa",
+      "team": "Chargers",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "3 Games",
+      "details": "Fighting Disqualification",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796355002827-405zn5",
+      "player": "Earl Campbell",
+      "team": "Titans",
+      "type": "IR",
+      "status": "Out",
+      "duration": "3 Games",
+      "details": "Minor Concussion after Targeting",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796355044894-xbd4dy",
+      "player": "Trevor Lawrence",
+      "team": "Jaguars",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "1 Game",
+      "details": "Targeting Disqualification",
+      "date": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "cms-1796357458608-dafpw0",
+      "player": "Michael Irvin",
+      "team": "Cowboys",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "1 Game",
+      "details": "Personal Foul Out on Last Play",
+      "date": "2026-12-03",
+      "published": true
+    }
+  ]
+}

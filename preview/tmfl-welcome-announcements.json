@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "id": "cms-1796278208497-bpdrr3",
+      "year": 2026,
+      "player": "Drew Brees",
+      "team": "Saints",
+      "round": 4,
+      "pick": 1,
+      "overall": 13,
+      "college": "Purdue",
+      "imageUrl": "https://tmfl-guy.github.io/fan-tmfl-portal/announcement-images/1796278176188-09f2cd92-f130-4687-8c76-25cd93737977.png",
+      "published": true
+    },
+    {
+      "id": "cms-1796319461370-oy8x6i",
+      "year": 2026,
+      "player": "Gene Upshaw",
+      "team": "Raiders",
+      "round": 4,
+      "pick": 2,
+      "overall": 14,
+      "college": "Texas A&M-Kingsville",
+      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796319424728-screenshot-2026-12-03-at-10-36-59-am.png",
+      "published": true
+    },
+    {
+      "id": "cms-1796404871550-kahk7b",
+      "year": 2026,
+      "player": "Priest Holmes",
+      "team": "Chiefs",
+      "round": 4,
+      "pick": 3,
+      "overall": 15,
+      "college": "Texas",
+      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796404838092-screenshot-2026-12-04-at-10-20-27-am.png",
+      "published": true
+    }
+  ]
+}
