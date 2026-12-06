@@ -1498,7 +1498,7 @@
     "week": 11,
     "away": "Saints",
     "home": "Panthers",
-    "slot": "Not Aired",
+    "slot": "GOTW",
     "official": null,
     "notes": "No Current Notes"
   },
@@ -1588,9 +1588,9 @@
     "week": 12,
     "away": "Eagles",
     "home": "Panthers",
-    "slot": "Not Aired",
+    "slot": "Special Edition",
     "official": null,
-    "notes": "No Current Notes"
+    "notes": "Christmas Eve Game"
   },
   {
     "id": "W12G11",
@@ -1606,16 +1606,16 @@
     "week": 12,
     "away": "Chargers",
     "home": "Chiefs",
-    "slot": "Not Aired",
+    "slot": "Special Edition",
     "official": null,
-    "notes": "No Current Notes"
+    "notes": "Christmas Day Game"
   },
   {
     "id": "W12G14",
     "week": 12,
     "away": "Raiders",
     "home": "Broncos",
-    "slot": "Not Aired",
+    "slot": "GOTW",
     "official": null,
     "notes": "No Current Notes"
   },
