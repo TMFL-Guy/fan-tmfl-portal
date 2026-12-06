@@ -25,6 +25,8 @@ create table if not exists public.tmfl_fan_poll_votes_firebase (
   constraint tmfl_firebase_poll_choice_length check (length(choice) between 1 and 64)
 );
 
+-- Keep both vote tables inaccessible through direct client table access.
+alter table public.tmfl_fan_poll_votes enable row level security;
 alter table public.tmfl_fan_poll_votes_firebase enable row level security;
 revoke all on public.tmfl_fan_poll_votes_firebase from anon, authenticated;
 revoke all on public.tmfl_fan_poll_votes from anon, authenticated;
