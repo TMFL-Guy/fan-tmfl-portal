@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function lockIsOpen(lockId) {
+      return !exists(/databases/$(database)/documents/predictionLocks/$(lockId))
+        || get(/databases/$(database)/documents/predictionLocks/$(lockId)).data.locked != true;
+    }
+    function validGame(data) {
+      return data.keys().hasOnly(['uid','displayName','gameId','week','awayTeam','homeTeam','awayScore','homeScore','overtime','submittedAt'])
+        && data.keys().hasAll(['uid','displayName','gameId','week','awayTeam','homeTeam','awayScore','homeScore','overtime','submittedAt'])
+        && data.displayName is string && data.displayName.size() > 0 && data.displayName.size() <= 40
+        && data.gameId is string && data.gameId.size() > 0 && data.gameId.size() <= 32
+        && data.week is int && data.week >= 1 && data.week <= 18
+        && data.awayTeam is string && data.homeTeam is string
+        && data.awayScore is int && data.awayScore >= 0 && data.awayScore <= 999
+        && data.homeScore is int && data.homeScore >= 0 && data.homeScore <= 999
+        && data.overtime is bool && data.submittedAt == request.time;
+    }
+    match /users/{uid} {
+      allow read, create, update: if signedInAs(uid);
+      allow delete: if false;
+    }
+    match /predictionLocks/{lockId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /gamePredictions/{predictionId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && validGame(request.resource.data)
+        && lockIsOpen('regular-week-' + string(request.resource.data.week));
+      allow update: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.gameId == resource.data.gameId
+        && request.resource.data.week == resource.data.week
+        && validGame(request.resource.data)
+        && lockIsOpen('regular-week-' + string(resource.data.week));
+      allow delete: if false;
+    }
+    match /poolPredictions/{predictionId} {
+      function validPool(data) {
+        return data.keys().hasOnly(['uid','displayName','competition','group','week','picks','updatedAt'])
+          && data.keys().hasAll(['uid','displayName','competition','group','week','picks','updatedAt'])
+          && data.displayName is string && data.displayName.size() > 0 && data.displayName.size() <= 40
+          && data.competition in ['rivalry','division','conference','league']
+          && data.group is string && data.group.size() > 0 && data.group.size() <= 40
+          && data.week is int && data.week >= 0 && data.week <= 18
+          && data.picks is map && data.picks.keys().hasOnly(['order'])
+          && data.picks.order is list && data.picks.order.size() > 0 && data.picks.order.size() <= 100
+          && data.updatedAt == request.time;
+      }
+      function poolOpen(data) {
+        return data.competition == 'rivalry'
+          ? lockIsOpen('pool-rivalry')
+          : lockIsOpen('pool-' + data.competition + '-week-' + string(data.week));
+      }
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && validPool(request.resource.data) && poolOpen(request.resource.data);
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.competition == resource.data.competition
+        && request.resource.data.group == resource.data.group
+        && request.resource.data.week == resource.data.week
+        && validPool(request.resource.data) && poolOpen(resource.data);
+      allow delete: if false;
+    }
+  }
+}
