@@ -58,6 +58,14 @@
     return id;
   }
 
+  async function clearGamePrediction(gameId) {
+    const user = auth.currentUser;
+    if (!user) return false;
+    const id = user.uid + "_" + safe(gameId);
+    await db.collection("gamePredictions").doc(id).delete();
+    return true;
+  }
+
   async function getPublicGamePredictions() {
     const snap = await db.collection("gamePredictions").get();
     return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -68,5 +76,5 @@
     const snap = await query.get();
     return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   }
-  window.TMFLFirebasePredictions = { db, saveGamePrediction, savePoolPrediction, getPublicGamePredictions, getPublicPoolPredictions };
+  window.TMFLFirebasePredictions = { db, saveGamePrediction, savePoolPrediction, clearGamePrediction, getPublicGamePredictions, getPublicPoolPredictions };
 })();
