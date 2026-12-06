@@ -20,9 +20,11 @@
         !Number.isInteger(homeScore) || homeScore < 0 || homeScore > 999) {
       throw new Error("That game prediction is incomplete or invalid.");
     }
-    const id = user.uid + "_" + safe(input.gameId);
+    const gameKey = safe(input.gameId);
+    const id = user.uid + "_" + gameKey;
     await db.collection("gamePredictions").doc(id).set({
       uid: user.uid,
+      gameKey,
       displayName: String(user.displayName || user.email || "TMFL Fan").slice(0, 40),
       gameId: String(input.gameId).slice(0, 32),
       week,
@@ -46,11 +48,12 @@
         new Set(order).size !== order.length || order.some(x => typeof x !== "string")) {
       throw new Error("That standings prediction is incomplete or invalid.");
     }
-    const id = [user.uid, competition, safe(group), week].join("_");
+    const groupKey = safe(group);
+    const id = [user.uid, competition, groupKey, week].join("_");
     await db.collection("poolPredictions").doc(id).set({
       uid: user.uid,
       displayName: String(user.displayName || user.email || "TMFL Fan").slice(0, 40),
-      competition, group, week, picks: { order }, updatedAt: stamp()
+      competition, group, groupKey, week, picks: { order }, updatedAt: stamp()
     }, { merge: true });
     return id;
   }
