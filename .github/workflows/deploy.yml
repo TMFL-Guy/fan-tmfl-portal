@@ -22,11 +22,19 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
+      - name: Check out prediction preview
+        uses: actions/checkout@v4
+        with:
+          ref: firebase-predictions-integration
+          path: preview-src
+          fetch-depth: 1
+          persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Prepare minimal site artifact
+      - name: Prepare production and preview site artifacts
         run: |
-          mkdir -p _site
+          mkdir -p _site _site/preview
           find . -maxdepth 1 -type f ! -name 'README*' ! -name '.gitignore' -print0 | xargs -0 -r -I '{}' cp '{}' _site/
+          find preview-src -maxdepth 1 -type f ! -name 'README*' ! -name '.gitignore' -print0 | xargs -0 -r -I '{}' cp '{}' _site/preview/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
