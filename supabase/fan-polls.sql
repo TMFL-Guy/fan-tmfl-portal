@@ -41,9 +41,9 @@ declare
   fan_uid text;
 begin
   fan_uid := claims ->> 'sub';
-  if fan_uid is null or fan_uid = ''
-     or claims ->> 'iss' <> 'https://securetoken.google.com/tmfl-d2f19'
-     or claims ->> 'aud' <> 'tmfl-d2f19' then
+  if coalesce(fan_uid, '') = ''
+     or coalesce(claims ->> 'iss', '') <> 'https://securetoken.google.com/tmfl-d2f19'
+     or coalesce(claims ->> 'aud', '') <> 'tmfl-d2f19' then
     raise exception 'A valid signed-in TMFL Firebase account is required';
   end if;
   return fan_uid;
