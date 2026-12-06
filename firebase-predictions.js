@@ -25,7 +25,7 @@
     await db.collection("gamePredictions").doc(id).set({
       uid: user.uid,
       gameKey,
-      displayName: String(user.displayName || user.email || "TMFL Fan").slice(0, 40),
+      displayName: String(user.displayName || ("TMFL Fan " + user.uid.slice(0, 5))).slice(0, 40),
       gameId: String(input.gameId).slice(0, 32),
       week,
       awayTeam: String(input.awayTeam).slice(0, 80),
@@ -52,7 +52,7 @@
     const id = [user.uid, competition, groupKey, week].join("_");
     await db.collection("poolPredictions").doc(id).set({
       uid: user.uid,
-      displayName: String(user.displayName || user.email || "TMFL Fan").slice(0, 40),
+      displayName: String(user.displayName || ("TMFL Fan " + user.uid.slice(0, 5))).slice(0, 40),
       competition, group, groupKey, week, picks: { order }, updatedAt: stamp()
     }, { merge: true });
     return id;
