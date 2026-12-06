@@ -35,6 +35,18 @@
       "college": "Texas",
       "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796404838092-screenshot-2026-12-04-at-10-20-27-am.png",
       "published": true
+    },
+    {
+      "id": "cms-1796525200076-ro1qf1",
+      "year": 2026,
+      "player": "Isaac Bruce",
+      "team": "Rams",
+      "round": 4,
+      "pick": 4,
+      "overall": 16,
+      "college": "Memphis",
+      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796525173312-screenshot-2026-12-05-at-7-45-45-pm.png",
+      "published": true
     }
   ]
 }
