@@ -62,6 +62,15 @@
       "message": "There is a new story! Go check it out in the News Center!",
       "date": "2026-12-03",
       "published": true
+    },
+    {
+      "id": "cms-1796594649956-bxhvmt",
+      "title": "League-Wide Bye",
+      "team": "",
+      "type": "Announcement",
+      "message": "Hello TMFL Fans! Due to travel conflicts, there will be a league-wide bye week beginning on Thursday, December 10, 2026, lasting until Tuesday, December 15, 2026. Week 11 will begin on Thursday, December 17, 2026. Thank you, TMFL Commissioner",
+      "date": "2026-12-06",
+      "published": true
     }
   ]
 }
