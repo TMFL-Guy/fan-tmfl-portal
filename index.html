@@ -864,12 +864,16 @@ function tmflBuildNotifications(){
    items.push({id:tmflNotificationKey('final',g.id+':'+team+':'+v.a+':'+v.h+':'+Number(v.ot)),team,kind:'Final Score',title:g.away+' '+v.a+' – '+v.h+' '+g.home,detail:'Week '+g.week,sort:'week-'+String(g.week).padStart(2,'0'),open:'team'});
   }
  }
- // Newest first, using each notification's posting date when available.
- // Items without a calendar date (such as legacy final-score alerts) fall back
- // to their week ordering and remain below dated posts.
+ // Sort by calendar date (newest at top, oldest at bottom). Normalize
+ // common date-only formats explicitly so browser locale parsing cannot
+ // reverse or misread dates such as 12/06/2026.
  const notificationDate=value=>{
   const raw=String(value||'').trim();
   if(!raw||/^week-/i.test(raw))return null;
+  let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw);
+  if(m)return Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3]));
+  m=/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(raw);
+  if(m)return Date.UTC(Number(m[3]),Number(m[1])-1,Number(m[2]));
   const parsed=Date.parse(raw);
   return Number.isFinite(parsed)?parsed:null;
  };
