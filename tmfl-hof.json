@@ -1,0 +1,434 @@
+{
+  "entries": [
+    {
+      "id": "cms-1796613942917-c4cenx",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Steve Largent",
+      "classYear": 2023,
+      "team": "Seahawks",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796613962833-kjxl8e",
+      "recognition": "Hall of Fame Inductee",
+      "name": "LaDainian Tomlinson",
+      "classYear": 2023,
+      "team": "Chargers",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796613977816-yp010n",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Walter Payton",
+      "classYear": 2023,
+      "team": "Bears",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614020382-50qd5a",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Marshall Faulk",
+      "classYear": 2023,
+      "team": "",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614032316-t0jbqv",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Randy Moss",
+      "classYear": 2023,
+      "team": "Vikings",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614041215-7pkezq",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Dan Marino",
+      "classYear": 2023,
+      "team": "",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614052099-v9ihgm",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Jerry Rice",
+      "classYear": 2023,
+      "team": "49ers",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614063398-kdnl20",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Troy Polamalu",
+      "classYear": 2023,
+      "team": "",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614077348-ac97qu",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Lawrence Taylor",
+      "classYear": 2023,
+      "team": "Giants",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614105598-1ewoq1",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Derrick Thomas",
+      "classYear": 2023,
+      "team": "Chiefs",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614124282-scqv8n",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Bruce Smith",
+      "classYear": 2023,
+      "team": "Bills",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614137632-ahno2f",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Deion Sanders",
+      "classYear": 2023,
+      "team": "",
+      "category": "Coach",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614164598-o2jl8o",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Rod Smith",
+      "classYear": 2024,
+      "team": "Broncos",
+      "category": "Player",
+      "achievement": "Won the Super Bowl by himself.",
+      "published": true
+    },
+    {
+      "id": "cms-1796614177531-1trs5m",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Curtis Martin",
+      "classYear": 2024,
+      "team": "Jets",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614194931-edn10d",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Steve Smith Sr.",
+      "classYear": 2024,
+      "team": "Panthers",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614240648-fcp35l",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Budda Baker",
+      "classYear": 2024,
+      "team": "Cardinals",
+      "category": "Player",
+      "achievement": "First Defensive Player to play alone.",
+      "published": true
+    },
+    {
+      "id": "cms-1796614257347-c6f5cb",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Trevor Lawrence",
+      "classYear": 2025,
+      "team": "Jaguars",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614274530-3kj62f",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Reggie White",
+      "classYear": 2025,
+      "team": "Packers",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614287164-k0vbu9",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Cooper Kupp",
+      "classYear": 2025,
+      "team": "Rams",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614302463-wmopev",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Patrick Mahomes",
+      "classYear": 2025,
+      "team": "Chiefs",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614317580-z8eqv4",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Kenneth Walker III",
+      "classYear": 2025,
+      "team": "Seahawks",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614339729-qv10vw",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Tyreek Hill",
+      "classYear": 2025,
+      "team": "Dolphins",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614351508-snwngq",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Steve Young",
+      "classYear": 2025,
+      "team": "49ers",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614365003-dja0ab",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Jerome Bettis",
+      "classYear": 2025,
+      "team": "Steelers",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614381233-2dmbap",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Anthony Munoz",
+      "classYear": 2025,
+      "team": "Bengals",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614393082-izaazu",
+      "recognition": "Hall of Fame Inductee",
+      "name": "John Elway",
+      "classYear": 2026,
+      "team": "Broncos",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614411299-sjdks3",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Earl Campbell",
+      "classYear": 2026,
+      "team": "Titans",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614424032-phg0h7",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Matthew Stafford",
+      "classYear": 2026,
+      "team": "Rams",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614438265-m96dpc",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Bijan Robinson",
+      "classYear": 2026,
+      "team": "Falcons",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614447898-1ppnvt",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Bryce Young",
+      "classYear": 2026,
+      "team": "",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614459898-fi36nz",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Patrick Surtain II",
+      "classYear": "",
+      "team": "Broncos",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614488198-0mt8oy",
+      "recognition": "AFC Rookie of the Year",
+      "name": "Micah Parsons",
+      "classYear": 2023,
+      "team": "Cowboys",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614502980-4csiqk",
+      "recognition": "AFC Rookie of the Year",
+      "name": "Patrick Mahomes",
+      "classYear": 2023,
+      "team": "Chiefs",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614521297-d36f3l",
+      "recognition": "NFC Rookie of the Year",
+      "name": "Brian Robinson Jr",
+      "classYear": 2024,
+      "team": "Commanders",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614539180-zv0bwi",
+      "recognition": "AFC Rookie of the Year",
+      "name": "Rod Smith",
+      "classYear": 2024,
+      "team": "",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614566163-sr8mh5",
+      "recognition": "NFC Rookie of the Year",
+      "name": "Saquon Barkley",
+      "classYear": 2025,
+      "team": "Eagles",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614600130-tu49vi",
+      "recognition": "AFC Rookie of the Year",
+      "name": "CJ Stroud",
+      "classYear": 2025,
+      "team": "Texans",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614670612-orvl36",
+      "recognition": "NFC Rookie of the Year",
+      "name": "Randall Cunningham",
+      "classYear": 2026,
+      "team": "Eagles",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614680778-tykdpl",
+      "recognition": "Hall of Fame Inductee",
+      "name": "Bo Nix",
+      "classYear": 2026,
+      "team": "Broncos",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614704729-vgxzb3",
+      "recognition": "MVP",
+      "name": "Mac Jones",
+      "classYear": 2023,
+      "team": "Patriots",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614719746-forgod",
+      "recognition": "MVP",
+      "name": "Patrick Mahomes",
+      "classYear": 2024,
+      "team": "Chiefs",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614742395-arrpv2",
+      "recognition": "MVP",
+      "name": "Amon-Ra St. Brown",
+      "classYear": 2025,
+      "team": "Lions",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    },
+    {
+      "id": "cms-1796614771778-m52ztu",
+      "recognition": "MVP",
+      "name": "Patrick Surtain II",
+      "classYear": 2026,
+      "team": "Broncos",
+      "category": "Player",
+      "achievement": "",
+      "published": true
+    }
+  ]
+}
