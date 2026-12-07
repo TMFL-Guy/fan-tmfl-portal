@@ -87,6 +87,17 @@
       "details": "Personal Foul Out on Last Play",
       "date": "2026-12-03",
       "published": true
+    },
+    {
+      "id": "cms-1796613319422-ccgl6b",
+      "player": "Ronde Barber",
+      "team": "Buccaneers",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "1 Game",
+      "details": "Targeting Disqualification",
+      "date": "2026-12-06",
+      "published": true
     }
   ]
 }
