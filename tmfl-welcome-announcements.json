@@ -47,6 +47,18 @@
       "college": "Memphis",
       "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796525173312-screenshot-2026-12-05-at-7-45-45-pm.png",
       "published": true
+    },
+    {
+      "id": "cms-1796616417128-drct4r",
+      "year": 2026,
+      "player": "Ricky Williams",
+      "team": "Dolphins",
+      "round": 4,
+      "pick": 5,
+      "overall": 17,
+      "college": "Texas",
+      "imageUrl": "https://raw.githubusercontent.com/TMFL-Guy/fan-tmfl-portal/main/announcement-images/1796616373957-screenshot-2026-12-06-at-9-05-49-pm.png",
+      "published": true
     }
   ]
 }
