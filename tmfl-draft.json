@@ -179,5 +179,23 @@
     "team": "Cardinals",
     "player": "Larry Fitzgerald",
     "college": "Pitt"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "9",
+    "overall": "21",
+    "team": "Bills",
+    "player": "James Cook",
+    "college": "Georgia"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "10",
+    "overall": "22",
+    "team": "Jaguars",
+    "player": "Mark Brunell",
+    "college": "Washington"
   }
 ]
