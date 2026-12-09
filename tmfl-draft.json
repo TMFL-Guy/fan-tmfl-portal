@@ -138,7 +138,7 @@
   {
     "year": "2026",
     "round": "4",
-    "roundPick": "5",
+    "roundPick": "4",
     "overall": "16",
     "team": "Rams",
     "player": "Isaac Bruce",
@@ -147,7 +147,7 @@
   {
     "year": "2026",
     "round": "4",
-    "roundPick": "6",
+    "roundPick": "5",
     "overall": "17",
     "team": "Dolphins",
     "player": "Ricky Williams",
@@ -161,5 +161,14 @@
     "team": "Packers",
     "player": "Bart Starr",
     "college": "Alabama"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "7",
+    "overall": "19",
+    "team": "Steelers",
+    "player": "Hines Ward",
+    "college": "Georgia"
   }
 ]
