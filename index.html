@@ -1060,7 +1060,13 @@ fetch('./tmfl-rosters.json',{cache:'no-store'}).then(response=>{
 }).catch(error=>console.warn('TMFL rosters unavailable:',error));
 function teamProfileRoster(team){
  if(!tmflProfileRosters)return '<p class="muted">Loading roster…</p>';
- const players=tmflProfileRosters[team]||[];
+ const players=(tmflProfileRosters[team]||[]).slice().sort((a,b)=>{
+  const an=Number(String(a.number??'').trim()),bn=Number(String(b.number??'').trim());
+  const av=String(a.number??'').trim()!==''&&Number.isFinite(an),bv=String(b.number??'').trim()!==''&&Number.isFinite(bn);
+  if(av&&bv&&an!==bn)return an-bn;
+  if(av!==bv)return av?-1:1;
+  return 0;
+ });
  if(!players.length)return '<p class="muted">No roster published for this team yet.</p>';
  return '<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Player</th><th>School</th><th>Experience</th></tr></thead><tbody>'+players.map(p=>'<tr><td>'+esc(p.number||'—')+'</td><td>'+esc(p.name||'—')+'</td><td>'+esc(p.school||'—')+'</td><td>'+esc(p.experience||'—')+'</td></tr>').join('')+'</tbody></table></div>';
 }
