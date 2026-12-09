@@ -170,5 +170,14 @@
     "team": "Steelers",
     "player": "Hines Ward",
     "college": "Georgia"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "8",
+    "overall": "20",
+    "team": "Cardinals",
+    "player": "Larry Fitzgerald",
+    "college": "Pitt"
   }
 ]
