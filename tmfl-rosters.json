@@ -23,6 +23,12 @@
       "number": "78",
       "school": "Virginia Tech",
       "experience": "4"
+    },
+    {
+      "name": "James Cook",
+      "number": "4",
+      "school": "Georgia",
+      "experience": "Rookie"
     }
   ],
   "Dolphins": [
@@ -325,6 +331,12 @@
       "number": "28",
       "school": "Florida",
       "experience": "3"
+    },
+    {
+      "name": "Mark Brunell",
+      "number": "8",
+      "school": "Washington",
+      "experience": "Rookie"
     }
   ],
   "Titans": [
