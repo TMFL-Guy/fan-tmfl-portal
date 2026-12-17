@@ -580,11 +580,13 @@ function tmflEffectiveDisciplineStatus(e){
  const dayOffset=Math.floor((startTime-seasonStart)/86400000);
  if(dayOffset<0)return {status};
  const startWeek=Math.floor(dayOffset/7)+1;
- const includeStartWeek=begin.getUTCDay()===4;
+ // Schedule data is week-based, not timestamped. Exclude the entry week:
+ // a suspension entered after that week's game (for example, an ejection)
+ // must not count the game that caused it. The first full week afterward counts.
  const counted=new Set();
  for(const game of tmflDisciplineSchedule){
   const week=Number(game.week);
-  if(!Number.isInteger(week)||week<(includeStartWeek?startWeek:startWeek+1))continue;
+  if(!Number.isInteger(week)||week<=startWeek)continue;
   if(game.away!==e.team&&game.home!==e.team)continue;
   const result=tmflDisciplineResults[game.id];
   if(!result||!Number.isFinite(Number(result.a))||!Number.isFinite(Number(result.h)))continue;
@@ -598,7 +600,7 @@ let tmflDisciplineMode='IR';
 function tmflDisciplineView(){
  if(tmflDisciplineData===null){tmflLoadDiscipline();return '<section class="panel"><h2>IR &amp; Suspensions</h2><p>Loading official league updates…</p></section>'}
  const rows=tmflDisciplineData.filter(e=>e.published!==false);
- const isCleared=e=>/^(cleared|returned|lifted|reinstated)$/i.test(String(e.status||'').trim())||tmflEffectiveDisciplineStatus(e).status==='Lifted';
+ const isCleared=e=>/^(cleared|returned|lifted|reinstated)$/i.test(String(e.status||'').trim())||/^(returned|lifted|reinstated)$/i.test(String(tmflEffectiveDisciplineStatus(e).status||'').trim());
  const isSuspension=e=>['Suspension','SSPD'].includes(e.type);
  const archived=rows.filter(isCleared);
  const active=rows.filter(e=>!isCleared(e));
