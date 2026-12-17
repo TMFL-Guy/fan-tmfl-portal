@@ -533,18 +533,24 @@ async function tmflPublishedDraftView(mode='regular'){
  }catch(error){return '<div class="panel"><h3>Regular Draft</h3><p>Published draft information is temporarily unavailable.</p></div>'}
 }
 
-// Official IR and suspension listings are read from the published league JSON.
-let tmflDisciplineData=null;
+// Official IR, schedule, and completed results drive automatic game-based countdowns.
+let tmflDisciplineData=null,tmflDisciplineSchedule=[],tmflDisciplineResults={};
 let tmflDisciplineLoading=false;
 async function tmflLoadDiscipline(){
  if(tmflDisciplineLoading)return;
  tmflDisciplineLoading=true;
  try{
-  const response=await fetch('./tmfl-ir-suspensions.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Tracker unavailable');
-  const data=await response.json();
-  tmflDisciplineData=Array.isArray(data.entries)?data.entries:[];
- }catch(error){console.warn('TMFL IR/Suspensions:',error);tmflDisciplineData=[]}
+  const [disciplineResponse,scheduleResponse,resultsResponse]=await Promise.all([
+   fetch('./tmfl-ir-suspensions.json',{cache:'no-store'}),
+   fetch('./tmfl-schedule.json',{cache:'no-store'}),
+   fetch('./tmfl-official-results.json',{cache:'no-store'})
+  ]);
+  if(!disciplineResponse.ok||!scheduleResponse.ok||!resultsResponse.ok)throw Error('IR/Suspensions, schedule, or official results unavailable');
+  const [discipline,schedule,results]=await Promise.all([disciplineResponse.json(),scheduleResponse.json(),resultsResponse.json()]);
+  tmflDisciplineData=Array.isArray(discipline.entries)?discipline.entries:[];
+  tmflDisciplineSchedule=Array.isArray(schedule)?schedule:[];
+  tmflDisciplineResults=results&&typeof results==='object'?results:{};
+ }catch(error){console.warn('TMFL IR/Suspensions:',error);tmflDisciplineData=[];tmflDisciplineSchedule=[];tmflDisciplineResults={}}
  finally{tmflDisciplineLoading=false;if(tab==='ir-suspensions')render()}
 }
 // Display time-limited suspensions as lifted when their calendar duration has elapsed.
@@ -552,37 +558,41 @@ async function tmflLoadDiscipline(){
 // TMFL weeks begin Thursday. A suspension lifts at the start of the
 // Thursday following its final suspended week (Denver league time).
 // This changes the fan-facing status only; the published record is preserved.
+// Count completed official team games from the entry date. A new entry on the
+// Thursday league-week opening includes that week's game; entries later in the
+// week begin counting with the following week. A result is counted only once.
 function tmflEffectiveDisciplineStatus(e){
  const status=String(e.status||'Unknown');
- if(!['Suspension','SSPD'].includes(e.type)||!/^(in effect|suspended)$/i.test(status.trim()))return {status};
+ const type=String(e.type||'');
+ const isIR=/^IR$/i.test(type),isSuspension=/^(Suspension|SSPD)$/i.test(type);
+ if(!isIR&&!isSuspension)return {status};
+ const active=isIR?/^(active|out|injured reserve|in effect)$/i.test(status.trim()):/^(active|in effect|suspended)$/i.test(status.trim());
+ if(!active)return {status};
  const duration=String(e.duration||'').trim();
- const start=String(e.date||'').trim();
- if(!/^\d{4}-\d{2}-\d{2}$/.test(start))return {status};
- const match=duration.match(/^(\d+)\s*(day|days|week|weeks)$/i);
- const explicitEnd=/^\d{4}-\d{2}-\d{2}$/.test(duration);
- if(!match&&!explicitEnd)return {status};
+ const match=duration.match(/^(\d+)\s*(games?|weeks?)$/i);
+ if(!match)return {status};
+ const total=Number(match[1]),start=String(e.date||'').trim();
+ if(!Number.isInteger(total)||total<1||!/^\d{4}-\d{2}-\d{2}$/.test(start))return {status};
  const begin=new Date(start+'T00:00:00Z');
  if(!Number.isFinite(begin.getTime())||begin.toISOString().slice(0,10)!==start)return {status};
- const day=86400000;
- // A week runs Thursday through Wednesday. Anchor week-based penalties
- // to the Thursday of the starting week, even when entered midweek.
- const thursdayAtOrBefore=date=>{
-  const d=new Date(date.getTime());
-  d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+3)%7);
-  return d;
- };
- let lift;
- if(match&&match[2].toLowerCase().startsWith('week')){
-  lift=new Date(thursdayAtOrBefore(begin).getTime()+Number(match[1])*7*day);
- }else{
-  const finalDay=explicitEnd?new Date(duration+'T00:00:00Z'):new Date(begin.getTime()+(Number(match[1])-1)*day);
-  if(!Number.isFinite(finalDay.getTime()))return {status};
-  lift=new Date(thursdayAtOrBefore(finalDay).getTime()+7*day);
+ // The 2026 TMFL regular season opened Thursday, October 1. Weeks run Thu-Wed.
+ const seasonStart=Date.UTC(2026,9,1),startTime=Date.UTC(begin.getUTCFullYear(),begin.getUTCMonth(),begin.getUTCDate());
+ const dayOffset=Math.floor((startTime-seasonStart)/86400000);
+ if(dayOffset<0)return {status};
+ const startWeek=Math.floor(dayOffset/7)+1;
+ const includeStartWeek=begin.getUTCDay()===4;
+ const counted=new Set();
+ for(const game of tmflDisciplineSchedule){
+  const week=Number(game.week);
+  if(!Number.isInteger(week)||week<(includeStartWeek?startWeek:startWeek+1))continue;
+  if(game.away!==e.team&&game.home!==e.team)continue;
+  const result=tmflDisciplineResults[game.id];
+  if(!result||!Number.isFinite(Number(result.a))||!Number.isFinite(Number(result.h)))continue;
+  counted.add(game.id);
  }
- if(!Number.isFinite(lift.getTime()))return {status};
- const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const end=lift.toISOString().slice(0,10);
- return today>=end?{status:'Lifted',end}:{status,end};
+ const served=counted.size,remaining=Math.max(0,total-served);
+ if(remaining===0)return {status:isSuspension?'Lifted':'Returned',served,total,remaining:0};
+ return {status,served,total,remaining};
 }
 let tmflDisciplineMode='IR';
 function tmflDisciplineView(){
