@@ -197,5 +197,59 @@
     "team": "Jaguars",
     "player": "Mark Brunell",
     "college": "Washington"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "11",
+    "overall": "23",
+    "team": "Cowboys",
+    "player": "Roger Staubach",
+    "college": "Navy"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "12",
+    "overall": "24",
+    "team": "Bears",
+    "player": "Mike Ditka",
+    "college": "Pitt"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "13",
+    "overall": "25",
+    "team": "Bills",
+    "player": "Thurman Thomas",
+    "college": "Oklahoma State"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "14",
+    "overall": "26",
+    "team": "Patriots",
+    "player": "Willie McGinest",
+    "college": "USC"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "15",
+    "overall": "27",
+    "team": "Eagles",
+    "player": "Eric Allen",
+    "college": "Arizona State"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "16",
+    "overall": "28",
+    "team": "Lions",
+    "player": "Richard Lane",
+    "college": "Scottsbluff Junior College"
   }
 ]
