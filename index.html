@@ -592,7 +592,9 @@ function tmflEffectiveDisciplineStatus(e){
   if(!result||!Number.isFinite(Number(result.a))||!Number.isFinite(Number(result.h)))continue;
   counted.add(game.id);
  }
- const served=counted.size,remaining=Math.max(0,total-served);
+ // Cap progress at the requirement so the countdown ends exactly at the
+ // required number, even if more team games have since been completed.
+ const served=Math.min(total,counted.size),remaining=Math.max(0,total-served);
  if(remaining===0)return {status:isSuspension?'Lifted':'Returned',served,total,remaining:0};
  return {status,served,total,remaining};
 }
