@@ -576,7 +576,7 @@ function tmflEffectiveDisciplineStatus(e){
  const begin=new Date(start+'T00:00:00Z');
  if(!Number.isFinite(begin.getTime())||begin.toISOString().slice(0,10)!==start)return {status};
  // The 2026 TMFL regular season opened Thursday, October 1. Weeks run Thu-Wed.
- const seasonStart=Date.UTC(2026,9,1),startTime=Date.UTC(begin.getUTCFullYear(),begin.getUTCMonth(),begin.getUTCDate());
+ const seasonOpening=new Date(Date.UTC(begin.getUTCFullYear(),9,1));seasonOpening.setUTCDate(seasonOpening.getUTCDate()+(4-seasonOpening.getUTCDay()+7)%7);const seasonStart=seasonOpening.getTime(),startTime=Date.UTC(begin.getUTCFullYear(),begin.getUTCMonth(),begin.getUTCDate());
  const dayOffset=Math.floor((startTime-seasonStart)/86400000);
  if(dayOffset<0)return {status};
  const startWeek=Math.floor(dayOffset/7)+1;
