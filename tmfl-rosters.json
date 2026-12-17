@@ -29,6 +29,12 @@
       "number": "4",
       "school": "Georgia",
       "experience": "Rookie"
+    },
+    {
+      "name": "Thurman Thomas",
+      "number": "34",
+      "school": "Oklahoma State",
+      "experience": "Rookie"
     }
   ],
   "Dolphins": [
@@ -93,6 +99,12 @@
       "number": "11",
       "school": "Washington State",
       "experience": "1"
+    },
+    {
+      "name": "Willie McGinest",
+      "number": "55",
+      "school": "USC",
+      "experience": "Rookie"
     }
   ],
   "Jets": [
@@ -547,6 +559,12 @@
       "number": "94",
       "school": "Troy",
       "experience": "1"
+    },
+    {
+      "name": "Roger Staubach",
+      "number": "12",
+      "school": "Navy",
+      "experience": "Rookie"
     }
   ],
   "Giants": [
@@ -617,6 +635,12 @@
       "number": "92",
       "school": "",
       "experience": ""
+    },
+    {
+      "name": "Eric Allen",
+      "number": "21",
+      "school": "Arizona State",
+      "experience": "Rookie"
     }
   ],
   "Commanders": [
@@ -669,6 +693,12 @@
       "number": "50",
       "school": "Baylor",
       "experience": "1"
+    },
+    {
+      "name": "Mike Ditka",
+      "number": "89",
+      "school": "Pitt",
+      "experience": "Rookie"
     }
   ],
   "Lions": [
@@ -689,6 +719,12 @@
       "number": "97",
       "school": "Michigan",
       "experience": "2"
+    },
+    {
+      "name": "Richard Lane",
+      "number": "81",
+      "school": "Scottsbluff Junior College",
+      "experience": "Rookie"
     }
   ],
   "Packers": [
