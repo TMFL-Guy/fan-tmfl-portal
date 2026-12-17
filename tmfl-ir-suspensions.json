@@ -98,6 +98,17 @@
       "details": "Targeting Disqualification",
       "date": "2026-12-06",
       "published": true
+    },
+    {
+      "id": "cms-1797546979027-1g528l",
+      "player": "Gene Upshaw",
+      "team": "Raiders",
+      "type": "Suspension",
+      "status": "Suspended",
+      "duration": "1 Game",
+      "details": "Targeting Disqualification",
+      "date": "2026-12-17",
+      "published": true
     }
   ]
 }
