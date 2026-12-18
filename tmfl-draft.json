@@ -251,5 +251,14 @@
     "team": "Lions",
     "player": "Richard Lane",
     "college": "Scottsbluff Junior College"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "17",
+    "overall": "29",
+    "team": "Bills",
+    "player": "Cris Carter",
+    "college": "Ohio State"
   }
 ]
