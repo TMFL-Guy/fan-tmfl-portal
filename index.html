@@ -1728,16 +1728,21 @@ function tmflISCAfterR32(){
  tmflISCR32.forEach(g=>{const team=tmflISCWinner(g.id,tmflISCTeamForSeed(g.a),tmflISCTeamForSeed(g.b));if(team)alive.push({team,seed:tmflISCSeed(team)})});
  return alive.sort((a,b)=>a.seed-b.seed);
 }
+function tmflISCR32IsComplete(){
+ return tmflISCR32.every(g=>!!tmflISCWinner(g.id,tmflISCTeamForSeed(g.a),tmflISCTeamForSeed(g.b)));
+}
 function tmflISCLastChance(){
+ if(!tmflISCR32IsComplete())return [{id:'LC-1',a:null,b:null},{id:'LC-2',a:null,b:null}];
  const last=tmflISCAfterR32().slice(-4).sort((a,b)=>b.seed-a.seed);
  return [{id:'LC-1',a:last[0]||null,b:last[3]||null},{id:'LC-2',a:last[1]||null,b:last[2]||null}];
 }
 function tmflISCRound16Teams(){
+ if(!tmflISCR32IsComplete())return [...tmflISCAfterR32().filter(x=>x.seed<=4),...Array(12).fill(null)];
  const alive=tmflISCAfterR32(),games=tmflISCLastChance();
  const participants=new Set(games.flatMap(g=>[g.a?.team,g.b?.team]).filter(Boolean));
  const direct=alive.filter(x=>!participants.has(x.team));
  const winners=games.map(g=>{const team=tmflISCWinner(g.id,g.a?.team||'',g.b?.team||'');return {team,seed:tmflISCSeed(team)}}).filter(x=>x.team);
- return [...direct,...winners].sort((a,b)=>a.seed-b.seed);
+ return [...direct,...winners].sort((a,b)=>a.seed-b.seed).concat(Array(16).fill(null)).slice(0,16);
 }
 function tmflISCGameCard(id,label,a,b){
  const score=tmflISCData.scores?.[id]||{};
