@@ -1727,9 +1727,9 @@ function tmflISCGameCard(id,label,a,b){
 }
 function tmflISCBracketRounds(){
  const slots=tmflISCData.slots||[];
- let prev=Array.from({length:16},(_,i)=>({id:'R32-'+(i+1),a:slots[i*2]||'',b:slots[i*2+1]||''}));
+ let prev=Array.from({length:16},(_,i)=>({id:'R28-'+(i+1),a:slots[i*2]||'',b:slots[i*2+1]||''}));
  const rounds=[prev];
- for(const [key,count] of [['R16',8],['QF',4],['SF',2],['FINAL',1]]){
+ for(const [key,count] of [['R16',8],['R8',4],['QF',2],['SF',2],['FINAL',1]]){
   const next=Array.from({length:count},(_,i)=>{const left=prev[i*2],right=prev[i*2+1];return {id:key==='FINAL'?'FINAL':key+'-'+(i+1),a:left?tmflISCWinner(left.id,left.a,left.b):'',b:right?tmflISCWinner(right.id,right.a,right.b):''}});
   rounds.push(next);prev=next;
  }return rounds;
@@ -1738,13 +1738,13 @@ function tmflISCBracketHTML(){
  const q=tmflISCQualifiers();
  const playin=tmflISCGameCard('PI-1','Play-In · 31 vs. 34',tmflISCTeamAt(31),tmflISCTeamAt(34))+tmflISCGameCard('PI-2','Play-In · 32 vs. 33',tmflISCTeamAt(32),tmflISCTeamAt(33));
  const last=tmflISCGameCard('LC-1','Last Chance · 29 vs. Play-In 1 loser',tmflISCTeamAt(29),tmflISCLoser('PI-1',tmflISCTeamAt(31),tmflISCTeamAt(34)))+tmflISCGameCard('LC-2','Last Chance · 30 vs. Play-In 2 loser',tmflISCTeamAt(30),tmflISCLoser('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33)));
- const rounds=tmflISCBracketRounds(),names=['Round of 28','Round of 16','Quarterfinals','Semifinals','Final'];
- const side=(indices,reverse)=>'<div class="tmfl-cup-half '+(reverse?'right':'left')+'">'+rounds.slice(0,4).map((round,r)=>'<div class="tmfl-cup-round"><h4>'+names[r]+'</h4>'+indices[r].map(i=>{const g=round[i];return tmflISCGameCard(g.id,names[r]+' · Game '+(i+1),g.a,g.b)}).join('')+'</div>').join('')+'</div>';
- const left=side([[0,1,2,3,4,5,6,7],[0,1,2,3],[0,1],[0]],false);
- const right=side([[15,14,13,12,11,10,9,8],[7,6,5,4],[3,2],[1]],true);
- const final=rounds[4][0];
+ const rounds=tmflISCBracketRounds(),names=['Round of 28','Round of 16','Round of 8','Quarterfinals','Semifinals','Final'];
+ const side=(indices,reverse)=>'<div class="tmfl-cup-half '+(reverse?'right':'left')+'">'+rounds.slice(0,5).map((round,r)=>'<div class="tmfl-cup-round"><h4>'+names[r]+'</h4>'+indices[r].map(i=>{const g=round[i];return tmflISCGameCard(g.id,names[r]+' · Game '+(i+1),g.a,g.b)}).join('')+'</div>').join('')+'</div>';
+ const left=side([[0,1,2,3,4,5,6,7],[0,1,2,3],[0,1],[0],[0]],false);
+ const right=side([[15,14,13,12,11,10,9,8],[7,6,5,4],[3,2],[1],[1]],true);
+ const final=rounds[5][0];
  const bracket='<div class="tmfl-cup-scroll"><div class="tmfl-cup-mirror">'+left+'<div class="tmfl-cup-center"><h4>Championship</h4>'+tmflISCGameCard('FINAL','Cup Final',final.a,final.b)+'</div>'+right+'</div></div>';
- return '<section class="panel"><h3>Qualification Stage</h3><p>Seeds 1–28 qualify automatically. The two Play-In winners qualify, and each Play-In loser gets a last chance against seed 29 or 30.</p><div class="grid">'+playin+last+'</div></section><section class="panel"><h3>Round of 28 Bracket</h3><p class="muted">'+q.length+' of 32 qualifying teams have clinched a spot. Commissioner-set placements determine the bracket. An empty opponent creates a bye and the occupied team advances automatically. The highest remaining seed on each side can be given an empty QF opponent to advance directly to the Semifinals.</p><p class="tmfl-isc-legend"><strong>How to read each team line:</strong> Seed on the left is the team’s original tournament seed; the number on the far right is that team’s score in the game. The team name appears in the middle.</p>'+bracket+'</section>';
+ return '<section class="panel"><h3>Qualification Stage</h3><p>Seeds 1–28 qualify automatically. The two Play-In winners qualify, and each Play-In loser gets a last chance against seed 29 or 30.</p><div class="grid">'+playin+last+'</div></section><section class="panel"><h3>Round of 28 Bracket</h3><p class="muted">'+q.length+' of 32 qualifying teams have clinched a spot. Commissioner-set placements determine the bracket. The bracket includes a separate Round of 8 before the Quarterfinals. The highest remaining seed from each half advances directly to the Semifinals, bypassing the Quarterfinals.</p><p class="tmfl-isc-legend"><strong>How to read each team line:</strong> Seed on the left is the team’s original tournament seed; the number on the far right is that team’s score in the game. The team name appears in the middle.</p>'+bracket+'</section>';
 }
 function tmflISCView(){
  if(!tmflISCData.published)return '<section class="panel"><h2>TMFL In-Season Cup</h2><p>The official bracket has not been published yet.</p></section>';
