@@ -1721,7 +1721,7 @@ function tmflISCPlayin(id){
  const pair=id==='PI-1'?[tmflISCTeamAt(31),tmflISCTeamAt(34)]:[tmflISCTeamAt(32),tmflISCTeamAt(33)];
  return tmflISCWinner(id,pair[0],pair[1]);
 }
-function tmflISCTeamForSeed(seed){if(seed===31)return tmflISCPlayin('PI-1');if(seed===32)return tmflISCPlayin('PI-2');return tmflISCTeamAt(seed)}
+function tmflISCTeamForSeed(seed){if(seed===31)return tmflISCPlayin('PI-2');if(seed===32)return tmflISCPlayin('PI-1');return tmflISCTeamAt(seed)}
 const tmflISCR32=Array.from({length:14},(_,i)=>({id:'R32-'+(i+1),a:5+i,b:32-i}));
 function tmflISCAfterR32(){
  const alive=[1,2,3,4].map(tmflISCTeamAt).filter(Boolean).map(team=>({team,seed:tmflISCSeed(team)}));
@@ -1794,8 +1794,8 @@ function tmflISCPredWinner(id,a,b){
  return pick&&[a,b].includes(pick)?pick:'';
 }
 function tmflISCPredTeamForSeed(seed){
- if(seed===31)return tmflISCPredWinner('PI-1',tmflISCTeamAt(31),tmflISCTeamAt(34));
- if(seed===32)return tmflISCPredWinner('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33));
+ if(seed===31)return tmflISCPredWinner('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33));
+ if(seed===32)return tmflISCPredWinner('PI-1',tmflISCTeamAt(31),tmflISCTeamAt(34));
  return tmflISCTeamAt(seed);
 }
 function tmflISCPredAfterR32(){
