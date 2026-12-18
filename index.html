@@ -185,7 +185,8 @@ const readLockedWeeks=()=>{try{const v=JSON.parse(localStorage.getItem(PREDICTIO
 const syncLockedWeeks=()=>{const locked=new Set(readLockedWeeks());for(const g of SCHEDULE)if(normalize(g,official[g.id]))locked.add(g.week);const list=[...locked].sort((a,b)=>a-b);try{localStorage.setItem(PREDICTION_LOCKS_STORE,JSON.stringify(list))}catch{}return locked};
 const isPredictionWeekLocked=w=>syncLockedWeeks().has(Number(w));
 const validScore=(x)=>Number.isInteger(Number(x))&&String(x).trim()!==''&&Number(x)>=0&&Number(x)<=999;
-const normalize=(g,v)=>{if(!v||!validScore(v.a)||!validScore(v.h))return null;let a=Number(v.a),h=Number(v.h),ot=!!v.ot;return {a,h,ot}};
+const normalize=(g,v)=>{if(!v||!validScore(v.a)||!validScore(v.h))return null;let a=Number(v.a),h=Number(v.h),ot=!!v.ot,otCount=ot?(Number.isInteger(Number(v.otCount))&&Number(v.otCount)>=2?Number(v.otCount):1):0;return {a,h,ot,otCount}};
+const otSuffix=v=>v?.ot?(v.otCount>1?` (${v.otCount} OT)`:' (OT)'):'';
 const result=g=>normalize(g,official[g.id])||normalize(g,bracket().games[g.id]);
 function records(throughWeek=Infinity){let out=Object.fromEntries(TEAMS.map(t=>[t,{t,w:0,l:0,ties:0,otw:0,otl:0,ps:0,pa:0,pts:0,perfect:true,played:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0},streakType:'',streakCount:0}]));for(const g of SCHEDULE){if(g.week>throughWeek)continue;let v=result(g);if(!v)continue;let a=out[g.away],h=out[g.home],aw=v.a,hw=v.h;a.ps+=aw;a.pa+=hw;h.ps+=hw;h.pa+=aw;let win=aw>hw?a:hw>aw?h:null,lose=win===a?h:a;if(!win){a.ties++;h.ties++;a.pts+=3;h.pts+=3;a.perfect=false;h.perfect=false}else{let shutout=(win===a?hw:aw)===0;let winPts=v.ot?4:shutout?6:5;win.pts+=winPts;if(g.week>1&&win.perfect&&win.played>0)win.pts+=2;win.w++;lose.l++;if(v.ot){win.otw++;lose.otl++;lose.pts+=1}else if(shutout){lose.pts-=1}lose.perfect=false}const ar=a.away,hr=h.home;const updateStreak=(team,type)=>{team.streakCount=team.streakType===type?team.streakCount+1:1;team.streakType=type};if(aw>hw){ar.w++;hr.l++;updateStreak(a,'W');updateStreak(h,'L')}else if(hw>aw){hr.w++;ar.l++;updateStreak(h,'W');updateStreak(a,'L')}else{ar.ties++;hr.ties++;updateStreak(a,'T');updateStreak(h,'T')}a.played++;h.played++;if(g.week>1){if(a.l===0&&a.ties>0)a.pts+=1;if(h.l===0&&h.ties>0)h.pts+=1}}return out}
 const winPct=x=>(x.w+x.ties*0.5)/Math.max(1,x.w+x.l+x.ties);
@@ -800,7 +801,7 @@ function tmflRegularScheduleView(){
 // Dashboard and information pages use official results for facts, never unsubmitted fan picks.
 const officialResult=g=>normalize(g,official[g.id]);
 const officialGamesForWeek=w=>gamesByWeek(w).filter(g=>officialResult(g));
-const scoreLine=(g,v)=>`${esc(g.away)} ${v.a} – ${v.h} ${esc(g.home)}${v.ot?' (OT)':''}`;
+const scoreLine=(g,v)=>`${esc(g.away)} ${v.a} – ${v.h} ${esc(g.home)}${otSuffix(v)}`;
 const officialRecords=(throughWeek=Infinity)=>{
  const saved=bracket().games;
  // Exclude fan predictions so informational records reflect published finals only.
@@ -1243,7 +1244,7 @@ function gameCard(g,admin=false){
  let v=admin?final:pick,display=(!admin&&final)?final:v,locked=!admin&&(!!final||isPredictionWeekLocked(g.week)),id=esc(g.id),vA=display?display.a:'',vH=display?display.h:'';
  const outcome=v=>v.a===v.h?'T':v.a>v.h?'A':'H';
  const correct=final&&pick&&outcome(final)===outcome(pick);
- const verdict=!admin&&final&&pick?`<div class="muted" style="margin-top:8px"><strong>Official final: ${esc(g.away)} ${final.a} – ${final.h} ${esc(g.home)}${final.ot?' (OT)':''}</strong></div>`:'';
+ const verdict=!admin&&final&&pick?`<div class="muted" style="margin-top:8px"><strong>Official final: ${esc(g.away)} ${final.a} – ${final.h} ${esc(g.home)}${otSuffix(final)}</strong></div>`:'';
  return `<div class="game"><div class="row space"><strong>${esc(g.away)} @ ${esc(g.home)}</strong><span class="pill">${esc(g.slot==='GOTW'?'Game of the Week':g.slot||'Not Aired')}</span></div><div class="muted">${id} ${final?'• OFFICIAL FINAL':v?'• Projected':'• Unpicked'}</div><div class="teamrow"><strong>${esc(g.away)}</strong><input aria-label="${esc(g.away)} score" class="score" type="number" min="0" max="999" id="${id}-a" value="${vA}" ${locked?'disabled':''}></div><div class="teamrow"><strong>${esc(g.home)}</strong><input aria-label="${esc(g.home)} score" class="score" type="number" min="0" max="999" id="${id}-h" value="${vH}" ${locked?'disabled':''}></div><label><input type="checkbox" id="${id}-ot" ${display?.ot?'checked':''} ${locked?'disabled':''}> Overtime</label><div class="actions"><button ${locked?'disabled':''} onclick="setScore('${id}',${admin})">${admin?'Set Official Result':'Save Prediction'}</button><button ${locked?'disabled':''} onclick="clearScore('${id}',${admin})">Clear</button></div>${!admin&&!final?`<div class="actions"><button ${locked?'disabled title="Predictions locked"':''} onclick="submitGitHubPrediction(\'${id}\')">Submit Prediction to GitHub</button></div>`:""}${verdict}${v&&v.a===v.h?'<p class="muted">Tie: 3 points each, including overtime ties.</p>':''}${v&&v.ot&&(v.a===0||v.h===0)?'<p class="warning">OT shutout requires a TMFL ruling.</p>':''}</div>`
 }
 const regularClearStatus=()=>{const weeks=Array.from({length:18},(_,i)=>i+1).map(w=>({week:w,games:gamesByWeek(w)})).filter(w=>w.games.length);const partial=weeks.find(w=>{const posted=w.games.filter(g=>officialResult(g)).length;return posted>0&&posted<w.games.length});const latestFinal=weeks.reduce((max,w)=>w.games.some(g=>officialResult(g))?Math.max(max,w.week):max,0);const cutoff=Math.max(latestFinal,0,...readLockedWeeks());return {partial,cutoff,weeksLeft:Math.max(0,18-cutoff)};};
@@ -1508,7 +1509,7 @@ function playoffResultsView(){
   for(const g of games.filter(x=>x.round===round)){
    const v=g.value;
    html+=`<div class="game"><div class="row space"><strong>${esc(g.away)} @ ${esc(g.home)}</strong><span class="pill">${esc(g.conference)}</span></div><p class="muted">${g.final?'OFFICIAL FINAL':g.ready?'Awaiting result':'Awaiting earlier playoff results'}</p>`;
-   if(PUBLIC_PORTAL){html+=g.final?`<strong>${esc(g.away)} ${v.a} — ${v.h} ${esc(g.home)}${v.ot?' (OT)':''}</strong>`:'<p class="muted">Score pending</p>'}
+   if(PUBLIC_PORTAL){html+=g.final?`<strong>${esc(g.away)} ${v.a} — ${v.h} ${esc(g.home)}${otSuffix(v)}</strong>`:'<p class="muted">Score pending</p>'}
    else{html+=`<div class="teamrow"><strong>${esc(g.away)}</strong><input type="number" min="0" max="999" id="${g.id}-a" value="${v?v.a:''}" ${g.ready?'':'disabled'}></div><div class="teamrow"><strong>${esc(g.home)}</strong><input type="number" min="0" max="999" id="${g.id}-h" value="${v?v.h:''}" ${g.ready?'':'disabled'}></div><label><input type="checkbox" id="${g.id}-ot" ${v?.ot?'checked':''} ${g.ready?'':'disabled'}> Overtime</label><div class="actions"><button ${g.ready?'':'disabled'} onclick="setPlayoffFinal('${g.id}')">Set Official Final</button><button ${g.final?'':'disabled'} onclick="clearPlayoffFinal('${g.id}')">Clear Final</button></div>`;}
    html+='</div>';
   }html+='</div>';
