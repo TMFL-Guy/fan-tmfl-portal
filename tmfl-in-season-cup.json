@@ -37,7 +37,12 @@
     "Steelers": 33,
     "Bills": 13
   },
-  "scores": {},
+  "scores": {
+    "PI-1": {
+      "a": 10,
+      "b": 12
+    }
+  },
   "published": true,
-  "updatedAt": "2026-12-18T02:27:39.860Z"
+  "updatedAt": "2026-12-18T03:02:14.916Z"
 }
