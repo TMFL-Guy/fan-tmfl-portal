@@ -1748,7 +1748,8 @@ function tmflISCRound16Teams(){
 function tmflISCGameCard(id,label,a,b){
  const score=tmflISCData.scores?.[id]||{};
  const row=(team,seed,value)=>'<div class="mini-row"><span class="muted">'+(seed??'–')+'</span><strong style="flex:1">'+esc(team||'TBD')+'</strong><strong>'+(value??'–')+'</strong></div>';
- return '<div class="game"><strong>'+esc(label)+'</strong>'+row(a?.team,a?.seed,score.a)+row(b?.team,b?.seed,score.b)+'</div>';
+  const otLabel=score.ot?(score.otCount>1?' ('+score.otCount+' OTs)':' (OT)'):'';
+  return '<div class="game"><strong>'+esc(label)+'</strong>'+row(a?.team,a?.seed,score.a)+row(b?.team,b?.seed,score.b)+(otLabel?'<p class="muted">'+otLabel.trim()+'</p>':'')+'</div>';
 }
 function tmflISCBracketHTML(){
  const r32=tmflISCR32.map(g=>tmflISCGameCard(g.id,'Seeds '+g.a+' vs. '+g.b,{team:tmflISCTeamForSeed(g.a),seed:g.a},{team:tmflISCTeamForSeed(g.b),seed:g.b})).join('');
