@@ -1261,14 +1261,12 @@ const TMFL_RIVALRIES=[
  {name:'The Gulf Cup',teams:['Saints','Texans','Buccaneers']}
 ];
 function rivalryStandingsView(){
- tmflDivisionRecordCache=tmflDivisionRecords();
  const season=officialRecords();
  const latestWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>g.week));
  const priorWeek=latestWeek-1;
  const priorRecords=priorWeek>0?officialRecords(priorWeek):null;
  const currentDivisionCache=tmflDivisionRecordCache;
  const previousDivisionCache=priorRecords?tmflDivisionRecords(priorWeek):null;
- const movement=(team,index,prior)=>{if(!prior)return '—';const delta=prior.get(team)-index;return delta>0?'<span style="color:#65e89a;font-weight:700">▲ '+delta+'</span>':delta<0?'<span style="color:#ff9ca5;font-weight:700">▼ '+Math.abs(delta)+'</span>':'—'};
  const sections=TMFL_RIVALRIES.map(rivalry=>{
   const members=new Set(rivalry.teams);
   const rivalryStats=Object.fromEntries(rivalry.teams.map(team=>[team,{w:0,l:0,ties:0,played:0}]));
@@ -1282,17 +1280,25 @@ function rivalryStandingsView(){
    else{away.ties++;home.ties++}
   }
   const rivalryPct=t=>{const r=rivalryStats[t];return r.played?(r.w+r.ties*.5)/r.played:0};
-  const ranked=[...rivalry.teams].sort((a,b)=>compare(a,b,season));
-  const prior=priorRecords?(()=>{tmflDivisionRecordCache=previousDivisionCache;try{return new Map([...rivalry.teams].sort((a,b)=>compare(a,b,priorRecords)).map((t,i)=>[t,i]))}finally{tmflDivisionRecordCache=currentDivisionCache}})():null;
-  const rivalryRanked=[...rivalry.teams].sort((a,b)=>rivalryPct(b)-rivalryPct(a)||rivalryStats[b].w-rivalryStats[a].w||compare(a,b,season));
+  const overallSort=(a,b)=>
+   winPct(season[b])-winPct(season[a])||
+   season[b].pts-season[a].pts||
+   season[b].ps-season[a].ps||
+   season[a].pa-season[b].pa||
+   (season[b].ps-season[b].pa)-(season[a].ps-season[a].pa)||
+   a.localeCompare(b);
+  const ranked=[...rivalry.teams].sort(overallSort);
+  const prior=priorRecords?(()=>{tmflDivisionRecordCache=previousDivisionCache;try{return new Map([...rivalry.teams].sort((a,b)=>overallSort(a,b)).map((t,i)=>[t,i]))}finally{tmflDivisionRecordCache=currentDivisionCache}})():null;
+  const rivalryRanked=[...rivalry.teams].sort((a,b)=>rivalryPct(b)-rivalryPct(a)||rivalryStats[b].w-rivalryStats[a].w||overallSort(a,b));
   const rivalryRanks=Object.fromEntries(rivalryRanked.map((team,i)=>[team,i+1]));
+  const movement=(team,index)=>{if(!prior)return '—';const delta=prior.get(team)-index;return delta>0?'<span style="color:#65e89a;font-weight:700">▲ '+delta+'</span>':delta<0?'<span style="color:#ff9ca5;font-weight:700">▼ '+Math.abs(delta)+'</span>':'—'};
   const rows=ranked.map((team,i)=>{
-   const s=season[team],r=rivalryStats[team],d=tmflDivRecord(team);
-   return `<tr><td>${i+1}</td><td>${esc(team)}</td><td style="white-space:nowrap">${s.w}-${s.l}-${s.ties}</td><td>${winPct(s).toFixed(3)}</td><td>${s.pts}</td><td>${s.ps}</td><td>${s.pa}</td><td>${s.ps-s.pa}</td><td>${d.w}-${d.l}-${d.ties}</td><td>${s.home.w}-${s.home.l}-${s.home.ties}</td><td>${s.away.w}-${s.away.l}-${s.away.ties}</td><td>${tmflStreak(s)}</td><td>${movement(team,i,prior)}</td><td>${r.w}-${r.l}-${r.ties}</td><td>${rivalryPct(team).toFixed(3)}</td><td>${rivalryRanks[team]}</td></tr>`;
+   const s=season[team],r=rivalryStats[team];
+   return `<tr><td>${i+1}</td><td>${esc(team)}</td><td style="white-space:nowrap">${s.w}-${s.l}-${s.ties}</td><td>${winPct(s).toFixed(3)}</td><td>${r.w}-${r.l}-${r.ties}</td><td>${rivalryPct(team).toFixed(3)}</td><td>${rivalryRanks[team]}</td><td>${s.pts}</td><td>${s.ps}</td><td>${s.pa}</td><td>${s.ps-s.pa}</td><td>${s.home.w}-${s.home.l}-${s.home.ties}</td><td>${s.away.w}-${s.away.l}-${s.away.ties}</td><td>${tmflStreak(s)}</td><td>${movement(team,i)}</td></tr>`;
   }).join('');
-  return `<div class="panel"><h3>${esc(rivalry.name)}</h3><p class="muted">${rivalry.teams.length} teams - Ordered by the same full-season tiebreakers as Regular Standings - Scroll to view rest of table</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:1500px"><thead><tr><th>#</th><th>Team</th><th>Record</th><th>Win %</th><th>Pts</th><th>PS</th><th>PA</th><th>Diff</th><th>Div. Record</th><th>Home</th><th>Away</th><th>Streak</th><th>Move</th><th>Rivalry Record</th><th>Rivalry Win %</th><th>Rivalry Rank</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  return `<div class="panel"><h3>${esc(rivalry.name)}</h3><p class="muted">${rivalry.teams.length} teams - Ordered by overall season record - Scroll to view rest of table</p><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:1450px"><thead><tr><th>#</th><th>Team</th><th>W-L-T</th><th>Win %</th><th>Rivalry Record</th><th>Rivalry Win %</th><th>Rivalry Rank</th><th>Pts</th><th>PS</th><th>PA</th><th>PD</th><th>Home</th><th>Away</th><th>Streak</th><th>Move</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
  }).join('');
- return `<h2>Rivalry Standings</h2><div class="panel"><p class="muted">The regular standings columns and tiebreakers are included in every rivalry table. Teams are ordered by winning percentage → TMFL points → points scored → points allowed → point differential → division winning percentage → home winning percentage → away winning percentage → common-opponent winning percentage. Streak is displayed only and is not a tiebreaker. Move compares the team's position with the previous completed week. Rivalry Record and Rivalry Win % count only official head-to-head games against the other teams in that particular rivalry. Rivalry Rank separately orders teams by rivalry win percentage, then rivalry wins and the regular standings tiebreakers. Ties count as half a win; teams with no rivalry games start at .000. Teams can belong to multiple rivalries.</p></div><div class="tables">${sections}</div>`;
+ return `<h2>Rivalry Standings</h2><div class="panel"><p class="muted">W-L-T, Win %, Pts, PS, PA, and PD show each team's full-season official record. Rivalry Record and Rivalry Win % count only official head-to-head games against the other teams in that particular rivalry. Standings are ordered by full-season win percentage, then TMFL points, points scored, points allowed, and point differential. Home, Away, Streak, and Move are included after the existing rivalry and standings columns. Streak is displayed only and is not a tiebreaker. Rivalry Rank separately orders teams by rivalry win percentage, then rivalry wins and overall standings tiebreakers. Ties count as half a win; teams with no rivalry games start at .000. Teams can belong to multiple rivalries.</p></div><div class="tables">${sections}</div>`;
 }
 let standingsMode='division';
 window.setStandingsMode=mode=>{if(['division','conference','overall'].includes(mode)){standingsMode=mode;render()}};
