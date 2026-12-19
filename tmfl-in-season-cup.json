@@ -9,7 +9,7 @@
     "Ravens": 17,
     "Bengals": 26,
     "Browns": 20,
-    "Steelers": 33,
+    "Steelers": 31,
     "Texans": 19,
     "Colts": 22,
     "Jaguars": 25,
@@ -25,7 +25,7 @@
     "Bears": 11,
     "Lions": 4,
     "Packers": 7,
-    "Vikings": 31,
+    "Vikings": 33,
     "Falcons": 24,
     "Panthers": 3,
     "Saints": 10,
@@ -34,8 +34,8 @@
     "Rams": 5,
     "49ers": 28,
     "Seahawks": 23,
-    "Argonauts": 34,
-    "Huskies": 32
+    "Argonauts": 32,
+    "Huskies": 34
   },
   "scores": {
     "PI-1": {
