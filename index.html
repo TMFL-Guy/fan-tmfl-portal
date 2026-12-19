@@ -1705,7 +1705,7 @@ async function tmflLoadISC(){
   const response=await fetch('./tmfl-in-season-cup.json',{cache:'no-store'});
   if(!response.ok)throw Error('Cup bracket has not been published yet.');
   const data=await response.json();
-  if(!data||![4,5].includes(data.version)||!data.assignments||!data.scores||!Array.isArray(data.slots))throw Error('Invalid Cup bracket feed.');
+  if(!data||![3,4,5].includes(data.version)||!data.assignments||!data.scores||!Array.isArray(data.slots))throw Error('Invalid Cup bracket feed.');
   tmflISCData=data;if(tab==='isc')render();
  }catch(error){console.info('TMFL Cup:',error.message)}finally{tmflISCRequest=null}})();
  return tmflISCRequest;
