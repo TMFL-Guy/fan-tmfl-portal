@@ -1712,7 +1712,7 @@ async function tmflLoadISC(){
 }
 const tmflISCSeed=team=>Number(tmflISCData.assignments?.[team])||null;
 const tmflISCTeamAt=seed=>Object.keys(tmflISCData.assignments||{}).find(t=>tmflISCSeed(t)===seed)||'';
-function tmflISCWinner(id,a,b){const s=tmflISCData.scores?.[id]||{};if(!a&&!b)return '';if(a==='__BYE__')return b==='__BYE__'?'':b;if(b==='__BYE__')return a;if(a&&!b)return a;if(b&&!a)return b;if(typeof s.a!=='number'||typeof s.b!=='number'||!Number.isFinite(s.a)||!Number.isFinite(s.b)||s.a===s.b)return '';return s.a>s.b?a:b}
+function tmflISCWinner(id,a,b){const s=tmflISCData.scores?.[id]||{};if(!a&&!b)return '';if(a==='__BYE__')return b==='__BYE__'?'':b;if(b==='__BYE__')return a;if(!a||!b)return '';if(typeof s.a!=='number'||typeof s.b!=='number'||!Number.isFinite(s.a)||!Number.isFinite(s.b)||s.a===s.b)return '';return s.a>s.b?a:b}
 function tmflISCLoser(id,a,b){const w=tmflISCWinner(id,a,b);return w?(w===a?b:a):''}
 function tmflISCQualifiers(){
  const p1=tmflISCWinner('PI-1',tmflISCTeamAt(31),tmflISCTeamAt(34)),p2=tmflISCWinner('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33));
