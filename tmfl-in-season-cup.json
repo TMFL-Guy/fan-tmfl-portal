@@ -45,6 +45,19 @@
     "PI-2": {
       "a": 0,
       "b": 21
+    },
+    "R28-2": {
+      "a": 0,
+      "ot": false,
+      "otCount": 0
+    },
+    "R16-4": {
+      "ot": false,
+      "otCount": 0
+    },
+    "LC-1": {
+      "a": 16,
+      "b": 24
     }
   },
   "slots": [
@@ -56,8 +69,8 @@
     "",
     "Cowboys",
     "49ers",
-    "",
-    "",
+    "Lions",
+    "__BYE__",
     "Bears",
     "Bengals",
     "Bills",
@@ -72,32 +85,30 @@
     "Seahawks",
     "Chargers",
     "Jaguars",
-    "",
-    "",
+    "Panthers",
+    "__BYE__",
     "Saints",
     "Titans",
     "Jets",
-    "",
+    "Huskies",
     "Chiefs",
     "Steelers"
   ],
-  "published": true,
-  "updatedAt": "2026-12-19T01:56:48.809Z",
   "roundSlots": {
     "R16": [
       "Giants",
-      "__BYE__",
-      "Broncos",
-      "__BYE__",
-      "Panthers",
-      "__BYE__",
+      "",
+      "",
+      "",
       "Lions",
-      "__BYE__",
       "",
       "",
       "",
+      "Broncos",
       "",
       "",
+      "",
+      "Panthers",
       "",
       "",
       ""
@@ -129,22 +140,56 @@
       ""
     ],
     "PI1": [
-      "",
-      ""
+      "Vikings",
+      "Argonauts"
     ],
     "PI2": [
-      "",
-      ""
+      "Huskies",
+      "Steelers"
     ],
     "LC1": [
-      "",
-      ""
+      "Patriots",
+      "Huskies"
     ],
     "LC2": [
-      "",
-      ""
+      "Commanders",
+      "Vikings"
     ]
   },
+  "slotSeeds": [
+    "",
+    "",
+    "",
+    32,
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    30,
+    "",
+    31
+  ],
   "roundSlotSeeds": {
     "R16": [
       "",
@@ -200,45 +245,13 @@
     ],
     "LC1": [
       "",
-      ""
+      34
     ],
     "LC2": [
       "",
-      ""
+      33
     ]
   },
-  "slotSeeds": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-  ]
+  "published": true,
+  "updatedAt": "2026-12-19T02:09:22.676Z"
 }
