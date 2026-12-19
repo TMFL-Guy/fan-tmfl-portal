@@ -58,6 +58,12 @@
     "LC-1": {
       "a": 16,
       "b": 24
+    },
+    "LC-2": {
+      "a": 24,
+      "b": 21,
+      "ot": true,
+      "otCount": 2
     }
   },
   "slots": [
@@ -66,7 +72,7 @@
     "Rams",
     "Argonauts",
     "Packers",
-    "",
+    "Commanders",
     "Cowboys",
     "49ers",
     "Lions",
@@ -253,5 +259,5 @@
     ]
   },
   "published": true,
-  "updatedAt": "2026-12-19T02:41:36.203Z"
+  "updatedAt": "2026-12-19T03:01:30.377Z"
 }
