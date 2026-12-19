@@ -260,5 +260,14 @@
     "team": "Vikings",
     "player": "Cris Carter",
     "college": "Ohio State"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "18",
+    "overall": "30",
+    "team": "Giants",
+    "player": "Harry Carson",
+    "college": "South Carolina State"
   }
 ]
