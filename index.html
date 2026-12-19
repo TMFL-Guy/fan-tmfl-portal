@@ -1839,7 +1839,7 @@ function tmflISCPredictorView(){
  const playin=tmflISCPickCard('PI-1','Expansion Play-In · 31 vs. 34',{team:tmflISCTeamAt(31)},{team:tmflISCTeamAt(34)})+
   tmflISCPickCard('PI-2','Expansion Play-In · 32 vs. 33',{team:tmflISCTeamAt(32)},{team:tmflISCTeamAt(33)});
  const r32=tmflISCR32.map(g=>tmflISCPickCard(g.id,'Round of 32 · '+g.a+' vs. '+g.b,{team:tmflISCPredTeamForSeed(g.a),seed:g.a},{team:tmflISCPredTeamForSeed(g.b),seed:g.b})).join('');
- const last=tmflISCPredLastChance().map(g=>tmflISCPickCard(g.id,'Last Chance · '+g.id,g.a,g.b)).join('');
+ const last=tmflISCPredLastChance().map((g,i)=>tmflISCPickCard(g.id,'Game '+(i+1)+' · '+(i===0?'29 vs. 34':'30 vs. 33'),g.a,g.b)).join('');
  const r16=tmflISCPredRound16(),r16Games=Array.from({length:8},(_,i)=>({id:'R16-'+(i+1),a:r16[i]||null,b:r16[r16.length-1-i]||null}));
  const r16html=r16Games.map((g,i)=>tmflISCPickCard(g.id,'Round of 16 · Game '+(i+1),g.a,g.b)).join('');
  const r16W=r16Games.map(g=>tmflISCPredWinner(g.id,g.a?.team||'',g.b?.team||''));
