@@ -1705,7 +1705,7 @@ async function tmflLoadISC(){
   const response=await fetch('./tmfl-in-season-cup.json',{cache:'no-store'});
   if(!response.ok)throw Error('Cup bracket has not been published yet.');
   const data=await response.json();
-  if(!data||data.version!==3||!data.assignments||!data.scores||!Array.isArray(data.slots))throw Error('Invalid Cup bracket feed.');
+  if(!data||![4,5].includes(data.version)||!data.assignments||!data.scores||!Array.isArray(data.slots))throw Error('Invalid Cup bracket feed.');
   tmflISCData=data;if(tab==='isc')render();
  }catch(error){console.info('TMFL Cup:',error.message)}finally{tmflISCRequest=null}})();
  return tmflISCRequest;
@@ -1720,10 +1720,11 @@ function tmflISCQualifiers(){
  const l2=tmflISCWinner('LC-2',tmflISCTeamAt(30),tmflISCLoser('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33)));
  return [...Array.from({length:28},(_,i)=>tmflISCTeamAt(i+1)).filter(Boolean),p1,p2,l1,l2].filter(Boolean);
 }
-function tmflISCGameCard(id,label,a,b){
+function tmflISCGameCard(id,label,a,b,round,index){
  const score=tmflISCData.scores?.[id]||{};
- const row=(team,value)=>'<div class="tmfl-isc-result-line"><span class="tmfl-isc-seed">'+(team&&team!=='__BYE__'?('Seed '+tmflISCSeed(team)):'—')+'</span><strong class="tmfl-isc-team">'+esc(team==='__BYE__'?'BYE':(team||'TBD'))+'</strong><strong class="tmfl-isc-score">'+(value??'–')+'</strong></div>';
- return '<div class="game"><strong>'+esc(label)+'</strong>'+row(a,score.a)+row(b,score.b)+'</div>';
+ const seedFor=(team,side)=>{if(!team||team==='__BYE__')return '—';const slot=index*2+(side==='b'?1:0);const custom=round==='R28'?tmflISCData.slotSeeds?.[slot]:tmflISCData.roundSlotSeeds?.[round]?.[slot];return 'Seed '+(custom!==''&&custom!=null?custom:tmflISCSeed(team));};
+ const row=(team,value,side)=>'<div class="tmfl-isc-result-line"><span class="tmfl-isc-seed">'+seedFor(team,side)+'</span><strong class="tmfl-isc-team">'+esc(team==='__BYE__'?'BYE':(team||'TBD'))+'</strong><strong class="tmfl-isc-score">'+(value??'–')+'</strong></div>';
+ return '<div class="game"><strong>'+esc(label)+'</strong>'+row(a,score.a,'a')+row(b,score.b,'b')+'</div>';
 }
 function tmflISCBracketRounds(){
  const slots=tmflISCData.slots||[];
@@ -1737,11 +1738,11 @@ function tmflISCBracketRounds(){
 function tmflISCSetBracketWidth(value){const width=Math.max(65,Math.min(140,Number(value)||100));document.querySelectorAll('.tmfl-cup-zoom').forEach(el=>el.style.zoom=String(width/100));const label=document.getElementById('tmfl-cup-width-value');if(label)label.textContent=width+'%';}
 function tmflISCBracketHTML(){
  const rounds=tmflISCBracketRounds(),names=['Round of 28','Round of 16','Round of 8','Quarterfinals','Semifinals','Final'];
- const playin='<div class="tmfl-cup-round" style="min-height:0;display:flex;flex-direction:column;gap:14px"><h4>Play-In</h4>'+tmflISCGameCard('PI-1','Game 1 · 29 vs. 34',tmflISCTeamAt(31),tmflISCTeamAt(34))+tmflISCGameCard('PI-2','Game 2 · 30 vs. 33',tmflISCTeamAt(32),tmflISCTeamAt(33))+'</div>';
- const last='<div class="tmfl-cup-round" style="min-height:0;display:flex;flex-direction:column;gap:14px"><h4>Last Chance</h4>'+tmflISCGameCard('LC-1','Game 1 · Seed 29',tmflISCTeamAt(29),tmflISCLoser('PI-1',tmflISCTeamAt(31),tmflISCTeamAt(34)))+tmflISCGameCard('LC-2','Game 2 · Seed 30',tmflISCTeamAt(30),tmflISCLoser('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33)))+'</div>';
- const columns=rounds.map((round,r)=>'<div class="tmfl-cup-round" style="min-height:0;justify-content:space-around;gap:14px"><h4>'+names[r]+'</h4>'+round.map((g,i)=>tmflISCGameCard(g.id,names[r]+' · Game '+(i+1),g.a,g.b)).join('')+'</div>').join('');
+ const playin='<div class="tmfl-cup-round" style="min-height:0;display:flex;flex-direction:column;gap:14px"><h4>Play-In</h4>'+tmflISCGameCard('PI-1','Game 1 · 29 vs. 34',tmflISCTeamAt(31),tmflISCTeamAt(34),'PI1',0)+tmflISCGameCard('PI-2','Game 2 · 30 vs. 33',tmflISCTeamAt(32),tmflISCTeamAt(33),'PI2',0)+'</div>';
+ const last='<div class="tmfl-cup-round" style="min-height:0;display:flex;flex-direction:column;gap:14px"><h4>Last Chance</h4>'+tmflISCGameCard('LC-1','Game 1 · Seed 29',tmflISCTeamAt(29),tmflISCLoser('PI-1',tmflISCTeamAt(31),tmflISCTeamAt(34)),'LC1',0)+tmflISCGameCard('LC-2','Game 2 · Seed 30',tmflISCTeamAt(30),tmflISCLoser('PI-2',tmflISCTeamAt(32),tmflISCTeamAt(33)),'LC2',0)+'</div>';
+ const columns=rounds.map((round,r)=>'<div class="tmfl-cup-round" style="min-height:0;justify-content:space-around;gap:14px"><h4>'+names[r]+'</h4>'+round.map((g,i)=>tmflISCGameCard(g.id,names[r]+' · Game '+(i+1),g.a,g.b,['R28','R16','R8','QF','SF','FINAL'][r],i)).join('')+'</div>').join('');
  const bracket='<label class="tmfl-cup-width-control">Bracket width: <strong id="tmfl-cup-width-value">100%</strong><input type="range" min="65" max="140" value="100" step="5" aria-label="Bracket width" oninput="tmflISCSetBracketWidth(this.value)"></label><div class="tmfl-cup-scroll" style="overflow-x:auto"><div class="tmfl-cup-zoom" style="zoom:1"><div style="display:grid;grid-template-columns:repeat(7,minmax(220px,1fr));gap:22px;align-items:stretch;min-width:1900px"><div style="display:flex;flex-direction:column;gap:24px"><h4 style="text-align:center">Qualification</h4>'+playin+last+'</div>'+columns+'</div></div></div>';
- return '<section class="panel"><h3>TMFL In-Season Cup — Complete Bracket</h3><p>All qualification games and tournament rounds are displayed together from left to right. The two Play-In games sit side by side, followed by the Last-Chance games and every advancing round.</p><p class="muted">'+tmflISCQualifiers().length+' of 32 qualifying teams have clinched a spot. Commissioner-set placements determine the bracket. Teams advance according to the published results.</p><p class="tmfl-isc-legend"><strong>How to read each team line:</strong> Seed on the left is the team’s original tournament seed; the number on the far right is that team’s score in the game. The team name appears in the middle.</p>'+bracket+'</section>';
+ return '<section class="panel"><h3>TMFL In-Season Cup — Complete Bracket</h3><p>All qualification games and tournament rounds are displayed together from left to right. The two Play-In games sit side by side, followed by the Last-Chance games and every advancing round.</p><p class="muted">'+tmflISCQualifiers().length+' of 32 qualifying teams have clinched a spot. Commissioner-set placements determine the bracket. Teams advance according to the published results.</p><p class="tmfl-isc-legend"><strong>How to read each team line:</strong> The seed shown is the seed assigned to that team for that specific game; it can differ from earlier rounds or match another team’s seed. The number on the far right is that team’s score.</p>'+bracket+'</section>';
 }
 function tmflISCView(){
  if(!tmflISCData.published)return '<section class="panel"><h2>TMFL In-Season Cup</h2><p>The official bracket has not been published yet.</p></section>';
