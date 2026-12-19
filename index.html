@@ -1731,7 +1731,12 @@ function tmflISCBracketRounds(){
  let prev=Array.from({length:16},(_,i)=>({id:'R28-'+(i+1),a:slots[i*2]||'',b:slots[i*2+1]||''}));
  const rounds=[prev];
  for(const [key,count] of [['R16',8],['R8',4],['QF',2],['SF',2],['FINAL',1]]){
-  const next=Array.from({length:count},(_,i)=>{const left=prev[i*2],right=prev[i*2+1];return {id:key==='FINAL'?'FINAL':key+'-'+(i+1),a:left?tmflISCWinner(left.id,left.a,left.b):'',b:right?tmflISCWinner(right.id,right.a,right.b):''}});
+  const manual=tmflISCData.roundSlots?.[key];
+  const next=Array.from({length:count},(_,i)=>{
+   if(Array.isArray(manual))return {id:key==='FINAL'?'FINAL':key+'-'+(i+1),a:manual[i*2]||'',b:manual[i*2+1]||''};
+   const left=prev[i*2],right=prev[i*2+1];
+   return {id:key==='FINAL'?'FINAL':key+'-'+(i+1),a:left?tmflISCWinner(left.id,left.a,left.b):'',b:right?tmflISCWinner(right.id,right.a,right.b):''};
+  });
   rounds.push(next);prev=next;
  }return rounds;
 }
