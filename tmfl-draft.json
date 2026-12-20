@@ -278,5 +278,14 @@
     "team": "49ers",
     "player": "Roger Craig",
     "college": "Nebraska"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "20",
+    "overall": "32",
+    "team": "Bengals",
+    "player": "TJ Houshmandzadeh",
+    "college": "Oregon State"
   }
 ]
