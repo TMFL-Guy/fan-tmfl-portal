@@ -269,5 +269,14 @@
     "team": "Giants",
     "player": "Harry Carson",
     "college": "South Carolina State"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "19",
+    "overall": "31",
+    "team": "49ers",
+    "player": "Roger Craig",
+    "college": "Nebraska"
   }
 ]
