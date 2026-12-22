@@ -287,5 +287,23 @@
     "team": "Bengals",
     "player": "TJ Houshmandzadeh",
     "college": "Oregon State"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "21",
+    "overall": "33",
+    "team": "Ravens",
+    "player": "Bart Scott",
+    "college": "Southern Illinois"
+  },
+  {
+    "year": "2026",
+    "round": "4",
+    "roundPick": "22",
+    "overall": "34",
+    "team": "Broncos",
+    "player": "Randy Gradishar",
+    "college": "Ohio State"
   }
 ]
