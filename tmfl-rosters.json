@@ -175,6 +175,12 @@
       "number": "52",
       "school": "Miami",
       "experience": "1"
+    },
+    {
+      "name": "Bart Scott",
+      "number": "57",
+      "school": "Southern Illinois",
+      "experience": "Rookie"
     }
   ],
   "Bengals": [
@@ -419,6 +425,12 @@
       "number": "80",
       "school": "Missouri Southern State",
       "experience": "3"
+    },
+    {
+      "name": "Randy Gradishar",
+      "number": "53",
+      "school": "Ohio State",
+      "experience": "Rookie"
     }
   ],
   "Chiefs": [
