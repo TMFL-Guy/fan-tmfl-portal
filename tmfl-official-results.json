@@ -827,5 +827,11 @@
     "h": 20,
     "ot": true,
     "otCount": 1
+  },
+  "W11G14": {
+    "a": 16,
+    "h": 14,
+    "ot": true,
+    "otCount": 1
   }
 }
