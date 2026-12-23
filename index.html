@@ -713,7 +713,7 @@ function render(){tmflDivisionRecordCache=null;const tmflSignedIn=!!tmflLocalCur
 let tmflScheduleMode='games';
 let tmflTVSlot='TNF';
 const tmflTVSlotNames={TNF:'Thursday Night Battle',FNF:'Friday Night Rivalry',SAT:'Saturday Night Clash',GOTW:'Game of the Week',SNF:'Sunday Night Showdown',MNF:'Monday Night Brawl','Special Edition':'Special Edition'};
-window.tmflSetScheduleMode=mode=>{tmflScheduleMode=mode==='tv'?'tv':'games';tmflSelectedGameId='';render()};
+window.tmflSetScheduleMode=mode=>{tmflScheduleMode=['tv','team'].includes(mode)?mode:'games';tmflSelectedGameId='';render()};
 window.tmflSetTVSlot=slot=>{if(!Object.prototype.hasOwnProperty.call(tmflTVSlotNames,slot))return;tmflTVSlot=slot;tmflSelectedGameId='';render()};
 let tmflCupTVFilter='all';
 const tmflCupTVSlots=['Group GOTW','Cup Semifinal','Cup Final','First Round GOTW','Quarterfinal GOTW','Primetime'];
