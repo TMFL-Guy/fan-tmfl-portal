@@ -1422,10 +1422,12 @@ function finalStandingsView(){
 function tmflPlayoffStatus(team,r){
  const conference=conf(team),division=tmflDivisionOf(team);
  const remainingByTeam=Object.fromEntries(TEAMS.map(t=>[t,0]));
- for(const g of SCHEDULE)if(!officialResult(g)){remainingByTeam[g.away]++;remainingByTeam[g.home]++;}
- const left=remainingByTeam[team]||0;
- const minimum=t=>({w:r[t].w,l:r[t].l+(remainingByTeam[t]||0),ties:r[t].ties});
- const maximum=t=>({w:r[t].w+(remainingByTeam[t]||0),l:r[t].l,ties:r[t].ties});
+ for(const g of SCHEDULE)if(!officialResult(g)){if(Object.hasOwn(remainingByTeam,g.away))remainingByTeam[g.away]++;if(Object.hasOwn(remainingByTeam,g.home))remainingByTeam[g.home]++;}
+ // Keep the status calculation resilient if a published schedule contains an
+ // unexpected team key or a standings record is temporarily incomplete.
+ const teamRecord=t=>r?.[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
+ const minimum=t=>{const x=teamRecord(t);return {w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties}};
+ const maximum=t=>{const x=teamRecord(t);return {w:x.w+(remainingByTeam[t]||0),l:x.l,ties:x.ties}};
  const allDone=t=>(remainingByTeam[t]||0)===0;
  const guaranteedAhead=[],possibleAhead=[];
  for(const rival of TEAMS.filter(t=>conf(t)===conference&&t!==team)){
@@ -1434,7 +1436,7 @@ function tmflPlayoffStatus(team,r){
   let guaranteed=minPct>maxPct;
   let possible=winPct(maximum(rival))>winPct(minimum(team));
   if(minPct===maxPct&&allDone(rival)&&allDone(team)){
-   const order=compare(rival,team,r);
+   const order=compare(rival,team,{...r,[rival]:teamRecord(rival),[team]:teamRecord(team)});
    guaranteed=order<0;possible=order<0;
   }else if(winPct(maximum(rival))===winPct(minimum(team))){
    // An unresolved tie stays possible until every relevant official result is final.
@@ -1460,18 +1462,19 @@ function playoffPictureView(){
     const winners=s[c].slice(0,4), wildcards=s[c].slice(4,7);
     const remaining=rank(eligible.filter(t=>!divisionWinners.has(t)&&!wildcards.includes(t)));
     const positions=[...winners,...wildcards,...remaining].slice(0,13);
-    return `<div class="panel"><h3>${c} Playoff Picture</h3><p class="muted">Seeds 1–4: division leaders • 5–7: wild cards • 8–13: In the Hunt</p><div class="tmfl-fav-scroll"><table><thead><tr><th>Seed</th><th>Team</th><th>Status</th><th style="white-space:nowrap">W-L-T</th><th>Win %</th><th>Div. Record</th><th>Pts.</th><th>PS</th><th>PA</th><th>Diff</th><th>Home</th><th>Away</th><th>Streak</th></tr></thead><tbody>${positions.map((t,i)=>{const status=tmflPlayoffStatus(t,r);const current=i<7?(i<4?(i===0?'Division leader · Bye':'Division leader'):'Wild Card'):'In the Hunt';const label=status.key==='eliminated'||status.key==='clinched'?status.label:current;const x=r[t],d=tmflDivRecord(t),diff=x.ps-x.pa;return `<tr class="${i<7?'seeded':''}"><td>${i+1}</td><td><strong>${esc(t)}</strong></td><td>${label}</td><td style="white-space:nowrap">${recordText(x)}</td><td>${pctText(x)}</td><td>${recordText(d)}</td><td>${x.pts}</td><td>${x.ps}</td><td>${x.pa}</td><td>${diff>0?'+':''}${diff}</td><td>${recordText(x.home)} · ${pctText(x.home)}</td><td>${recordText(x.away)} · ${pctText(x.away)}</td><td>${tmflStreak(x)}</td></tr>`}).join('')}</tbody></table></div></div>`;
+    return `<div class="panel"><h3>${c} Playoff Picture</h3><p class="muted">Seeds 1–4: division leaders • 5–7: wild cards • 8–13: In the Hunt</p><div class="tmfl-fav-scroll"><table><thead><tr><th>Seed</th><th>Team</th><th>Status</th><th style="white-space:nowrap">W-L-T</th><th>Win %</th><th>Div. Record</th><th>Pts.</th><th>PS</th><th>PA</th><th>Diff</th><th>Home</th><th>Away</th><th>Streak</th></tr></thead><tbody>${positions.map((t,i)=>{const status=tmflPlayoffStatus(t,r);const current=i<7?(i<4?(i===0?'Division leader · Bye':'Division leader'):'Wild Card'):'In the Hunt';const label=status.key==='eliminated'||status.key==='clinched'?status.label:current;const x=r[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0},streakCount:0,streakType:''},d=tmflDivRecord(t),diff=x.ps-x.pa;return `<tr class="${i<7?'seeded':''}"><td>${i+1}</td><td><strong>${esc(t)}</strong></td><td>${label}</td><td style="white-space:nowrap">${recordText(x)}</td><td>${pctText(x)}</td><td>${recordText(d)}</td><td>${x.pts}</td><td>${x.ps}</td><td>${x.pa}</td><td>${diff>0?'+':''}${diff}</td><td>${recordText(x.home)} · ${pctText(x.home)}</td><td>${recordText(x.away)} · ${pctText(x.away)}</td><td>${tmflStreak(x)}</td></tr>`}).join('')}</tbody></table></div></div>`;
   };
   return `<h2>Playoff Picture — Seeds 1–13 per Conference</h2><div class="panel"><h3>Playoff Tiebreaker Order</h3><p>1. Winning percentage (ties count as half a win)</p><p>2. TMFL points</p><p>3. Points scored</p><p>4. Points allowed (lower is better)</p><p>5. Point differential</p><p>6. Division record</p><p>7. Home winning percentage</p><p>8. Away winning percentage</p><p class="muted">The table shows each team's current value for every standalone tiebreaker. </p></div><p class="muted">Statuses update from official regular-season results. Clinched means a berth is mathematically secured. Eliminated means both the division-title and wild-card paths are closed; unresolved tiebreakers are treated as still possible.</p><div class="tables">${picture('AFC')}${picture('NFC')}</div>`;
 }
 let tmflPlayoffDivision='AFC East';
 function playoffCentralView(section='all'){
  const r=officialRecords(),divisions=Object.keys(DIVS),chosen=divisions.includes(tmflPlayoffDivision)?tmflPlayoffDivision:divisions[0];
- const record=t=>r[t].w+'-'+r[t].l+'-'+r[t].ties;
+ const teamRecord=t=>r?.[t]||{w:0,l:0,ties:0,pts:0};
+ const record=t=>{const x=teamRecord(t);return x.w+'-'+x.l+'-'+x.ties};
  const remaining=t=>SCHEDULE.filter(g=>(g.away===t||g.home===t)&&!officialResult(g)).length;
  const divisionTeams=DIVS[chosen].slice().sort((a,b)=>compare(a,b,r));
  const divisionRace='<div class="panel"><h3>Division Races</h3><p class="muted">Choose a division to view its four teams, current records, division records, and remaining games.</p><div class="tmfl-tv-main-tabs">'+divisions.map(d=>'<button class="'+(d===chosen?'active':'')+'" onclick="tmflSetPlayoffDivision('+JSON.stringify(d).replace(/"/g,'&quot;')+')">'+esc(d)+'</button>').join('')+'</div><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Record</th><th>Remaining</th><th>Playoff Status</th></tr></thead><tbody>'+divisionTeams.map(t=>{const st=tmflPlayoffStatus(t,r);return '<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t)+'</td><td>'+record(tmflDivRecord(t))+'</td><td>'+remaining(t)+'</td><td>'+esc(st.label)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
- const wildcard=['AFC','NFC'].map(c=>{const divWinners=new Set(divisions.filter(d=>d.startsWith(c)).map(d=>[...DIVS[d]].sort((a,b)=>compare(a,b,r))[0]));const list=TEAMS.filter(t=>conf(t)===c&&!divWinners.has(t)).sort((a,b)=>compare(a,b,r));return '<div class="panel"><h3>'+c+' Wild Card Race</h3><div class="tmfl-fav-scroll"><table><thead><tr><th>Position</th><th>Team</th><th>Record</th><th>Pts</th><th>Remaining</th><th>Status</th></tr></thead><tbody>'+list.map((t,i)=>{const st=tmflPlayoffStatus(t,r);return '<tr><td>'+(i<3?'WC '+(i+1):'In hunt')+'</td><td>'+esc(t)+'</td><td>'+record(t)+'</td><td>'+r[t].pts+'</td><td>'+remaining(t)+'</td><td>'+esc(st.label)+'</td></tr>'}).join('')+'</tbody></table></div></div>'}).join('');
+ const wildcard=['AFC','NFC'].map(c=>{const divWinners=new Set(divisions.filter(d=>d.startsWith(c)).map(d=>[...DIVS[d]].sort((a,b)=>compare(a,b,r))[0]));const list=TEAMS.filter(t=>conf(t)===c&&!divWinners.has(t)).sort((a,b)=>compare(a,b,r));return '<div class="panel"><h3>'+c+' Wild Card Race</h3><div class="tmfl-fav-scroll"><table><thead><tr><th>Position</th><th>Team</th><th>Record</th><th>Pts</th><th>Remaining</th><th>Status</th></tr></thead><tbody>'+list.map((t,i)=>{const st=tmflPlayoffStatus(t,r);return '<tr><td>'+(i<3?'WC '+(i+1):'In hunt')+'</td><td>'+esc(t)+'</td><td>'+record(t)+'</td><td>'+teamRecord(t).pts+'</td><td>'+remaining(t)+'</td><td>'+esc(st.label)+'</td></tr>'}).join('')+'</tbody></table></div></div>'}).join('');
  const scenarios='<div class="panel"><h3>Playoff Scenarios</h3><p class="muted">Mathematical status is calculated from official results and remaining scheduled games. Teams without a clinch or elimination result remain alive; this does not imply they have clinched.</p><div class="tables">'+['AFC','NFC'].map(c=>'<div class="game"><h4>'+c+'</h4>'+TEAMS.filter(t=>conf(t)===c).sort((a,b)=>compare(a,b,r)).map(t=>{const st=tmflPlayoffStatus(t,r);return '<div class="mini-row"><strong>'+esc(t)+'</strong><span>'+esc(st.label)+'</span></div>'}).join('')+'</div>').join('')+'</div></div>';
  const tiebreak='<div class="panel"><h3>TMFL Playoff Tiebreakers</h3><ol><li>Winning percentage (ties count as half a win)</li><li>Division winning percentage</li><li>TMFL points</li><li>Points scored</li><li>Fewest points allowed</li><li>Point differential</li><li>Home winning percentage</li><li>Away winning percentage</li><li>Alphabetical team name</li></ol><p class="muted">Four division winners and three wild cards qualify from each conference. The #1 seed receives a first-round bye.</p></div>';
  const status=playoffFinalsStatus();
