@@ -785,12 +785,16 @@ function tmflGameCenterView(g){
 }
 function tmflRegularScheduleView(){
  const week=tmflScheduleWeek,games=gamesByWeek(week),selected=SCHEDULE.find(g=>g.id===tmflSelectedGameId);
+ const teamList=[...TEAMS].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+ const chosen=window.tmflSelectedScheduleTeam||'49ers';
+ const teamOptions=teamList.map(t=>'<option value="'+esc(t)+'" '+(chosen===t?'selected':'')+'>'+esc(t)+'</option>').join('');
  const options=Array.from({length:18},(_,i)=>'<option value="'+(i+1)+'" '+(week===i+1?'selected':'')+'>Week '+(i+1)+'</option>').join('');
  const tabs='<div class="panel"><h2>TMFL Regular Season Schedule</h2><div class="tmfl-tv-main-tabs"><button class="'+(tmflScheduleMode==='games'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;games&quot;)">Weekly Schedule</button><button class="'+(tmflScheduleMode==='tv'?'active':'')+'" onclick="tmflSetScheduleMode(&quot;tv&quot;)">TV Schedule</button></div></div>';
  const center=selected?tmflGameCenterView(selected):'';
  if(tmflScheduleMode==='tv')return tabs+center+tmflTVScheduleView();
- 
- return tabs+center+'<div class="panel"><p class="muted">Browse every regular-season game and open its Game Center.</p>'+
+ const teamGames=SCHEDULE.filter(g=>g.away===chosen||g.home===chosen).sort((a,b)=>a.week-b.week||a.id.localeCompare(b.id));
+ const teamSchedule='<div class="panel"><h3>Individual Team Schedule</h3><div class="tmfl-schedule-toolbar"><label>Team <select aria-label="Select team schedule" onchange="tmflSetIndividualSchedule(this.value)">'+teamOptions+'</select></label></div><div class="tmfl-schedule-list">'+Array.from({length:18},(_,i)=>{const w=i+1,g=teamGames.find(x=>x.week===w);if(!g)return '<div class="game"><span class="pill">WEEK '+w+'</span><h3>'+esc(chosen)+' — Bye Week</h3><p class="muted">No regular-season game scheduled.</p></div>';const v=officialResult(g);const opponent=g.away===chosen?g.home:g.away;return '<div class="game"><span class="pill">WEEK '+w+'</span><h3>'+esc(g.away)+' @ '+esc(g.home)+'</h3><p class="muted">'+(v?'FINAL · '+esc(g.away)+' '+v.a+' – '+v.h+' '+esc(g.home)+(v.ot?' (OT)':''):'Upcoming · vs. '+esc(opponent))+'</p>'+tmflSpecialGameNotes(g)+'<button onclick="tmflOpenGameCenter(&quot;'+esc(g.id)+'&quot;)">Open Game Center</button></div>';}).join('')+'</div></div>';
+ return tabs+center+teamSchedule+'<div class="panel"><p class="muted">Browse every regular-season game and open its Game Center.</p>'+
  '<div class="tmfl-schedule-toolbar"><button onclick="tmflScheduleSetWeek('+Math.max(1,week-1)+')" '+(week===1?'disabled':'')+'>← Previous</button><label>Week <select aria-label="Select regular season week" onchange="tmflScheduleSetWeek(this.value)">'+options+'</select></label><button onclick="tmflScheduleSetWeek('+Math.min(18,week+1)+')" '+(week===18?'disabled':'')+'>Next →</button></div>'+
  '<p class="muted">'+games.length+' games · '+games.filter(g=>officialResult(g)).length+' official finals</p></div>'+
  '<div class="tmfl-schedule-list">'+games.map(g=>{
@@ -798,6 +802,7 @@ function tmflRegularScheduleView(){
  return '<div class="game"><span class="pill">'+esc(g.slot==='GOTW'?'Game of the Week':g.slot||'Scheduled')+'</span><h3>'+esc(g.away)+' @ '+esc(g.home)+'</h3><p class="muted">'+(v?'FINAL · '+esc(g.away)+' '+v.a+' – '+v.h+' '+esc(g.home)+(v.ot?' (OT)':''):'Upcoming · '+esc(g.id))+'</p>'+tmflSpecialGameNotes(g)+'<button onclick="tmflOpenGameCenter(&quot;'+esc(g.id)+'&quot;)">Open Game Center</button></div>';
  }).join('')+'</div>';
 }
+window.tmflSetIndividualSchedule=team=>{if(!TEAMS.includes(team))return;window.tmflSelectedScheduleTeam=team;render()};
 
 // Dashboard and information pages use official results for facts, never unsubmitted fan picks.
 const officialResult=g=>normalize(g,official[g.id]);
