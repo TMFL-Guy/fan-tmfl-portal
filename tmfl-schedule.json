@@ -1507,9 +1507,9 @@
     "week": 12,
     "away": "Vikings",
     "home": "Commanders",
-    "slot": "TNF",
+    "slot": "Not Aired",
     "official": null,
-    "notes": "No Current Notes"
+    "notes": "Flex Out of TNF"
   },
   {
     "id": "W12G02",
@@ -1561,9 +1561,9 @@
     "week": 12,
     "away": "Browns",
     "home": "Buccaneers",
-    "slot": "Not Aired",
+    "slot": "TNF",
     "official": null,
-    "notes": "No Current Notes"
+    "notes": "Flex Into TNF"
   },
   {
     "id": "W12G08",
