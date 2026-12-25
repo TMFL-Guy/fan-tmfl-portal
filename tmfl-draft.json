@@ -305,5 +305,86 @@
     "team": "Broncos",
     "player": "Randy Gradishar",
     "college": "Ohio State"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "1",
+    "overall": "35",
+    "team": "Ravens",
+    "player": "Kyle Hamilton",
+    "college": "Notre Dame"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "2",
+    "overall": "36",
+    "team": "Seahawks",
+    "player": "Jaxon Smith-Njigba",
+    "college": "Ohio State"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "3",
+    "overall": "37",
+    "team": "Raiders",
+    "player": "Brock Bowers",
+    "college": "Georgia"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "4",
+    "overall": "38",
+    "team": "Bills",
+    "player": "Travis Hunter",
+    "college": "Colorado"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "5",
+    "overall": "39",
+    "team": "Giants",
+    "player": "Jaxson Dart",
+    "college": "Ole Miss"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "6",
+    "overall": "40",
+    "team": "Bears",
+    "player": "Rome Odunze",
+    "college": "Washington"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "7",
+    "overall": "41",
+    "team": "Saints",
+    "player": "Tyler Shough",
+    "college": "Texas Tech"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "8",
+    "overall": "42",
+    "team": "49ers",
+    "player": "Fred Warner",
+    "college": "BYU"
+  },
+  {
+    "year": "2026",
+    "round": "5",
+    "roundPick": "9",
+    "overall": "43",
+    "team": "Texans",
+    "player": "Will Anderson Jr.",
+    "college": "Alabama"
   }
 ]
