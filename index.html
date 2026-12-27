@@ -1557,7 +1557,31 @@ function playoffCentralView(section='all'){
  const divisionTeams=DIVS[chosen].slice().sort((a,b)=>compare(a,b,r));
  const divisionRace='<div class="panel"><h3>Division Races</h3><p class="muted">Choose a division to view its four teams, current records, division records, and remaining games.</p><div class="tmfl-tv-main-tabs">'+divisions.map(d=>'<button class="'+(d===chosen?'active':'')+'" onclick="tmflSetPlayoffDivision('+JSON.stringify(d).replace(/"/g,'&quot;')+')">'+esc(d)+'</button>').join('')+'</div><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Record</th><th>Remaining</th><th>Division Race Status</th></tr></thead><tbody>'+divisionTeams.map((t,i)=>{const elimination=tmflStandingsStatus(t,r),status=elimination.symbol==='d'?'Eliminated from Division Race':i===0?'Holds Division Leader Spot in Playoff Picture':'In the Hunt for Division 1-Seed';return '<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t)+'</td><td>'+recordValue(tmflDivRecord(t))+'</td><td>'+remaining(t)+'</td><td>'+esc(status)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
  const wildcard=['AFC','NFC'].map(c=>{const divWinners=new Set(divisions.filter(d=>d.startsWith(c)).map(d=>[...DIVS[d]].sort((a,b)=>compare(a,b,r))[0]));const list=TEAMS.filter(t=>conf(t)===c&&!divWinners.has(t)).sort((a,b)=>compare(a,b,r));return '<div class="panel"><h3>'+c+' Wild Card Race</h3><div class="tmfl-fav-scroll"><table><thead><tr><th>Position</th><th>Team</th><th>Record</th><th>Pts</th><th>Remaining</th><th>Status</th></tr></thead><tbody>'+list.map((t,i)=>{const st=tmflPlayoffStatus(t,r);return '<tr><td>'+(i<3?'WC '+(i+1):'In hunt')+'</td><td>'+esc(t)+'</td><td>'+record(t)+'</td><td>'+teamRecord(t).pts+'</td><td>'+remaining(t)+'</td><td>'+esc(st.label)+'</td></tr>'}).join('')+'</tbody></table></div></div>'}).join('');
- const scenarios='<div class="panel"><h3>Playoff Scenarios</h3><p class="muted">Mathematical status is calculated from official results and remaining scheduled games. Teams without a clinch or elimination result remain alive; this does not imply they have clinched.</p><div class="tables">'+['AFC','NFC'].map(c=>'<div class="game"><h4>'+c+'</h4>'+TEAMS.filter(t=>conf(t)===c).sort((a,b)=>compare(a,b,r)).map(t=>{const st=tmflPlayoffStatus(t,r);return '<div class="mini-row"><strong>'+esc(t)+'</strong><span>'+esc(st.label)+'</span></div>'}).join('')+'</div>').join('')+'</div></div>';
+ const nextWeek=Math.min(...SCHEDULE.filter(g=>!officialResult(g)).map(g=>Number(g.week)||99));
+ const weekGames=SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)===nextWeek);
+ const laterGames=SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)>nextWeek);
+ const afterWeek=Object.fromEntries(TEAMS.map(t=>[t,0]));
+ for(const g of laterGames){afterWeek[g.away]=(afterWeek[g.away]||0)+1;afterWeek[g.home]=(afterWeek[g.home]||0)+1}
+ const paths=Object.fromEntries(TEAMS.map(t=>[t,{clinched:[],eliminated:[]}])),outcomeCount=Math.pow(2,weekGames.length);
+ for(let mask=0;mask<outcomeCount;mask++){
+  const sim=Object.fromEntries(TEAMS.map(t=>{const x=teamRecord(t);return [t,{...x,home:{...(x.home||{})},away:{...(x.away||{})}}]}));
+  const labels=[];
+  weekGames.forEach((g,i)=>{const awayWins=!!(mask&(1<<i)),winner=awayWins?g.away:g.home;labels.push(winner+' over '+(awayWins?g.home:g.away));if(awayWins){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}});
+  for(const t of TEAMS){
+   const guaranteedAhead=[],possibleAhead=[];
+   for(const rival of TEAMS.filter(x=>conf(x)===conf(t)&&x!==t)){
+    const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(afterWeek[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(afterWeek[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(afterWeek[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(afterWeek[rival]||0),l:rr.l,ties:rr.ties});
+    let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
+    if(rivalMin===teamMax&&(afterWeek[rival]||0)===0&&(afterWeek[t]||0)===0){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}else if(rivalMax===teamMin)possible=true;
+    if(guaranteed)guaranteedAhead.push(rival);if(possible)possibleAhead.push(rival);
+   }
+   const divisionAhead=guaranteedAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t));
+   const type=guaranteedAhead.length>=7&&divisionAhead?'eliminated':possibleAhead.length<7?'clinched':'';
+   if(type)paths[t][type].push(labels.join('; '));
+  }
+ }
+ const pathText=(items,kind)=>items.length?items.slice(0,3).map((p,i)=>'<div class="muted">'+(i+1)+'. '+esc(p)+(items.length>3&&i===2?' (and '+(items.length-3)+' more combinations)':'')+'</div>').join(''):'<span class="muted">'+(kind==='clinched'?'No clinching path this week.':'Cannot be eliminated this week.')+'</span>';
+ const scenarios='<div class="panel"><h3>Next-Week Clinching & Elimination Scenarios'+(weekGames.length?' — Week '+nextWeek:'')+'</h3><p class="muted">These are outcome combinations from the remaining games this week. A clinch means a playoff berth is mathematically secured; elimination means both the division-title and wild-card paths are closed. Up to three qualifying combinations are shown per team.</p><div class="tables">'+['AFC','NFC'].map(c=>'<div class="game"><h4>'+c+'</h4>'+TEAMS.filter(t=>conf(t)===c).sort((a,b)=>compare(a,b,r)).map(t=>{const st=tmflPlayoffStatus(t,r),p=paths[t];return '<div class="panel"><strong>'+esc(t)+' · '+esc(st.label)+'</strong><p><strong>Clinches with:</strong> '+pathText(p.clinched,'clinched')+'</p><p><strong>Eliminated with:</strong> '+pathText(p.eliminated,'eliminated')+'</p></div>'}).join('')+'</div>').join('')+'</div></div>';
  const tiebreak='<div class="panel"><h3>TMFL Playoff Tiebreakers</h3><ol><li>Winning percentage (ties count as half a win)</li><li>Division winning percentage</li><li>TMFL points</li><li>Points scored</li><li>Fewest points allowed</li><li>Point differential</li><li>Home winning percentage</li><li>Away winning percentage</li><li>Alphabetical team name</li></ol><p class="muted">Four division winners and three wild cards qualify from each conference. The #1 seed receives a first-round bye.</p></div>';
  const status=playoffFinalsStatus();
  const bracket='<div class="panel"><h3>Playoff Bracket</h3>'+playoffResultsView().replace('<div class="panel"><h2>Playoff Schedule & Results</h2>','<div class="panel"><h3>Playoff Bracket</h3><p class="muted">The existing official bracket remains locked until all 272 regular-season finals have been entered.</p>')+'</div>';
