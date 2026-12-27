@@ -1335,17 +1335,17 @@ function tmflStandingsStatus(team,r){
  const record=t=>r[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
  const minimum=t=>{const x=record(t);return {w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties};};
  const maximum=t=>{const x=record(t);return {w:x.w+(remainingByTeam[t]||0),l:x.l,ties:x.ties};};
- const canStillCatch=(rival)=>winPct(maximum(rival))>=winPct(minimum(team));
  const guaranteedAhead=(rival)=>winPct(minimum(rival))>winPct(maximum(team));
+ const teamClinchedAheadOf=(rival)=>winPct(minimum(team))>winPct(maximum(rival));
  const divisionRivals=DIVS[div[team]].filter(t=>t!==team);
  const conferenceRivals=TEAMS.filter(t=>conf(t)===conf(team)&&t!==team);
  const allRivals=TEAMS.filter(t=>t!==team);
  const playoffStatus=tmflPlayoffStatus(team,r);
  if(playoffStatus.key==='eliminated')return {symbol:'e',title:'Eliminated from playoff contention'};
  if(divisionRivals.some(guaranteedAhead))return {symbol:'d',title:'Eliminated from winning the division'};
- if(allRivals.every(guaranteedAhead))return {symbol:'*',title:'Clinched home-field advantage'};
- if(conferenceRivals.every(guaranteedAhead))return {symbol:'z',title:'Clinched conference'};
- if(divisionRivals.every(guaranteedAhead))return {symbol:'y',title:'Clinched division'};
+ if(allRivals.every(teamClinchedAheadOf))return {symbol:'*',title:'Clinched home-field advantage'};
+ if(conferenceRivals.every(teamClinchedAheadOf))return {symbol:'z',title:'Clinched conference'};
+ if(divisionRivals.every(teamClinchedAheadOf))return {symbol:'y',title:'Clinched division'};
  if(playoffStatus.key==='clinched')return {symbol:'x',title:'Clinched playoff berth'};
  return {symbol:'',title:''};
 }
