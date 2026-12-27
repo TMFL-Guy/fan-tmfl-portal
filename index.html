@@ -236,8 +236,8 @@ function tmflCommonOpponentRecords(teamA,teamB,officialOnly=false){
  return {common,out};
 }
 const compare=(a,b,r)=>{
- const safe=t=>{const x=r?.[t]||{};return {w:x.w??0,l:x.l??0,ties:x.ties??0,pts:x.pts??0,ps:x.ps??0,pa:x.pa??0,home:x.home||{w:0,l:0,ties:0},away:x.away||{w:0,l:0,ties:0}}};
- const ra=safe(a),rb=safe(b);
+ const ra=r?.[a]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
+ const rb=r?.[b]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
  const base=winPct(rb)-winPct(ra)||rb.pts-ra.pts||rb.ps-ra.ps||ra.pa-rb.pa||(rb.ps-rb.pa)-(ra.ps-ra.pa)||tmflDivPct(b)-tmflDivPct(a)||tmflHomeAwayPct(rb.home)-tmflHomeAwayPct(ra.home)||tmflHomeAwayPct(rb.away)-tmflHomeAwayPct(ra.away);
  if(base)return base;
  const common=tmflCommonOpponentRecords(a,b,true).out;
