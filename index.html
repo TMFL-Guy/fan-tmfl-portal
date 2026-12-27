@@ -1494,6 +1494,17 @@ function playoffClinchingProbabilityView(){
  const r=officialRecords(),future=SCHEDULE.filter(g=>!officialResult(g));
  const teams=[...TEAMS].sort((a,b)=>a.localeCompare(b));
  const record=t=>r[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,played:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
+ const remainingByTeam=Object.fromEntries(teams.map(t=>[t,0]));
+ for(const g of future){remainingByTeam[g.away]=(remainingByTeam[g.away]||0)+1;remainingByTeam[g.home]=(remainingByTeam[g.home]||0)+1}
+ const divisionEliminated=t=>{
+  const x=record(t),teamMax=winPct({w:x.w+(remainingByTeam[t]||0),l:x.l,ties:x.ties});
+  return (DIVS[tmflDivisionOf(t)]||[]).some(rival=>{
+   if(rival===t)return false;
+   const y=record(rival),rivalMin=winPct({w:y.w,l:y.l+(remainingByTeam[rival]||0),ties:y.ties});
+   if(rivalMin>teamMax)return true;
+   return rivalMin===teamMax&&(remainingByTeam[t]||0)===0&&(remainingByTeam[rival]||0)===0&&compare(rival,t,r)<0;
+  });
+ };
  const strength=t=>{const x=record(t),played=Math.max(1,x.played||x.w+x.l+x.ties),rate=(x.w+x.ties*.5)/played,margin=(x.ps-x.pa)/played;return (rate-.5)*55+Math.max(-15,Math.min(15,margin))*.9};
  const probabilities=Object.fromEntries(future.map(g=>{const delta=strength(g.away)-strength(g.home);return [g.id,Math.max(.10,Math.min(.90,(48+delta)/100))]}));
  const tieBreak=(a,b)=>{const x=record(a),y=record(b);return (y.pts-x.pts)||(y.ps-x.ps)||(x.pa-y.pa)||((y.ps-y.pa)-(x.ps-x.pa))||(tmflDivPct(b)-tmflDivPct(a))||(tmflHomeAwayPct(y.home)-tmflHomeAwayPct(x.home))||(tmflHomeAwayPct(y.away)-tmflHomeAwayPct(x.away))||a.localeCompare(b)};
@@ -1512,7 +1523,7 @@ function playoffClinchingProbabilityView(){
   }
  }
  const pct=n=>(100*n/iterations).toFixed(1)+'%';
- return '<h2>Clinching Probability</h2><p class="muted">Estimated chances are simulated from official records, scoring performance, home advantage, and every remaining scheduled matchup. The table is fixed alphabetically and does not reorder by standings. Playoff chances in the final column count only the three wild-card places in each conference, not division-winner berths.</p><div class="panel"><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Clinch Chances</th><th>Playoff Clinch Chances without Division Clinch</th></tr></thead><tbody>'+teams.map(t=>'<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t).w+'-'+record(t).l+'-'+record(t).ties+'</td><td>'+pct(divisionWins[t])+'</td><td>'+pct(wildcardWins[t])+'</td></tr>').join('')+'</tbody></table></div></div>';
+ return '<h2>Clinching Probability</h2><p class="muted">Estimated chances are simulated from official records, scoring performance, home advantage, and every remaining scheduled matchup. The table is fixed alphabetically and does not reorder by standings. Playoff chances in the final column count only the three wild-card places in each conference, not division-winner berths.</p><div class="panel"><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Clinch Chances</th><th>Playoff Clinch Chances without Division Clinch</th></tr></thead><tbody>'+teams.map(t=>'<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t).w+'-'+record(t).l+'-'+record(t).ties+'</td><td>'+(divisionEliminated(t)?'Eliminated':pct(divisionWins[t]))+'</td><td>'+pct(wildcardWins[t])+'</td></tr>').join('')+'</tbody></table></div></div>';
 }
 let tmflPlayoffDivision='AFC East';
 function playoffCentralView(section='all'){
