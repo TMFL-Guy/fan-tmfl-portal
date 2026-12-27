@@ -1326,6 +1326,20 @@ async function tmflLoadStandingsExtras(){
  try{return await tmflStandingsExtrasRequest}finally{tmflStandingsExtrasRequest=null}
 }
 const tmflInitialStandingsExtras=tmflLoadStandingsExtras();
+// Elimination markers use official results only. A team is marked only when
+// another team is already guaranteed to finish with a better win percentage
+// even if that opponent loses every remaining game and this team wins every
+// remaining game. This conservative test avoids premature elimination labels.
+function tmflStandingsElimination(team,r){
+ const remaining=SCHEDULE.filter(g=>(g.away===team||g.home===team)&&!officialResult(g)).length;
+ const bestPossible=r[team].w+r[team].ties*.5+remaining;
+ const guaranteedAhead=t=>r[t].w+r[t].ties*.5>bestPossible;
+ const divisionRivals=DIVS[div[team]].filter(t=>t!==team);
+ const eliminatedFromDivision=divisionRivals.some(guaranteedAhead);
+ const conferenceRivals=TEAMS.filter(t=>conf(t)===conf(team)&&t!==team);
+ const eliminatedFromPlayoffs=conferenceRivals.filter(guaranteedAhead).length>=7;
+ return eliminatedFromPlayoffs?'e':eliminatedFromDivision?'d':'';
+}
 function standingsView(){
  tmflDivisionRecordCache=tmflDivisionRecords();
  const r=officialRecords(), s=seeds(r);
@@ -1339,7 +1353,7 @@ function standingsView(){
  const movement=(t,i,prior)=>{if(!prior)return '—';const delta=prior.get(t)-i;return delta>0?'<span style="color:#65e89a;font-weight:700">▲ '+delta+'</span>':delta<0?'<span style="color:#ff9ca5;font-weight:700">▼ '+Math.abs(delta)+'</span>':'—'};
  const modes=[['division','Divisions'],['conference','Conferences'],['overall','Overall League']];
  const controls=`<div class="row" role="group" aria-label="Standings view">${modes.map(([id,label])=>`<button class="${standingsMode===id?'active':''}" onclick="setStandingsMode('${id}')">${label}</button>`).join('')}</div>`;
- const table=(teams,numbered=false)=>{const prior=previousRanks(teams);return `<p class="muted" style="margin:8px 0">Scroll to view rest of table</p><div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:1320px"><thead><tr><th>#</th><th>Team</th><th>Record</th><th>Win %</th><th>Pts</th><th>PS</th><th>PA</th><th>Diff</th><th>Div. Record</th><th>Home</th><th>Away</th><th>Streak</th><th>Move</th></tr></thead><tbody>${rank(teams).map((t,i)=>`<tr class="${s[conf(t)].includes(t)?'seeded':''}"><td>${i+1}</td><td>${esc(t)}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td><td>${winPct(r[t]).toFixed(3)}</td><td>${r[t].pts}</td><td>${r[t].ps}</td><td>${r[t].pa}</td><td>${r[t].ps-r[t].pa}</td><td>${tmflDivRecord(t).w}-${tmflDivRecord(t).l}-${tmflDivRecord(t).ties}</td><td>${r[t].home.w}-${r[t].home.l}-${r[t].home.ties}</td><td>${r[t].away.w}-${r[t].away.l}-${r[t].away.ties}</td><td>${tmflStreak(r[t])}</td><td>${movement(t,i,prior)}</td></tr>`).join('')}</tbody></table></div>`};
+ const table=(teams,numbered=false)=>{const prior=previousRanks(teams);return `<p class="muted" style="margin:8px 0">Scroll to view rest of table</p><div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:1320px"><thead><tr><th>#</th><th>Team</th><th>Record</th><th>Win %</th><th>Pts</th><th>PS</th><th>PA</th><th>Diff</th><th>Div. Record</th><th>Home</th><th>Away</th><th>Streak</th><th>Move</th></tr></thead><tbody>${rank(teams).map((t,i)=>`<tr class="${s[conf(t)].includes(t)?'seeded':''}"><td>${i+1}</td><td>${esc(t)}${tmflStandingsElimination(t,r)?' <strong title="'+(tmflStandingsElimination(t,r)==='e'?'Eliminated from playoff contention':'Eliminated from winning the division')+'">'+tmflStandingsElimination(t,r)+'</strong>':''}</td><td>${r[t].w}-${r[t].l}-${r[t].ties}</td><td>${winPct(r[t]).toFixed(3)}</td><td>${r[t].pts}</td><td>${r[t].ps}</td><td>${r[t].pa}</td><td>${r[t].ps-r[t].pa}</td><td>${tmflDivRecord(t).w}-${tmflDivRecord(t).l}-${tmflDivRecord(t).ties}</td><td>${r[t].home.w}-${r[t].home.l}-${r[t].home.ties}</td><td>${r[t].away.w}-${r[t].away.l}-${r[t].away.ties}</td><td>${tmflStreak(r[t])}</td><td>${movement(t,i,prior)}</td></tr>`).join('')}</tbody></table></div>`};
  const divisionWinners=new Set([...s.AFC.slice(0,4),...s.NFC.slice(0,4)]);
  let sections;
  if(standingsMode==='division')sections=Object.entries(DIVS).map(([name,ts])=>`<div class="panel"><h3>${name}</h3>${table(ts)}</div>`).join('');
@@ -1349,7 +1363,7 @@ function standingsView(){
  const legendHtml=tmflStandingsLegend.length?'<section class="panel"><h3>Standings Symbol Legend</h3><div class="grid">'+tmflStandingsLegend.map(x=>'<div class="game"><strong>'+esc(x.symbol||'')+' — '+esc(x.meaning||'')+'</strong>'+(x.explanation?'<p class="muted">'+esc(x.explanation)+'</p>':'')+'</div>').join('')+'</div></section>':'';
  const loadingExtras=!tmflStandingsExtrasLoaded?'<p class="muted">Loading commissioner standings notes and symbol legend…</p>':'';
  const notesReminder=tmflStandingsNotes.length?'<div class="panel" style="border:1px solid var(--accent,#a80922);margin:12px 0"><strong>Commissioner notes below</strong><p class="muted" style="margin:6px 0 0">Check the bottom of the standings for commissioner-posted tiebreaker notes and clarifications.</p></div>':'';
- return `<h2>Standings</h2>${notesReminder}<div class="panel">${controls}<p class="muted note">Ranked by winning percentage → division winning percentage → TMFL points → points scored → points allowed → point differential → home winning percentage → away winning percentage → common-opponent winning percentage. Common-opponent records are not shown in this table. Streak is displayed only and is not a tiebreaker. Highlighted teams currently occupy playoff positions. Predictions and official results both affect projections.</p></div><div class="tables">${sections}</div>${loadingExtras}${notesHtml}${legendHtml}`;
+ return `<h2>Standings</h2>${notesReminder}<div class="panel">${controls}<p class="muted note">Ranked by winning percentage → division winning percentage → TMFL points → points scored → points allowed → point differential → home winning percentage → away winning percentage → common-opponent winning percentage. Common-opponent records are not shown in this table. Streak is displayed only and is not a tiebreaker. Highlighted teams currently occupy playoff positions. Predictions and official results both affect projections.</p><p class="muted note"><strong>Key:</strong> <strong>d</strong> — mathematically eliminated from winning the division. <strong>e</strong> — mathematically eliminated from playoff contention.</p></div><div class="tables">${sections}</div>${loadingExtras}${notesHtml}${legendHtml}`;
 }
 // One canonical 32-team prediction, shared by division, conference and league views.
 // Initial order: AFC divisions first, followed by NFC divisions. Division adjustments
