@@ -1572,7 +1572,7 @@ function playoffCentralView(section='all'){
    for(const rival of TEAMS.filter(x=>conf(x)===conf(t)&&x!==t)){
     const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(afterWeek[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(afterWeek[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(afterWeek[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(afterWeek[rival]||0),l:rr.l,ties:rr.ties});
     let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
-    if(rivalMin===teamMax&&(afterWeek[rival]||0)===0&&(afterWeek[t]||0)===0){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}else if(rivalMax===teamMin)possible=true;
+    if(rivalMin===teamMax)possible=true;
     if(guaranteed)guaranteedAhead.push(rival);if(possible)possibleAhead.push(rival);
    }
    const divisionAhead=guaranteedAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t));
