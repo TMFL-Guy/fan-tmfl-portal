@@ -1330,26 +1330,23 @@ const tmflInitialStandingsExtras=tmflLoadStandingsExtras();
 // Clinch labels are conservative: a rival who can still tie the team's
 // current win total is treated as a possible threat.
 function tmflStandingsStatus(team,r){
- const remaining=t=>SCHEDULE.filter(g=>(g.away===t||g.home===t)&&!officialResult(g)).length;
- const current=r[team].w+r[team].ties*.5;
- const maxPossible=t=>r[t].w+r[t].ties*.5+remaining(t);
+ const remainingByTeam=Object.fromEntries(TEAMS.map(t=>[t,0]));
+ for(const g of SCHEDULE)if(!officialResult(g)){if(Object.hasOwn(remainingByTeam,g.away))remainingByTeam[g.away]++;if(Object.hasOwn(remainingByTeam,g.home))remainingByTeam[g.home]++;}
+ const record=t=>r[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
+ const minimum=t=>{const x=record(t);return {w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties};};
+ const maximum=t=>{const x=record(t);return {w:x.w+(remainingByTeam[t]||0),l:x.l,ties:x.ties};};
+ const canStillCatch=(rival)=>winPct(maximum(rival))>=winPct(minimum(team));
+ const guaranteedAhead=(rival)=>winPct(minimum(rival))>winPct(maximum(team));
  const divisionRivals=DIVS[div[team]].filter(t=>t!==team);
  const conferenceRivals=TEAMS.filter(t=>conf(t)===conf(team)&&t!==team);
  const allRivals=TEAMS.filter(t=>t!==team);
- const guaranteedAhead=t=>maxPossible(t)>current+remaining(team);
- const eliminatedFromDivision=divisionRivals.some(guaranteedAhead);
- const eliminatedFromPlayoffs=conferenceRivals.filter(guaranteedAhead).length>=7;
- if(eliminatedFromPlayoffs)return {symbol:'e',title:'Eliminated from playoff contention'};
- if(eliminatedFromDivision)return {symbol:'d',title:'Eliminated from winning the division'};
- const canStillTieOrBeat=t=>maxPossible(t)>=current;
- const clinchedHomeField=allRivals.every(t=>!canStillTieOrBeat(t));
- const clinchedConference=conferenceRivals.every(t=>!canStillTieOrBeat(t));
- const clinchedDivision=divisionRivals.every(t=>!canStillTieOrBeat(t));
- const possibleConferenceFinishers=conferenceRivals.filter(canStillTieOrBeat).length;
- if(clinchedHomeField)return {symbol:'*',title:'Clinched home-field advantage'};
- if(clinchedConference)return {symbol:'z',title:'Clinched conference'};
- if(clinchedDivision)return {symbol:'y',title:'Clinched division'};
- if(possibleConferenceFinishers<=6)return {symbol:'x',title:'Clinched playoff berth'};
+ const playoffStatus=tmflPlayoffStatus(team,r);
+ if(playoffStatus.key==='eliminated')return {symbol:'e',title:'Eliminated from playoff contention'};
+ if(divisionRivals.some(guaranteedAhead))return {symbol:'d',title:'Eliminated from winning the division'};
+ if(allRivals.every(guaranteedAhead))return {symbol:'*',title:'Clinched home-field advantage'};
+ if(conferenceRivals.every(guaranteedAhead))return {symbol:'z',title:'Clinched conference'};
+ if(divisionRivals.every(guaranteedAhead))return {symbol:'y',title:'Clinched division'};
+ if(playoffStatus.key==='clinched')return {symbol:'x',title:'Clinched playoff berth'};
  return {symbol:'',title:''};
 }
 function standingsView(){
