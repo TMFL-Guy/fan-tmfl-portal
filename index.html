@@ -1546,8 +1546,8 @@ function playoffClinchingProbabilityView(){
  const divisionWins=Object.fromEntries(teams.map(t=>[t,0])),wildcardWins=Object.fromEntries(teams.map(t=>[t,0]));
  const projectedEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const projectedDivisionEvents=Object.fromEntries(teams.map(t=>[t,[]]));
- const weekGroups=Object.entries(future.reduce((out,g)=>{(out[g.week]??=[]).push(g);return out},{})).sort((a,b)=>Number(a[0])-Number(b[0]));
  const currentWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0));
+ const weekGroups=Object.entries(future.reduce((out,g)=>{const week=Math.max(Number(g.week)||currentWeek,currentWeek);(out[week]??=[]).push(g);return out},{})).sort((a,b)=>Number(a[0])-Number(b[0]));
  for(let n=0;n<iterations;n++){
   const sim=Object.fromEntries(teams.map(t=>{const x=record(t);return [t,{w:x.w,l:x.l,ties:x.ties}]}));
   const evented=new Set(),divisionEvented=new Set();
@@ -1606,9 +1606,11 @@ function playoffCentralView(section='all'){
  const divisionTeams=DIVS[chosen].slice().sort((a,b)=>compare(a,b,r));
  const divisionRace='<div class="panel"><h3>Division Races</h3><p class="muted">Choose a division to view its four teams, current records, division records, and remaining games.</p><div class="tmfl-tv-main-tabs">'+divisions.map(d=>'<button class="'+(d===chosen?'active':'')+'" onclick="tmflSetPlayoffDivision('+JSON.stringify(d).replace(/"/g,'&quot;')+')">'+esc(d)+'</button>').join('')+'</div><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Record</th><th>Remaining</th><th>Division Race Status</th></tr></thead><tbody>'+divisionTeams.map((t,i)=>{const elimination=tmflStandingsStatus(t,r),status=elimination.symbol==='d'?'Eliminated from Division Race':i===0?'Holds Division Leader Spot in Playoff Picture':'In the Hunt for Division 1-Seed';return '<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t)+'</td><td>'+recordValue(tmflDivRecord(t))+'</td><td>'+remaining(t)+'</td><td>'+esc(status)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
  const wildcard=['AFC','NFC'].map(c=>{const divWinners=new Set(divisions.filter(d=>d.startsWith(c)).map(d=>[...DIVS[d]].sort((a,b)=>compare(a,b,r))[0]));const list=TEAMS.filter(t=>conf(t)===c&&!divWinners.has(t)).sort((a,b)=>compare(a,b,r));return '<div class="panel"><h3>'+c+' Wild Card Race</h3><div class="tmfl-fav-scroll"><table><thead><tr><th>Position</th><th>Team</th><th>Record</th><th>Pts</th><th>Remaining</th><th>Status</th></tr></thead><tbody>'+list.map((t,i)=>{const st=tmflPlayoffStatus(t,r);return '<tr><td>'+(i<3?'WC '+(i+1):'In hunt')+'</td><td>'+esc(t)+'</td><td>'+record(t)+'</td><td>'+teamRecord(t).pts+'</td><td>'+remaining(t)+'</td><td>'+esc(st.label)+'</td></tr>'}).join('')+'</tbody></table></div></div>'}).join('');
- const nextWeek=Math.min(...SCHEDULE.filter(g=>!officialResult(g)).map(g=>Number(g.week)||99));
- const weekGames=SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)===nextWeek);
- const laterGames=SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)>nextWeek);
+ const latestResultWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0));
+ const upcomingUnfinalized=SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)>=latestResultWeek);
+ const nextWeek=upcomingUnfinalized.length?Math.min(...upcomingUnfinalized.map(g=>Number(g.week)||99)):0;
+ const weekGames=nextWeek?SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)===nextWeek):[];
+ const laterGames=SCHEDULE.filter(g=>!officialResult(g)&&Number(g.week)!==nextWeek);
  const afterWeek=Object.fromEntries(TEAMS.map(t=>[t,0]));
  for(const g of laterGames){afterWeek[g.away]=(afterWeek[g.away]||0)+1;afterWeek[g.home]=(afterWeek[g.home]||0)+1}
  const paths=Object.fromEntries(TEAMS.map(t=>[t,{clinched:[],eliminated:[],divisionClinched:[],divisionEliminated:[]}])),outcomeCount=Math.pow(2,weekGames.length);
