@@ -1499,8 +1499,9 @@ function tmflDivisionRaceStatus(team,r){
  return {eliminated,clinched:!canStillCatch};
 }
 function playoffPictureView(){
-  const r=officialRecords(),s=seeds(r);
+  const r=officialRecords();
   tmflDivisionRecordCache=tmflDivisionRecords();
+  const s=seeds(r);
   const rank=(teams)=>[...teams].sort((a,b)=>compare(a,b,r));
   const divisionWinners=new Set([...s.AFC.slice(0,4),...s.NFC.slice(0,4)]);
   const recordText=x=>x.w+'-'+x.l+'-'+x.ties;
@@ -1595,7 +1596,9 @@ function playoffClinchingProbabilityView(){
 }
 let tmflPlayoffDivision='AFC East';
 function playoffCentralView(section='all'){
- const r=officialRecords(),divisions=Object.keys(DIVS),chosen=divisions.includes(tmflPlayoffDivision)?tmflPlayoffDivision:divisions[0],currentSeeds=seeds(r),currentPlayoffTeams=new Set([...currentSeeds.AFC.slice(0,7),...currentSeeds.NFC.slice(0,7)]); tmflDivisionRecordCache=tmflDivisionRecords();
+ const r=officialRecords(),divisions=Object.keys(DIVS);
+ tmflDivisionRecordCache=tmflDivisionRecords();
+ const chosen=divisions.includes(tmflPlayoffDivision)?tmflPlayoffDivision:divisions[0],currentSeeds=seeds(r),currentPlayoffTeams=new Set([...currentSeeds.AFC.slice(0,7),...currentSeeds.NFC.slice(0,7)]);
  const teamRecord=t=>r?.[t]||{w:0,l:0,ties:0,pts:0};
  const record=t=>{const x=teamRecord(t);return x.w+'-'+x.l+'-'+x.ties};
  const recordValue=x=>(x?.w??0)+'-'+(x?.l??0)+'-'+(x?.ties??0);
