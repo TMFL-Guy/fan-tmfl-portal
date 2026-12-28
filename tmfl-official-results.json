@@ -899,5 +899,11 @@
     "h": 13,
     "ot": true,
     "otCount": 1
+  },
+  "W12G06": {
+    "a": 20,
+    "h": 21,
+    "ot": false,
+    "otCount": 0
   }
 }
