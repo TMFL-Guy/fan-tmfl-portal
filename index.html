@@ -1524,15 +1524,7 @@ function playoffClinchingProbabilityView(){
  const record=t=>r[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,played:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
  const remainingByTeam=Object.fromEntries(teams.map(t=>[t,0]));
  for(const g of future){remainingByTeam[g.away]=(remainingByTeam[g.away]||0)+1;remainingByTeam[g.home]=(remainingByTeam[g.home]||0)+1}
- const divisionEliminated=t=>{
-  const x=record(t),teamMax=winPct({w:x.w+(remainingByTeam[t]||0),l:x.l,ties:x.ties});
-  return (DIVS[tmflDivisionOf(t)]||[]).some(rival=>{
-   if(rival===t)return false;
-   const y=record(rival),rivalMin=winPct({w:y.w,l:y.l+(remainingByTeam[rival]||0),ties:y.ties});
-   if(rivalMin>teamMax)return true;
-   return rivalMin===teamMax&&(remainingByTeam[t]||0)===0&&(remainingByTeam[rival]||0)===0&&compare(rival,t,r)<0;
-  });
- };
+ const divisionEliminated=t=>tmflDivisionRaceStatus(t,r).eliminated;
  const divisionClinched=t=>{
   const x=record(t),teamMin=winPct({w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties});
   return (DIVS[tmflDivisionOf(t)]||[]).filter(rival=>rival!==t).every(rival=>{
