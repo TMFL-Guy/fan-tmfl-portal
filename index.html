@@ -1515,7 +1515,9 @@ function playoffPictureView(){
   };
   return `<div class="panel"><h3>Playoff Tiebreaker Order</h3><p>1. Winning percentage (ties count as half a win)</p><p>2. TMFL points</p><p>3. Points scored</p><p>4. Points allowed (lower is better)</p><p>5. Point differential</p><p>6. Division record</p><p>7. Home winning percentage</p><p>8. Away winning percentage</p><p class="muted">The table shows each team's current value for every standalone tiebreaker. </p></div><p class="muted">Statuses update from official regular-season results. Clinched means a berth is mathematically secured. Eliminated means both the division-title and wild-card paths are closed; unresolved tiebreakers are treated as still possible.</p><div class="tables">${picture('AFC')}${picture('NFC')}</div>`;
 }
+let tmflClinchingProbabilityCache=null;
 function playoffClinchingProbabilityView(){
+ if(tmflClinchingProbabilityCache!==null)return tmflClinchingProbabilityCache;
  const r=officialRecords(),future=SCHEDULE.filter(g=>!officialResult(g));
  const teams=[...TEAMS].sort((a,b)=>a.localeCompare(b));
  const record=t=>r[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,played:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
@@ -1548,13 +1550,16 @@ function playoffClinchingProbabilityView(){
  const projectedDivisionEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const currentWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0));
  const weekGroups=Object.entries(future.reduce((out,g)=>{const week=Math.max(Number(g.week)||currentWeek,currentWeek);(out[week]??=[]).push(g);return out},{})).sort((a,b)=>Number(a[0])-Number(b[0]));
+ const initiallyPlayoffEvented=new Set(),initiallyDivisionEvented=new Set();
+ for(const t of teams){
+  const status=tmflPlayoffStatus(t,r);
+  if(status.key==='eliminated'||status.key==='clinched'){projectedEvents[t].push({week:currentWeek,type:status.key==='eliminated'?'e':'c'});initiallyPlayoffEvented.add(t)}
+  if(divisionEliminated(t)){projectedDivisionEvents[t].push({week:currentWeek,type:'e'});initiallyDivisionEvented.add(t)}
+  else if(divisionClinched(t)){projectedDivisionEvents[t].push({week:currentWeek,type:'c'});initiallyDivisionEvented.add(t)}
+ }
  for(let n=0;n<iterations;n++){
   const sim=Object.fromEntries(teams.map(t=>{const x=record(t);return [t,{w:x.w,l:x.l,ties:x.ties}]}));
-  const evented=new Set(),divisionEvented=new Set();
-  for(const t of teams){const status=tmflPlayoffStatus(t,r);if(status.key==='eliminated'||status.key==='clinched'){projectedEvents[t].push({week:currentWeek,type:status.key==='eliminated'?'e':'c'});evented.add(t)}
-   if(divisionEliminated(t)){projectedDivisionEvents[t].push({week:currentWeek,type:'e'});divisionEvented.add(t)}
-   else if(divisionClinched(t)){projectedDivisionEvents[t].push({week:currentWeek,type:'c'});divisionEvented.add(t)}
-  }
+  const evented=new Set(initiallyPlayoffEvented),divisionEvented=new Set(initiallyDivisionEvented);
   for(const [week,games] of weekGroups){
    for(const g of games){const p=probabilities[g.id];if(random()<p){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}}
    const remaining=Object.fromEntries(teams.map(t=>[t,0]));
@@ -1592,7 +1597,7 @@ function playoffClinchingProbabilityView(){
  const pct=n=>n===0||100*n/iterations<0.1?'<0.1%':(100*n/iterations).toFixed(1)+'%';
  const medianEvent=events=>{if(!events.length)return '—';const e=events.filter(x=>x.type==='e').length,c=events.length-e,type=c>=e?'c':'e',weeks=events.filter(x=>x.type===type).map(x=>x.week).sort((a,b)=>a-b),mid=Math.floor(weeks.length/2),week=weeks.length%2?weeks[mid]:Math.round((weeks[mid-1]+weeks[mid])/2);return 'W'+week+' '+type};
  const projectedWeek=t=>medianEvent(projectedEvents[t]),projectedDivisionWeek=t=>medianEvent(projectedDivisionEvents[t]);
- return '<p class="muted">Estimated chances are simulated from official records, scoring performance, home advantage, and every remaining scheduled matchup. The table is fixed alphabetically and does not reorder by standings. Playoff chances in the final column count only the three wild-card places in each conference, not division-winner berths. The two projected-week columns independently estimate when a team first clinches a playoff berth or is eliminated from playoff contention, and when it clinches its division or is eliminated from the division race. Each shows the median week for the more common outcome, marked c or e.</p><div class="panel"><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Clinch Chances</th><th>Playoff Clinch Chances without Division Clinch</th><th>Chances to Clinch Playoffs</th><th>Projected Week of Elimination/Clinch</th><th>Projected Week of Division Elimination/Clinch</th></tr></thead><tbody>'+teams.map(t=>'<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t).w+'-'+record(t).l+'-'+record(t).ties+'</td><td>'+(divisionEliminated(t)?'Eliminated':pct(divisionWins[t]))+'</td><td>'+pct(wildcardWins[t])+'</td><td>'+pct(divisionWins[t]+wildcardWins[t])+'</td><td>'+projectedWeek(t)+'</td><td>'+projectedDivisionWeek(t)+'</td></tr>').join('')+'</tbody></table></div></div>';
+ tmflClinchingProbabilityCache='<p class="muted">Estimated chances are simulated from official records, scoring performance, home advantage, and every remaining scheduled matchup. The table is fixed alphabetically and does not reorder by standings. Playoff chances in the final column count only the three wild-card places in each conference, not division-winner berths. The two projected-week columns independently estimate when a team first clinches a playoff berth or is eliminated from playoff contention, and when it clinches its division or is eliminated from the division race. Each shows the median week for the more common outcome, marked c or e.</p><div class="panel"><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Clinch Chances</th><th>Playoff Clinch Chances without Division Clinch</th><th>Chances to Clinch Playoffs</th><th>Projected Week of Elimination/Clinch</th><th>Projected Week of Division Elimination/Clinch</th></tr></thead><tbody>'+teams.map(t=>'<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t).w+'-'+record(t).l+'-'+record(t).ties+'</td><td>'+(divisionEliminated(t)?'Eliminated':pct(divisionWins[t]))+'</td><td>'+pct(wildcardWins[t])+'</td><td>'+pct(divisionWins[t]+wildcardWins[t])+'</td><td>'+projectedWeek(t)+'</td><td>'+projectedDivisionWeek(t)+'</td></tr>').join('')+'</tbody></table></div></div>';
 }
 let tmflPlayoffDivision='AFC East';
 function playoffCentralView(section='all'){
