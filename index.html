@@ -1596,7 +1596,7 @@ function playoffClinchingProbabilityView(){
    }
   }
  }
- const pct=n=>n===0||100*n/iterations<0.1?'<0.1%':(100*n/iterations).toFixed(1)+'%';
+ const pct=n=>n===0||100*n/iterations<0.1?'<0.1%':n===iterations?'>99.9%':(100*n/iterations).toFixed(1)+'%';
  const medianEvent=events=>{if(!events.length)return '—';const e=events.filter(x=>x.type==='e').length,c=events.length-e,type=c>=e?'c':'e',weeks=events.filter(x=>x.type===type).map(x=>x.week).sort((a,b)=>a-b),mid=Math.floor(weeks.length/2),week=weeks.length%2?weeks[mid]:Math.round((weeks[mid-1]+weeks[mid])/2);return 'W'+week+' '+type};
  const projectedWeek=t=>tmflPlayoffStatus(t,r).key==='eliminated'?'Eliminated':medianEvent(projectedEvents[t]);
  const projectedDivisionWeek=t=>divisionEliminated(t)?'Eliminated':medianEvent(projectedDivisionEvents[t]);
