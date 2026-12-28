@@ -1552,6 +1552,9 @@ function playoffClinchingProbabilityView(){
  };
  const strength=t=>{const x=record(t),played=Math.max(1,x.played||x.w+x.l+x.ties),rate=(x.w+x.ties*.5)/played,margin=(x.ps-x.pa)/played;return (rate-.5)*55+Math.max(-15,Math.min(15,margin))*.9};
  const probabilities=Object.fromEntries(future.map(g=>{const delta=strength(g.away)-strength(g.home);return [g.id,Math.max(.10,Math.min(.90,(48+delta)/100))]}));
+ const conferenceTeams={AFC:teams.filter(t=>conf(t)==='AFC'),NFC:teams.filter(t=>conf(t)==='NFC')};
+ const conferenceRivals=Object.fromEntries(teams.map(t=>[t,conferenceTeams[conf(t)].filter(x=>x!==t)]));
+ const divisionTeams=Object.fromEntries(Object.entries(DIVS).map(([d,list])=>[d,[...list]]));
  const tieBreak=(a,b)=>{const x=record(a),y=record(b);return (y.pts-x.pts)||(y.ps-x.ps)||(x.pa-y.pa)||((y.ps-y.pa)-(x.ps-x.pa))||(tmflDivPct(b)-tmflDivPct(a))||(tmflHomeAwayPct(y.home)-tmflHomeAwayPct(x.home))||(tmflHomeAwayPct(y.away)-tmflHomeAwayPct(x.away))||a.localeCompare(b)};
  const seed=()=>{let x=0x6d2b79f5;return ()=>{x|=0;x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
  const random=seed(),iterations=6000;
@@ -1561,6 +1564,7 @@ function playoffClinchingProbabilityView(){
  const projectedOneSeedEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const currentWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0));
  const weekGroups=Object.entries(future.reduce((out,g)=>{const week=Math.max(Number(g.week)||currentWeek,currentWeek);(out[week]??=[]).push(g);return out},{})).sort((a,b)=>Number(a[0])-Number(b[0]));
+ const remainingByWeek=Object.fromEntries(weekGroups.map(([week])=>{const remaining=Object.fromEntries(teams.map(t=>[t,0]));for(const g of future)if(Number(g.week)>Number(week)){remaining[g.away]++;remaining[g.home]++}return [week,remaining]}));
  const initiallyPlayoffEvented=new Set(),initiallyDivisionEvented=new Set(),initiallyOneSeedEvented=new Set();
  for(const t of teams){
   const status=tmflPlayoffStatus(t,r);
@@ -1575,11 +1579,10 @@ function playoffClinchingProbabilityView(){
   const evented=new Set(initiallyPlayoffEvented),divisionEvented=new Set(initiallyDivisionEvented),oneSeedEvented=new Set(initiallyOneSeedEvented);
   for(const [week,games] of weekGroups){
    for(const g of games){const p=probabilities[g.id];if(random()<p){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}}
-   const remaining=Object.fromEntries(teams.map(t=>[t,0]));
-   for(const g of future){if(Number(g.week)>Number(week)){remaining[g.away]=(remaining[g.away]||0)+1;remaining[g.home]=(remaining[g.home]||0)+1}}
+   const remaining=remainingByWeek[week];
    for(const t of teams){
     const guaranteedAhead=[],possibleAhead=[];
-    for(const rival of teams.filter(x=>conf(x)===conf(t)&&x!==t)){
+    for(const rival of conferenceRivals[t]){
      const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(remaining[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(remaining[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(remaining[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(remaining[rival]||0),l:rr.l,ties:rr.ties});
      let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
      const bothDone=(remaining[rival]||0)===0&&(remaining[t]||0)===0;
@@ -1602,19 +1605,20 @@ function playoffClinchingProbabilityView(){
    }
   }
   const simRank=list=>[...list].sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
-  for(const c of ['AFC','NFC']){const top=simRank(teams.filter(t=>conf(t)===c))[0];oneSeedWins[top]++}
+  for(const c of ['AFC','NFC']){const top=simRank(conferenceTeams[c])[0];oneSeedWins[top]++}
   const winners=new Set();
-  for(const d of Object.keys(DIVS)){
-   const divisionTeams=DIVS[d];
-   const alreadyClinched=divisionTeams.find(t=>tmflDivisionRaceStatus(t,r).clinched);
-   const winner=alreadyClinched||simRank(divisionTeams.filter(t=>!divisionEliminated(t)))[0]||simRank(divisionTeams)[0];
+  for(const d of Object.keys(divisionTeams)){
+   const division=divisionTeams[d];
+   const alreadyClinched=division.find(t=>tmflDivisionRaceStatus(t,r).clinched);
+   const winner=alreadyClinched||simRank(division.filter(t=>!divisionEliminated(t)))[0]||simRank(division)[0];
    winners.add(winner);divisionWins[winner]++;playoffWins[winner]++;
   }
   for(const c of ['AFC','NFC']){
-   const nonWinners=teams.filter(t=>conf(t)===c&&!winners.has(t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
+   const conference=conferenceTeams[c];
+   const nonWinners=conference.filter(t=>!winners.has(t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
    for(const t of nonWinners.slice(0,3))playoffWins[t]++;
-   for(const t of teams.filter(x=>conf(x)===c)){
-    const wildcardContenders=teams.filter(x=>conf(x)===c&&(!winners.has(x)||x===t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
+   for(const t of conference){
+    const wildcardContenders=conference.filter(x=>!winners.has(x)||x===t).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
     if(wildcardContenders.slice(0,3).includes(t))wildcardWins[t]++;
    }
   }
