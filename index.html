@@ -1633,6 +1633,15 @@ function playoffClinchingProbabilityView(){
 }
 let tmflPlayoffDivision='AFC East';
 function playoffCentralView(section='all'){
+ if(section==='clinching'){
+  setTimeout(()=>{
+   const target=document.getElementById('tmfl-clinching-probability-content');
+   if(!target||tab!=='playoff-clinching-probability')return;
+   try{target.innerHTML=playoffClinchingProbabilityView()}
+   catch(error){console.error('Clinching Probability failed to load:',error);target.innerHTML='<p>Unable to load Clinching Probability. Please try opening it again.</p>'}
+  },0);
+  return '<p class="muted">Playoff Central</p><h2>Clinching Probability</h2><div class="panel" id="tmfl-clinching-probability-content"><p class="muted">Loading clinching probabilities…</p></div>';
+ }
  const r=officialRecords(),divisions=Object.keys(DIVS);
  tmflDivisionRecordCache=tmflDivisionRecords();
  const chosen=divisions.includes(tmflPlayoffDivision)?tmflPlayoffDivision:divisions[0],currentSeeds=seeds(r),currentPlayoffTeams=new Set([...currentSeeds.AFC.slice(0,7),...currentSeeds.NFC.slice(0,7)]);
