@@ -1485,6 +1485,19 @@ function tmflPlayoffStatus(team,r){
  if(!divisionStillPossible||possibleAhead.length<7)return {key:'clinched',label:'Clinched Playoff Berth'};
  return {key:'alive',label:'In the Hunt'};
 }
+function tmflDivisionRaceStatus(team,r){
+ const remainingByTeam=Object.fromEntries(TEAMS.map(t=>[t,0]));
+ for(const g of SCHEDULE)if(!officialResult(g)){if(Object.hasOwn(remainingByTeam,g.away))remainingByTeam[g.away]++;if(Object.hasOwn(remainingByTeam,g.home))remainingByTeam[g.home]++;}
+ const record=t=>r?.[t]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
+ const min=t=>{const x=record(t);return winPct({w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties})};
+ const max=t=>{const x=record(t);return winPct({w:x.w+(remainingByTeam[t]||0),l:x.l,ties:x.ties})};
+ const done=t=>(remainingByTeam[t]||0)===0;
+ const rivals=(DIVS[tmflDivisionOf(team)]||[]).filter(t=>t!==team);
+ const better=(a,b)=>compare(a,b,{...r,[a]:record(a),[b]:record(b)})<0;
+ const eliminated=rivals.some(t=>min(t)>max(team)||(min(t)===max(team)&&done(t)&&done(team)&&better(t,team)));
+ const canStillCatch=rivals.some(t=>max(t)>min(team)||(max(t)===min(team)&&(!done(t)||!done(team)||better(t,team))));
+ return {eliminated,clinched:!canStillCatch};
+}
 function playoffPictureView(){
   const r=officialRecords(),s=seeds(r);
   tmflDivisionRecordCache=tmflDivisionRecords();
@@ -1516,6 +1529,14 @@ function playoffClinchingProbabilityView(){
    return rivalMin===teamMax&&(remainingByTeam[t]||0)===0&&(remainingByTeam[rival]||0)===0&&compare(rival,t,r)<0;
   });
  };
+ const divisionClinched=t=>{
+  const x=record(t),teamMin=winPct({w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties});
+  return (DIVS[tmflDivisionOf(t)]||[]).filter(rival=>rival!==t).every(rival=>{
+   const y=record(rival),rivalMax=winPct({w:y.w+(remainingByTeam[rival]||0),l:y.l,ties:y.ties});
+   if(teamMin>rivalMax)return true;
+   return teamMin===rivalMax&&(remainingByTeam[t]||0)===0&&(remainingByTeam[rival]||0)===0&&compare(t,rival,r)<0;
+  });
+ };
  const strength=t=>{const x=record(t),played=Math.max(1,x.played||x.w+x.l+x.ties),rate=(x.w+x.ties*.5)/played,margin=(x.ps-x.pa)/played;return (rate-.5)*55+Math.max(-15,Math.min(15,margin))*.9};
  const probabilities=Object.fromEntries(future.map(g=>{const delta=strength(g.away)-strength(g.home);return [g.id,Math.max(.10,Math.min(.90,(48+delta)/100))]}));
  const tieBreak=(a,b)=>{const x=record(a),y=record(b);return (y.pts-x.pts)||(y.ps-x.ps)||(x.pa-y.pa)||((y.ps-y.pa)-(x.ps-x.pa))||(tmflDivPct(b)-tmflDivPct(a))||(tmflHomeAwayPct(y.home)-tmflHomeAwayPct(x.home))||(tmflHomeAwayPct(y.away)-tmflHomeAwayPct(x.away))||a.localeCompare(b)};
@@ -1525,24 +1546,28 @@ function playoffClinchingProbabilityView(){
  const projectedEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const projectedDivisionEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const weekGroups=Object.entries(future.reduce((out,g)=>{(out[g.week]??=[]).push(g);return out},{})).sort((a,b)=>Number(a[0])-Number(b[0]));
- const completedWeeks=SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0),currentWeek=Math.max(0,...completedWeeks);
+ const currentWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0));
  for(let n=0;n<iterations;n++){
   const sim=Object.fromEntries(teams.map(t=>{const x=record(t);return [t,{w:x.w,l:x.l,ties:x.ties}]}));
   const evented=new Set(),divisionEvented=new Set();
   for(const t of teams){const status=tmflPlayoffStatus(t,r);if(status.key==='eliminated'||status.key==='clinched'){projectedEvents[t].push({week:currentWeek,type:status.key==='eliminated'?'e':'c'});evented.add(t)}
    if(divisionEliminated(t)){projectedDivisionEvents[t].push({week:currentWeek,type:'e'});divisionEvented.add(t)}
-   else {const x=record(t),rivals=(DIVS[tmflDivisionOf(t)]||[]).filter(x=>x!==t),teamMin=winPct({w:x.w,l:x.l+(remainingByTeam[t]||0),ties:x.ties});if(rivals.every(q=>{const y=record(q);return teamMin>winPct({w:y.w+(remainingByTeam[q]||0),l:y.l,ties:y.ties})})){projectedDivisionEvents[t].push({week:currentWeek,type:'c'});divisionEvented.add(t)}}
+   else if(divisionClinched(t)){projectedDivisionEvents[t].push({week:currentWeek,type:'c'});divisionEvented.add(t)}
   }
   for(const [week,games] of weekGroups){
    for(const g of games){const p=probabilities[g.id];if(random()<p){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}}
    const remaining=Object.fromEntries(teams.map(t=>[t,0]));
    for(const g of future){if(Number(g.week)>Number(week)){remaining[g.away]=(remaining[g.away]||0)+1;remaining[g.home]=(remaining[g.home]||0)+1}}
-   for(const t of teams){if(evented.has(t))continue;
+   for(const t of teams){
     const guaranteedAhead=[],possibleAhead=[];
     for(const rival of teams.filter(x=>conf(x)===conf(t)&&x!==t)){
      const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(remaining[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(remaining[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(remaining[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(remaining[rival]||0),l:rr.l,ties:rr.ties});
      let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
-     if(rivalMin===teamMax&&(remaining[rival]||0)===0&&(remaining[t]||0)===0){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}else if(rivalMax===teamMin){possible=true}
+     const bothDone=(remaining[rival]||0)===0&&(remaining[t]||0)===0;
+     if(rivalMin===teamMax||rivalMax===teamMin){
+      if(bothDone){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}
+      else possible=true;
+     }
      if(guaranteed)guaranteedAhead.push(rival);if(possible)possibleAhead.push(rival);
     }
     const divisionGuaranteed=guaranteedAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t));
@@ -1550,6 +1575,7 @@ function playoffClinchingProbabilityView(){
     const divisionType=divisionGuaranteed?'e':!divisionPossible?'c':'';
     if(divisionType&&!divisionEvented.has(t)){projectedDivisionEvents[t].push({week:Number(week),type:divisionType});divisionEvented.add(t)}
     const divisionRivals=guaranteedAhead.filter(x=>tmflDivisionOf(x)===tmflDivisionOf(t)).length;
+    if(evented.has(t))continue;
     const type=guaranteedAhead.length>=7&&divisionRivals>=1?'e':(!divisionPossible||possibleAhead.length<7)?'c':'';
     if(type){projectedEvents[t].push({week:Number(week),type});evented.add(t)}
    }
@@ -1592,7 +1618,11 @@ function playoffCentralView(section='all'){
    for(const rival of TEAMS.filter(x=>conf(x)===conf(t)&&x!==t)){
     const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(afterWeek[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(afterWeek[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(afterWeek[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(afterWeek[rival]||0),l:rr.l,ties:rr.ties});
     let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
-    if(rivalMin===teamMax)possible=true;
+    const bothDone=(afterWeek[rival]||0)===0&&(afterWeek[t]||0)===0;
+    if(rivalMin===teamMax||rivalMax===teamMin){
+     if(bothDone){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}
+     else possible=true;
+    }
     if(guaranteed)guaranteedAhead.push(rival);if(possible)possibleAhead.push(rival);
    }
    const divisionAhead=guaranteedAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t)),divisionPossible=possibleAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t));
@@ -1602,7 +1632,7 @@ function playoffCentralView(section='all'){
   }
  }
  const pathText=(items,kind)=>items.length?items.slice(0,3).map((p,i)=>'<div class="muted">'+(i+1)+'. '+esc(p)+(items.length>3&&i===2?' (and '+(items.length-3)+' more combinations)':'')+'</div>').join(''):'<span class="muted">'+(kind==='clinched'?'No clinching path this week.':'Cannot be eliminated this week.')+'</span>';
- const scenarios='<div class="panel"><h3>Next-Week Playoff-Berth Scenarios'+(weekGames.length?' — Week '+nextWeek:'')+'</h3><p class="muted">These are weekly outcome combinations for securing a playoff berth or being eliminated from playoff contention. Division-title scenarios are listed separately for each team. Up to three qualifying combinations are shown per outcome type.</p><div class="tables">'+['AFC','NFC'].map(c=>'<div class="game"><h4>'+c+'</h4>'+TEAMS.filter(t=>conf(t)===c).sort((a,b)=>compare(a,b,r)).map(t=>{const st=tmflPlayoffStatus(t,r),p=paths[t],already=st.key==='clinched'||st.key==='eliminated';return '<div class="panel"><strong>'+esc(t)+' · '+esc(st.label)+'</strong>'+(already?'<p class="muted">'+(st.key==='clinched'?'Already clinched a playoff berth.':'Already eliminated from playoff contention.')+'</p>':'')+'<p><strong>Playoff berth clinched with:</strong> '+pathText(p.clinched,'clinched')+'</p><p><strong>Playoff elimination with:</strong> '+pathText(p.eliminated,'eliminated')+'</p><p><strong>Division clinched with:</strong> '+pathText(p.divisionClinched,'clinched')+'</p><p><strong>Division elimination with:</strong> '+pathText(p.divisionEliminated,'eliminated')+'</p></div>'}).join('')+'</div>').join('')+'</div></div>';
+ const scenarios='<div class="panel"><h3>Next-Week Playoff-Berth Scenarios'+(weekGames.length?' — Week '+nextWeek:'')+'</h3><p class="muted">These are weekly outcome combinations for securing a playoff berth or being eliminated from playoff contention. Division-title scenarios are listed separately for each team. Up to three qualifying combinations are shown per outcome type.</p><div class="tables">'+['AFC','NFC'].map(c=>'<div class="game"><h4>'+c+'</h4>'+TEAMS.filter(t=>conf(t)===c).sort((a,b)=>compare(a,b,r)).map(t=>{const st=tmflPlayoffStatus(t,r),ds=tmflDivisionRaceStatus(t,r),p=paths[t];return '<div class="panel"><strong>'+esc(t)+' · '+esc(st.label)+'</strong><p><strong>Playoff berth clinched with:</strong> '+(st.key==='clinched'?'Already clinched a playoff berth.':pathText(p.clinched,'clinched'))+'</p><p><strong>Playoff elimination with:</strong> '+(st.key==='eliminated'?'Already eliminated from playoff contention.':pathText(p.eliminated,'eliminated'))+'</p><p><strong>Division clinched with:</strong> '+(ds.clinched?'Already clinched the division.':pathText(p.divisionClinched,'clinched'))+'</p><p><strong>Division elimination with:</strong> '+(ds.eliminated?'Already eliminated from the division race.':pathText(p.divisionEliminated,'eliminated'))+'</p></div>'}).join('')+'</div>').join('')+'</div></div>';
  const tiebreak='<div class="panel"><h3>TMFL Playoff Tiebreakers</h3><ol><li>Winning percentage (ties count as half a win)</li><li>Division winning percentage</li><li>TMFL points</li><li>Points scored</li><li>Fewest points allowed</li><li>Point differential</li><li>Home winning percentage</li><li>Away winning percentage</li><li>Alphabetical team name</li></ol><p class="muted">Four division winners and three wild cards qualify from each conference. The #1 seed receives a first-round bye.</p></div>';
  const status=playoffFinalsStatus();
  const bracket='<div class="panel"><h3>Playoff Bracket</h3>'+playoffResultsView().replace('<div class="panel"><h2>Playoff Schedule & Results</h2>','<div class="panel"><h3>Playoff Bracket</h3><p class="muted">The existing official bracket remains locked until all 272 regular-season finals have been entered.</p>')+'</div>';
