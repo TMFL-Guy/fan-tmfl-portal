@@ -1581,7 +1581,12 @@ function playoffClinchingProbabilityView(){
   }
   const simRank=list=>[...list].sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
   const winners=new Set();
-  for(const d of Object.keys(DIVS)){const winner=simRank(DIVS[d])[0];winners.add(winner);divisionWins[winner]++;playoffWins[winner]++}
+  for(const d of Object.keys(DIVS)){
+   const divisionTeams=DIVS[d];
+   const alreadyClinched=divisionTeams.find(t=>tmflDivisionRaceStatus(t,r).clinched);
+   const winner=alreadyClinched||simRank(divisionTeams.filter(t=>!divisionEliminated(t)))[0]||simRank(divisionTeams)[0];
+   winners.add(winner);divisionWins[winner]++;playoffWins[winner]++;
+  }
   for(const c of ['AFC','NFC']){
    const nonWinners=teams.filter(t=>conf(t)===c&&!winners.has(t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
    for(const t of nonWinners.slice(0,3))playoffWins[t]++;
