@@ -240,8 +240,9 @@ const compare=(a,b,r)=>{
  const rb=r?.[b]||{w:0,l:0,ties:0,pts:0,ps:0,pa:0,home:{w:0,l:0,ties:0},away:{w:0,l:0,ties:0}};
  const base=winPct(rb)-winPct(ra)||rb.pts-ra.pts||rb.ps-ra.ps||ra.pa-rb.pa||(rb.ps-rb.pa)-(ra.ps-ra.pa)||tmflDivPct(b)-tmflDivPct(a)||tmflHomeAwayPct(rb.home)-tmflHomeAwayPct(ra.home)||tmflHomeAwayPct(rb.away)-tmflHomeAwayPct(ra.away);
  if(base)return base;
- const common=tmflCommonOpponentRecords(a,b,true).out;
- return winPct(common[b])-winPct(common[a])||a.localeCompare(b);
+ const common=tmflCommonOpponentRecords(a,b,true)?.out||{};
+ const commonA=common[a]||{w:0,l:0,ties:0},commonB=common[b]||{w:0,l:0,ties:0};
+ return winPct(commonB)-winPct(commonA)||a.localeCompare(b);
 };
 function seeds(r){let o={};for(const c of ['AFC','NFC']){let winners=Object.entries(DIVS).filter(([d])=>d.startsWith(c)).map(([,ts])=>[...ts].sort((a,b)=>compare(a,b,r))[0]).sort((a,b)=>compare(a,b,r));let wc=TEAMS.filter(t=>conf(t)===c&&!winners.includes(t)).sort((a,b)=>compare(a,b,r)).slice(0,3);o[c]=[...winners,...wc]}return o}
 const fmt=v=>v===null?'—':String(v);
