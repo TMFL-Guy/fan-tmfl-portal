@@ -1581,6 +1581,7 @@ function playoffClinchingProbabilityView(){
    for(const g of games){const p=probabilities[g.id];if(random()<p){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}}
    const remaining=remainingByWeek[week];
    for(const t of teams){
+    if(evented.has(t)&&divisionEvented.has(t)&&oneSeedEvented.has(t))continue;
     const guaranteedAhead=[],possibleAhead=[];
     for(const rival of conferenceRivals[t]){
      const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(remaining[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(remaining[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(remaining[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(remaining[rival]||0),l:rr.l,ties:rr.ties});
@@ -1616,10 +1617,12 @@ function playoffClinchingProbabilityView(){
   for(const c of ['AFC','NFC']){
    const conference=conferenceTeams[c];
    const nonWinners=conference.filter(t=>!winners.has(t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
-   for(const t of nonWinners.slice(0,3))playoffWins[t]++;
+   const wildcardCutoff=nonWinners.slice(0,3);
+   for(const t of wildcardCutoff){playoffWins[t]++;wildcardWins[t]++}
    for(const t of conference){
-    const wildcardContenders=conference.filter(x=>!winners.has(x)||x===t).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
-    if(wildcardContenders.slice(0,3).includes(t))wildcardWins[t]++;
+    if(!winners.has(t))continue;
+    const counterfactual=nonWinners.concat(t).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
+    if(counterfactual.indexOf(t)<3)wildcardWins[t]++;
    }
   }
  }
