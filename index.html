@@ -1538,7 +1538,7 @@ function playoffClinchingProbabilityView(){
  const tieBreak=(a,b)=>{const x=record(a),y=record(b);return (y.pts-x.pts)||(y.ps-x.ps)||(x.pa-y.pa)||((y.ps-y.pa)-(x.ps-x.pa))||(tmflDivPct(b)-tmflDivPct(a))||(tmflHomeAwayPct(y.home)-tmflHomeAwayPct(x.home))||(tmflHomeAwayPct(y.away)-tmflHomeAwayPct(x.away))||a.localeCompare(b)};
  const seed=()=>{let x=0x6d2b79f5;return ()=>{x|=0;x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
  const random=seed(),iterations=6000;
- const divisionWins=Object.fromEntries(teams.map(t=>[t,0])),wildcardWins=Object.fromEntries(teams.map(t=>[t,0]));
+ const divisionWins=Object.fromEntries(teams.map(t=>[t,0])),wildcardWins=Object.fromEntries(teams.map(t=>[t,0])),playoffWins=Object.fromEntries(teams.map(t=>[t,0]));
  const projectedEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const projectedDivisionEvents=Object.fromEntries(teams.map(t=>[t,[]]));
  const currentWeek=Math.max(0,...SCHEDULE.filter(g=>officialResult(g)).map(g=>Number(g.week)||0));
@@ -1581,8 +1581,10 @@ function playoffClinchingProbabilityView(){
   }
   const simRank=list=>[...list].sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
   const winners=new Set();
-  for(const d of Object.keys(DIVS)){const winner=simRank(DIVS[d])[0];winners.add(winner);divisionWins[winner]++}
+  for(const d of Object.keys(DIVS)){const winner=simRank(DIVS[d])[0];winners.add(winner);divisionWins[winner]++;playoffWins[winner]++}
   for(const c of ['AFC','NFC']){
+   const nonWinners=teams.filter(t=>conf(t)===c&&!winners.has(t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
+   for(const t of nonWinners.slice(0,3))playoffWins[t]++;
    for(const t of teams.filter(x=>conf(x)===c)){
     const wildcardContenders=teams.filter(x=>conf(x)===c&&(!winners.has(x)||x===t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
     if(wildcardContenders.slice(0,3).includes(t))wildcardWins[t]++;
@@ -1593,7 +1595,7 @@ function playoffClinchingProbabilityView(){
  const medianEvent=events=>{if(!events.length)return '—';const e=events.filter(x=>x.type==='e').length,c=events.length-e,type=c>=e?'c':'e',weeks=events.filter(x=>x.type===type).map(x=>x.week).sort((a,b)=>a-b),mid=Math.floor(weeks.length/2),week=weeks.length%2?weeks[mid]:Math.round((weeks[mid-1]+weeks[mid])/2);return 'W'+week+' '+type};
  const projectedWeek=t=>tmflPlayoffStatus(t,r).key==='eliminated'?'Eliminated':medianEvent(projectedEvents[t]);
  const projectedDivisionWeek=t=>divisionEliminated(t)?'Eliminated':medianEvent(projectedDivisionEvents[t]);
- tmflClinchingProbabilityCache='<p class="muted">Estimated chances are simulated from official records, scoring performance, home advantage, and every remaining scheduled matchup. The table is fixed alphabetically and does not reorder by standings. Playoff chances in the final column count only the three wild-card places in each conference, not division-winner berths. The two projected-week columns independently estimate when a team first clinches a playoff berth or is eliminated from playoff contention, and when it clinches its division or is eliminated from the division race. Each shows the median week for the more common outcome, marked c or e.</p><div class="panel"><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Clinch Chances</th><th>Playoff Clinch Chances without Division Clinch</th><th>Chances to Clinch Playoffs</th><th>Projected Week of Elimination/Clinch</th><th>Projected Week of Division Elimination/Clinch</th></tr></thead><tbody>'+teams.map(t=>'<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t).w+'-'+record(t).l+'-'+record(t).ties+'</td><td>'+(divisionEliminated(t)?'Eliminated':pct(divisionWins[t]))+'</td><td>'+(tmflPlayoffStatus(t,r).key==='eliminated'?'Eliminated':pct(wildcardWins[t]))+'</td><td>'+(tmflPlayoffStatus(t,r).key==='eliminated'?'Eliminated':pct(divisionWins[t]+wildcardWins[t]))+'</td><td>'+projectedWeek(t)+'</td><td>'+projectedDivisionWeek(t)+'</td></tr>').join('')+'</tbody></table></div></div>';
+ tmflClinchingProbabilityCache='<p class="muted">Estimated chances are simulated from official records, scoring performance, home advantage, and every remaining scheduled matchup. The table is fixed alphabetically and does not reorder by standings. Playoff chances in the final column count only the three wild-card places in each conference, not division-winner berths. The two projected-week columns independently estimate when a team first clinches a playoff berth or is eliminated from playoff contention, and when it clinches its division or is eliminated from the division race. Each shows the median week for the more common outcome, marked c or e.</p><div class="panel"><div class="tmfl-fav-scroll"><table><thead><tr><th>Team</th><th>Record</th><th>Division Clinch Chances</th><th>Playoff Clinch Chances without Division Clinch</th><th>Chances to Clinch Playoffs</th><th>Projected Week of Elimination/Clinch</th><th>Projected Week of Division Elimination/Clinch</th></tr></thead><tbody>'+teams.map(t=>'<tr><td><strong>'+esc(t)+'</strong></td><td>'+record(t).w+'-'+record(t).l+'-'+record(t).ties+'</td><td>'+(divisionEliminated(t)?'Eliminated':pct(divisionWins[t]))+'</td><td>'+(tmflPlayoffStatus(t,r).key==='eliminated'?'Eliminated':pct(wildcardWins[t]))+'</td><td>'+(tmflPlayoffStatus(t,r).key==='eliminated'?'Eliminated':pct(playoffWins[t]))+'</td><td>'+projectedWeek(t)+'</td><td>'+projectedDivisionWeek(t)+'</td></tr>').join('')+'</tbody></table></div></div>';
  return tmflClinchingProbabilityCache;
 }
 let tmflPlayoffDivision='AFC East';
