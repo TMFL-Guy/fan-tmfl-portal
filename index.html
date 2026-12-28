@@ -1583,8 +1583,10 @@ function playoffClinchingProbabilityView(){
   const winners=new Set();
   for(const d of Object.keys(DIVS)){const winner=simRank(DIVS[d])[0];winners.add(winner);divisionWins[winner]++}
   for(const c of ['AFC','NFC']){
-   const nonWinners=teams.filter(t=>conf(t)===c&&!winners.has(t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
-   for(const t of nonWinners.slice(0,3))wildcardWins[t]++;
+   for(const t of teams.filter(x=>conf(x)===c)){
+    const wildcardContenders=teams.filter(x=>conf(x)===c&&(!winners.has(x)||x===t)).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
+    if(wildcardContenders.slice(0,3).includes(t))wildcardWins[t]++;
+   }
   }
  }
  const pct=n=>n===0||100*n/iterations<0.1?'<0.1%':(100*n/iterations).toFixed(1)+'%';
