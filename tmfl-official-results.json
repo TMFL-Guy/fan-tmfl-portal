@@ -923,5 +923,11 @@
     "h": 24,
     "ot": false,
     "otCount": 0
+  },
+  "W12G04": {
+    "a": 7,
+    "h": 10,
+    "ot": true,
+    "otCount": 1
   }
 }
