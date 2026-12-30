@@ -711,7 +711,9 @@ function tmflPoolLeaderboardsView(){
 function tmflRenderContent(){tmflDivisionRecordCache=null;const tmflSignedIn=!!tmflLocalCurrentUser();const tmflRestrictedTabs=['notifications','favorite-team','favorite-detail','games','standings-predictor','rivalry-predictor','final-standings','playoffs','brackets','prediction-history','accuracy','weekly-picks','achievements','pool-leaderboards','prediction-pools'];if(!tmflSignedIn&&tmflRestrictedTabs.includes(tab))tab='home';if(tmflSignedIn&&!document.querySelector('nav button[data-tab="'+tab+'"]')&&tab!=='favorite-detail')tab='home';try{sessionStorage.setItem(TMFL_LAST_TAB,tab)}catch{}const tmflNavGroups=[...document.querySelectorAll('nav.categorized-nav > details')];tmflNavGroups.forEach(group=>{group.hidden=!tmflSignedIn&&group.classList.contains('predictions-nav');});document.querySelectorAll('nav button').forEach(b=>{b.hidden=!tmflSignedIn&&tmflRestrictedTabs.includes(b.dataset.tab);b.classList.toggle('active',b.dataset.tab===tab)});const tmflNotifBell=document.getElementById('tmfl-notif-bell');if(tmflNotifBell)tmflNotifBell.hidden=!tmflSignedIn;try{document.getElementById('app').innerHTML=({home:homeView,isc:tmflISCView,"isc-predictor":tmflISCPredictorView,account:()=>{const el=document.createElement("div");el.innerHTML="<section><h2>Fan Account</h2>'+tmflLoadingHTML()+'</section>";accountView().then(html=>{if(tab==="account")document.getElementById("app").innerHTML=html});return el.innerHTML},"regular-draft":()=>{tmflPublishedDraftView("regular").then(html=>{if(tab==="regular-draft")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Regular Draft</h2><p>Loading published draft…</p></section>'},"expansion-draft-central":()=>{tmflPublishedDraftView("expansion").then(html=>{if(tab==="expansion-draft-central")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion Draft</h2><p>Loading published expansion draft…</p></section>'},"welcome-league":()=>{tmflPublishedDraftView("welcome").then(html=>{if(tab==="welcome-league")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Welcome to the League</h2><p>Loading player announcements…</p></section>'},"fan-profile":()=>{tmflFanProfileView().then(html=>{if(tab==='fan-profile')document.getElementById('app').innerHTML=html});return '<section class="panel"><h2>Fan Profile</h2><p>Loading public statistics…</p></section>'},leaderboard:()=>{const el=document.createElement("div");el.innerHTML="<section class='panel'><h2>Fan Leaderboard</h2>'+tmflLoadingHTML()+'</section>";tmflLeaderboardView().then(html=>{if(tab==="leaderboard")document.getElementById("app").innerHTML=html});return el.innerHTML},"prediction-pools":tmflPoolView,"standings-predictor":()=>tmflPoolPage(["division","conference","league"],"division"),"rivalry-predictor":()=>tmflPoolPage(["rivalry"],"rivalry"),"pool-leaderboards":tmflPoolLeaderboardsView,games:gamesView,"prediction-history":predictionHistoryView,"season-records":seasonRecordsView,"regular-schedule":tmflRegularScheduleView,standings:standingsView,"rivalry-standings":rivalryStandingsView,accuracy:accuracyView,recaps:recapsView,tmsn:tmsnView,history:historyView,expansion:tmflExpansionView,"expansion-announcements":tmflExpansionAnnouncementsView,"expansion-graphics":()=>{tmflExpansionGraphicsView().then(html=>{if(tab==="expansion-graphics")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion Announcement Graphics</h2><p>Loading published graphics…</p></section>'},"expansion-league-schedule":()=>{tmflExpansionLeagueView("schedule").then(html=>{if(tab==="expansion-league-schedule")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Schedule</h2><p>Loading published information…</p></section>'},"expansion-league-standings":()=>{tmflExpansionLeagueView("standings").then(html=>{if(tab==="expansion-league-standings")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Standings</h2><p>Loading published information…</p></section>'},"expansion-league-results":()=>{tmflExpansionLeagueView("results").then(html=>{if(tab==="expansion-league-results")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Results</h2><p>Loading published information…</p></section>'},"expansion-league-playoffs":()=>{tmflExpansionLeagueView("playoffs").then(html=>{if(tab==="expansion-league-playoffs")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion League Playoff Seeding &amp; Bracket</h2><p>Loading published information…</p></section>'},"expansion-draft":()=>{tmflExpansionDraftView().then(html=>{if(tab==="expansion-draft")document.getElementById("app").innerHTML=html});return '<section class="panel"><h2>Expansion Draft</h2><p>Loading published expansion draft…</p></section>'},rules:rulesView,"final-standings":finalStandingsView,picture:playoffPictureView,"playoff-central":playoffCentralView,"playoff-scenarios":()=>playoffCentralView("scenarios"),"playoff-picture":()=>playoffCentralView("picture"),"playoff-division-races":()=>playoffCentralView("divisions"),"playoff-clinching-probability":()=>playoffCentralView("clinching"),"playoff-wild-card-race":()=>playoffCentralView("wildcards"),"playoff-tiebreakers":()=>playoffCentralView("tiebreakers"),"playoff-bracket":()=>playoffCentralView("bracket"),playoffs:playoffsView,"playoff-results":playoffResultsView,brackets:bracketsView,"favorite-team":favoriteTeamDashboardView,notifications:()=>{if(!tmflNotificationFeedLoaded)tmflRefreshNotifications();if(!tmflHighlightsLoaded&&!tmflHighlightsRequest)tmflLoadHighlights();return tmflNotificationsView()},"favorite-detail":favoriteTeamDetailView,teams:teamProfilesView,"head-to-head":headToHeadView,"fan-polls":()=>{if(!tmflPollCache.ready){loadTmflPolls()}return fanPollsView()},news:()=>{if(tmflNewsCache===null)loadTmflNews();return newsCenterView()},"ir-suspensions":tmflDisciplineView,"weekly-picks":weeklyPicksView,achievements:achievementsView,awards:weeklyAwardsView,records:leagueRecordsView,archive:seasonArchiveView,hof:()=>{if(!tmflHofLoaded)loadTmflHof();return hallOfFameView()},"gotw-request":gotwRequestView}[tab])()}catch(error){console.error('TMFL dashboard render failed:',error);const app=document.getElementById('app');if(app)app.innerHTML='<section class="panel"><h2>TMFL could not finish loading this view</h2><p>The page shell is running, but this view encountered a script error.</p><p class="muted">'+esc(String(error&&error.message||error))+'</p><button type="button" onclick="location.reload()">Reload Portal</button></section>'}}
 
 function render(){
- const pageX=window.scrollX,pageY=window.scrollY;
+ const scroller=document.scrollingElement||document.documentElement;
+ const pageX=window.scrollX||scroller.scrollLeft||0;
+ const pageY=window.scrollY||scroller.scrollTop||0;
  const saved=[];
  const candidates=[...document.querySelectorAll('body *')].filter(el=>{
   if(el===document.body||el===document.documentElement)return false;
@@ -725,21 +727,23 @@ function render(){
   saved.push({key,index,left:el.scrollLeft,top:el.scrollTop});
  }
  tmflRenderContent();
- requestAnimationFrame(()=>{
-  const matches=new Map();
+ const restore=()=>{
+  const root=document.scrollingElement||document.documentElement;
+  root.scrollTop=pageY;root.scrollLeft=pageX;
+  document.documentElement.scrollTop=pageY;document.body.scrollTop=pageY;
+  window.scrollTo({left:pageX,top:pageY,behavior:'instant'});
+  const groups=new Map();
   for(const el of document.querySelectorAll('body *')){
    const key=el.tagName+'|'+String(el.className||'');
    if(!saved.some(x=>x.key===key))continue;
-   if(!matches.has(key))matches.set(key,[]);
-   matches.get(key).push(el);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(el);
   }
-  for(const item of saved){const el=matches.get(item.key)?.[item.index];if(el){el.scrollLeft=item.left;el.scrollTop=item.top;}}
-  window.scrollTo(pageX,pageY);
- });
+  for(const item of saved){const el=groups.get(item.key)?.[item.index];if(el){el.scrollLeft=item.left;el.scrollTop=item.top;}}
+ };
+ requestAnimationFrame(()=>{restore();requestAnimationFrame(restore);});
+ setTimeout(restore,120);
 }
-
-
-
 /* TMFL Regular Season Schedule and Game Center. Probabilities are illustrative
    pregame estimates based solely on officially published TMFL results. */
 let tmflScheduleMode='games';
@@ -2187,8 +2191,9 @@ async function tmflLoadPublishedResults(){
    if(!Number.isFinite(a)||!Number.isFinite(h)||a<0||h<0)continue;
    valid[id]={a,h,ot:!!result.ot};
   }
+  const changed=JSON.stringify(official)!==JSON.stringify(valid);
   official=valid;
-  render();
+  if(changed)render();
  }catch(error){console.warn('TMFL published results:',error)}
 }
 const tmflInitialResults=tmflLoadPublishedResults();
