@@ -1658,8 +1658,8 @@ async function playoffClinchingProbabilityView(){
    for(const t of wildcardCutoff){playoffWins[t]++;wildcardWins[t]++}
    for(const t of conference){
     if(!winners.has(t))continue;
-    const counterfactual=nonWinners.concat(t).sort((a,b)=>winPct(sim[b])-winPct(sim[a])||tieBreak(a,b));
-    if(counterfactual.indexOf(t)<3)wildcardWins[t]++;
+    let ahead=0;for(const rival of nonWinners)if(simPct[rival]>simPct[t]||(simPct[rival]===simPct[t]&&tieBreak(rival,t)<0))ahead++;
+    if(ahead<3)wildcardWins[t]++;
    }
   }
   if((n+1)%2000===0){
