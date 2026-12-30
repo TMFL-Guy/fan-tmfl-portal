@@ -89,6 +89,15 @@
       "message": "Hello, TMFL Fans! Due to travel conflicts, there will be two league-wide bye weeks beginning on Wednesday, January 13, 2027, lasting until Tuesday, January 26, 2027. Week 15 will begin on Thursday, January 28, 2027. Thank you, TMFL Commissioner",
       "date": "2026-12-26",
       "published": true
+    },
+    {
+      "id": "cms-1798655592747-rn7gvw",
+      "title": "Game Flex",
+      "team": "",
+      "type": "Game Update",
+      "message": "The Dolphins vs. 49ers game has been flexed out of the Monday Night Brawl. No game has been flexed in as a replacement.",
+      "date": "2026-12-30",
+      "published": true
     }
   ]
 }
