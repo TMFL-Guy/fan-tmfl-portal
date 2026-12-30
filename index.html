@@ -1661,7 +1661,7 @@ async function playoffClinchingProbabilityView(){
     if(counterfactual.indexOf(t)<3)wildcardWins[t]++;
    }
   }
-  if((n+1)%1000===0){
+  if((n+1)%2000===0){
    const progress=document.getElementById('tmfl-clinching-progress');
    if(progress)progress.textContent='Calculating clinching probabilities… '+(n+1).toLocaleString()+' / '+iterations.toLocaleString();
    await new Promise(resolve=>setTimeout(resolve,0));
