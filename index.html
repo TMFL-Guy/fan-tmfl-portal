@@ -2012,7 +2012,8 @@ function tmflISCGameCard(id,label,a,b,round,index){
  const score=tmflISCData.scores?.[id]||{};
  const seedFor=(team,side)=>{if(!team||team==='__BYE__')return '—';const slot=index*2+(side==='b'?1:0);const custom=round==='R28'?tmflISCData.slotSeeds?.[slot]:tmflISCData.roundSlotSeeds?.[round]?.[slot];return 'Seed '+(custom!==''&&custom!=null?custom:tmflISCSeed(team));};
  const row=(team,value,side)=>'<div class="tmfl-isc-result-line"><span class="tmfl-isc-seed">'+seedFor(team,side)+'</span><strong class="tmfl-isc-team">'+esc(team==='__BYE__'?'BYE':(team||'TBD'))+'</strong><strong class="tmfl-isc-score">'+(value??'–')+'</strong></div>';
- return '<div class="game"><strong>'+esc(label)+'</strong>'+row(a,score.a,'a')+row(b,score.b,'b')+'</div>';
+ const otLabel=score.ot?(Number(score.otCount)>1?' ('+Number(score.otCount)+' OT)':' (OT)'):'';
+ return '<div class="game"><strong>'+esc(label)+esc(otLabel)+'</strong>'+row(a,score.a,'a')+row(b,score.b,'b')+'</div>';
 }
 function tmflISCBracketRounds(){
  const slots=tmflISCData.slots||[];
