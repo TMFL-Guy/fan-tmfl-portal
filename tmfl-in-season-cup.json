@@ -54,7 +54,8 @@
     },
     "R16-4": {
       "ot": false,
-      "otCount": 0
+      "otCount": 0,
+      "b": null
     },
     "LC-1": {
       "a": 16,
@@ -157,31 +158,31 @@
   ],
   "roundSlots": {
     "R16": [
-      "Giants",
-      "",
-      "",
-      "",
+      "Panthers",
+      "Commanders",
       "Lions",
-      "",
+      "49ers",
+      "Rams",
+      "Bengals",
+      "Chiefs",
+      "Falcons",
+      "Jets",
+      "Colts",
+      "Saints",
+      "Dolphins",
+      "Chargers",
+      "Cardinals",
+      "Raiders",
+      "Ravens"
+    ],
+    "R8": [
       "",
       "",
       "Broncos",
       "",
       "",
       "",
-      "Panthers",
-      "",
-      "",
-      ""
-    ],
-    "R8": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
+      "Giants",
       ""
     ],
     "QF": [
@@ -253,22 +254,22 @@
   ],
   "roundSlotSeeds": {
     "R16": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      3,
+      18,
+      4,
+      17,
+      5,
+      16,
+      6,
+      15,
+      7,
+      14,
+      8,
+      13,
+      9,
+      12,
+      10,
+      11
     ],
     "R8": [
       "",
@@ -314,5 +315,5 @@
     ]
   },
   "published": true,
-  "updatedAt": "2026-12-30T23:52:42.122Z"
+  "updatedAt": "2026-12-31T00:28:54.440Z"
 }
