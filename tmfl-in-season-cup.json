@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "format": "34-qualifiers-32-bracket",
   "assignments": {
     "Bills": 13,
@@ -216,6 +216,12 @@
     "LC2": [
       "Commanders",
       "Vikings"
+    ],
+    "LCR": [
+      "",
+      "",
+      "",
+      ""
     ]
   },
   "slotSeeds": [
@@ -312,6 +318,12 @@
     "LC2": [
       30,
       33
+    ],
+    "LCR": [
+      "",
+      "",
+      "",
+      ""
     ]
   },
   "published": true,
