@@ -181,6 +181,12 @@
       "number": "57",
       "school": "Southern Illinois",
       "experience": "Rookie"
+    },
+    {
+      "name": "Kyle Hamilton",
+      "number": "14",
+      "school": "Notre Dame",
+      "experience": "Rookie"
     }
   ],
   "Bengals": [
@@ -309,6 +315,12 @@
       "number": "80",
       "school": "Miami",
       "experience": "2"
+    },
+    {
+      "name": "Will Anderson Jr.",
+      "number": "51",
+      "school": "Alabama",
+      "experience": "Rookie"
     }
   ],
   "Colts": [
@@ -360,6 +372,12 @@
       "name": "Mark Brunell",
       "number": "8",
       "school": "Washington",
+      "experience": "Rookie"
+    },
+    {
+      "name": "Travis Hunter",
+      "number": "12",
+      "school": "Colorado",
       "experience": "Rookie"
     }
   ],
@@ -539,6 +557,12 @@
       "number": "63",
       "school": "Texas A&M-Kingsville",
       "experience": "Rookie"
+    },
+    {
+      "name": "Brock Bowers",
+      "number": "89",
+      "school": "Georgia",
+      "experience": "Rookie"
     }
   ],
   "Cowboys": [
@@ -614,6 +638,12 @@
       "name": "Harry Carson",
       "number": "53",
       "school": "South Carolina State",
+      "experience": "Rookie"
+    },
+    {
+      "name": "Jaxson Dart",
+      "number": "6",
+      "school": "Ole Miss",
       "experience": "Rookie"
     }
   ],
@@ -722,6 +752,12 @@
       "name": "Mike Ditka",
       "number": "89",
       "school": "Pitt",
+      "experience": "Rookie"
+    },
+    {
+      "name": "Rome Odunze",
+      "number": "15",
+      "school": "Washington",
       "experience": "Rookie"
     }
   ],
@@ -909,6 +945,12 @@
       "number": "9",
       "school": "Purdue",
       "experience": "Rookie"
+    },
+    {
+      "name": "Tyler Shough",
+      "number": "6",
+      "school": "Texas Tech",
+      "experience": "Rookie"
     }
   ],
   "Buccaneers": [
@@ -1043,6 +1085,12 @@
       "number": "33",
       "school": "Nebraska",
       "experience": "Rookie"
+    },
+    {
+      "name": "Fred Warner",
+      "number": "54",
+      "school": "BYU",
+      "experience": "Rookie"
     }
   ],
   "Seahawks": [
@@ -1075,6 +1123,12 @@
       "number": "80",
       "school": "Tulsa",
       "experience": "4"
+    },
+    {
+      "name": "Jaxon Smith-Njigba",
+      "number": "11",
+      "school": "Ohio State",
+      "experience": "Rookie"
     }
   ],
   "Argonauts": [
