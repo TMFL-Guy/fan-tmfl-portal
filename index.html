@@ -1705,30 +1705,33 @@ function playoffCentralView(section='all'){
  const upcomingUnfinalized=SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)>=latestResultWeek);
  const nextWeek=upcomingUnfinalized.length?Math.min(...upcomingUnfinalized.map(g=>Number(g.week)||99)):0;
  const weekGames=nextWeek?SCHEDULE.filter(g=>!officialResult(g)&&(Number(g.week)||0)===nextWeek):[];
- const laterGames=SCHEDULE.filter(g=>!officialResult(g)&&Number(g.week)!==nextWeek);
- const afterWeek=Object.fromEntries(TEAMS.map(t=>[t,0]));
- for(const g of laterGames){afterWeek[g.away]=(afterWeek[g.away]||0)+1;afterWeek[g.home]=(afterWeek[g.home]||0)+1}
- const paths=Object.fromEntries(TEAMS.map(t=>[t,{clinched:[],eliminated:[],divisionClinched:[],divisionEliminated:[]}])),outcomeCount=Math.pow(2,weekGames.length);
- for(let mask=0;mask<outcomeCount;mask++){
-  const sim=Object.fromEntries(TEAMS.map(t=>{const x=teamRecord(t);return [t,{...x,home:{...(x.home||{})},away:{...(x.away||{})}}]}));
-  const labels=[];
-  weekGames.forEach((g,i)=>{const awayWins=!!(mask&(1<<i)),winner=awayWins?g.away:g.home;labels.push(winner+' over '+(awayWins?g.home:g.away));if(awayWins){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}});
-  for(const t of TEAMS){
-   const guaranteedAhead=[],possibleAhead=[];
-   for(const rival of TEAMS.filter(x=>conf(x)===conf(t)&&x!==t)){
-    const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(afterWeek[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(afterWeek[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(afterWeek[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(afterWeek[rival]||0),l:rr.l,ties:rr.ties});
-    let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
-    const bothDone=(afterWeek[rival]||0)===0&&(afterWeek[t]||0)===0;
-    if(rivalMin===teamMax||rivalMax===teamMin){
-     if(bothDone){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}
-     else possible=true;
+ const paths=Object.fromEntries(TEAMS.map(t=>[t,{clinched:[],eliminated:[],divisionClinched:[],divisionEliminated:[]}]));
+ for(const conference of ['AFC','NFC']){
+  const conferenceTeams=TEAMS.filter(t=>conf(t)===conference),conferenceGames=weekGames.filter(g=>conf(g.away)===conference&&conf(g.home)===conference),laterGames=SCHEDULE.filter(g=>!officialResult(g)&&Number(g.week)!==nextWeek&&conf(g.away)===conference&&conf(g.home)===conference);
+  const afterWeek=Object.fromEntries(conferenceTeams.map(t=>[t,0]));
+  for(const g of laterGames){afterWeek[g.away]=(afterWeek[g.away]||0)+1;afterWeek[g.home]=(afterWeek[g.home]||0)+1}
+  const outcomeCount=Math.pow(2,conferenceGames.length);
+  for(let mask=0;mask<outcomeCount;mask++){
+   const sim=Object.fromEntries(conferenceTeams.map(t=>{const x=teamRecord(t);return [t,{...x,home:{...(x.home||{})},away:{...(x.away||{})}}]}));
+   const labels=[];
+   conferenceGames.forEach((g,i)=>{const awayWins=!!(mask&(1<<i)),winner=awayWins?g.away:g.home;labels.push(winner+' over '+(awayWins?g.home:g.away));if(awayWins){sim[g.away].w++;sim[g.home].l++}else{sim[g.home].w++;sim[g.away].l++}});
+   for(const t of conferenceTeams){
+    const guaranteedAhead=[],possibleAhead=[];
+    for(const rival of conferenceTeams.filter(x=>x!==t)){
+     const tr=sim[t],rr=sim[rival],teamMin=winPct({w:tr.w,l:tr.l+(afterWeek[t]||0),ties:tr.ties}),teamMax=winPct({w:tr.w+(afterWeek[t]||0),l:tr.l,ties:tr.ties}),rivalMin=winPct({w:rr.w,l:rr.l+(afterWeek[rival]||0),ties:rr.ties}),rivalMax=winPct({w:rr.w+(afterWeek[rival]||0),l:rr.l,ties:rr.ties});
+     let guaranteed=rivalMin>teamMax,possible=rivalMax>teamMin;
+     const bothDone=(afterWeek[rival]||0)===0&&(afterWeek[t]||0)===0;
+     if(rivalMin===teamMax||rivalMax===teamMin){
+      if(bothDone){const order=compare(rival,t,{...r,[rival]:rr,[t]:tr});guaranteed=order<0;possible=order<0}
+      else possible=true;
+     }
+     if(guaranteed)guaranteedAhead.push(rival);if(possible)possibleAhead.push(rival);
     }
-    if(guaranteed)guaranteedAhead.push(rival);if(possible)possibleAhead.push(rival);
+    const divisionAhead=guaranteedAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t)),divisionPossible=possibleAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t));
+    if(divisionAhead)paths[t].divisionEliminated.push(labels.join('; '));else if(!divisionPossible)paths[t].divisionClinched.push(labels.join('; '));
+    const type=guaranteedAhead.length>=7&&divisionAhead?'eliminated':(!divisionPossible||possibleAhead.length<7)?'clinched':'';
+    if(type)paths[t][type].push(labels.join('; '));
    }
-   const divisionAhead=guaranteedAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t)),divisionPossible=possibleAhead.some(x=>tmflDivisionOf(x)===tmflDivisionOf(t));
-   if(divisionAhead)paths[t].divisionEliminated.push(labels.join('; '));else if(!divisionPossible)paths[t].divisionClinched.push(labels.join('; '));
-   const type=guaranteedAhead.length>=7&&divisionAhead?'eliminated':(!divisionPossible||possibleAhead.length<7)?'clinched':'';
-   if(type)paths[t][type].push(labels.join('; '));
   }
  }
  const pathText=(items,kind)=>items.length?items.slice(0,3).map((p,i)=>'<div class="muted">'+(i+1)+'. '+esc(p)+(items.length>3&&i===2?' (and '+(items.length-3)+' more combinations)':'')+'</div>').join(''):'<span class="muted">'+(kind==='clinched'?'No clinching path this week.':'Cannot be eliminated this week.')+'</span>';
