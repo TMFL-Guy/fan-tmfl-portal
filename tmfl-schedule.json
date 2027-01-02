@@ -1507,7 +1507,7 @@
     "week": 12,
     "away": "Vikings",
     "home": "Commanders",
-    "slot": "Not Aired",
+    "slot": "MNF",
     "official": null,
     "notes": "Flexed out of TNF"
   },
@@ -1685,8 +1685,8 @@
   {
     "id": "W13G08",
     "week": 13,
-    "away": "Jaguars",
-    "home": "Titans",
+    "away": "Titans",
+    "home": "Jaguars",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1705,15 +1705,15 @@
     "week": 13,
     "away": "Steelers",
     "home": "Ravens",
-    "slot": "FNF",
+    "slot": "Not Aired",
     "official": null,
-    "notes": "No Current Notes"
+    "notes": "Flexed Out of FNF"
   },
   {
     "id": "W13G11",
     "week": 13,
-    "away": "Bengals",
-    "home": "Browns",
+    "away": "Browns",
+    "home": "Bengals",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1741,9 +1741,9 @@
     "week": 13,
     "away": "Lions",
     "home": "Packers",
-    "slot": "Not Aired",
+    "slot": "FNF",
     "official": null,
-    "notes": "No Current Notes"
+    "notes": "Flexed into FNF"
   },
   {
     "id": "W13G15",
@@ -1811,8 +1811,8 @@
   {
     "id": "W14G07",
     "week": 14,
-    "away": "Chiefs",
-    "home": "Raiders",
+    "away": "Raiders",
+    "home": "Chiefs",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1820,8 +1820,8 @@
   {
     "id": "W14G08",
     "week": 14,
-    "away": "Dolphins",
-    "home": "Jets",
+    "away": "Jets",
+    "home": "Dolphins",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1829,8 +1829,8 @@
   {
     "id": "W14G09",
     "week": 14,
-    "away": "Cowboys",
-    "home": "Giants",
+    "away": "Giants",
+    "home": "Cowboys",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1847,8 +1847,8 @@
   {
     "id": "W14G11",
     "week": 14,
-    "away": "Falcons",
-    "home": "Saints",
+    "away": "Saints",
+    "home": "Falcons",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1937,8 +1937,8 @@
   {
     "id": "W15G07",
     "week": 15,
-    "away": "Eagles",
-    "home": "Commanders",
+    "away": "Commanders",
+    "home": "Eagles",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1946,8 +1946,8 @@
   {
     "id": "W15G08",
     "week": 15,
-    "away": "Texans",
-    "home": "Jaguars",
+    "away": "Jaguars",
+    "home": "Texans",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1982,8 +1982,8 @@
   {
     "id": "W15G12",
     "week": 15,
-    "away": "Ravens",
-    "home": "Bengals",
+    "away": "Bengals",
+    "home": "Ravens",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -1991,8 +1991,8 @@
   {
     "id": "W15G13",
     "week": 15,
-    "away": "Buccaneers",
-    "home": "Falcons",
+    "away": "Falcons",
+    "home": "Buccaneers",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2000,8 +2000,8 @@
   {
     "id": "W15G14",
     "week": 15,
-    "away": "Panthers",
-    "home": "Saints",
+    "away": "Saints",
+    "home": "Panthers",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2009,8 +2009,8 @@
   {
     "id": "W15G15",
     "week": 15,
-    "away": "Steelers",
-    "home": "Browns",
+    "away": "Browns",
+    "home": "Steelers",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2207,8 +2207,8 @@
   {
     "id": "W17G06",
     "week": 17,
-    "away": "Colts",
-    "home": "Titans",
+    "away": "Titans",
+    "home": "Colts",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2216,8 +2216,8 @@
   {
     "id": "W17G07",
     "week": 17,
-    "away": "Bears",
-    "home": "Lions",
+    "away": "Lions",
+    "home": "Bears",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2225,8 +2225,8 @@
   {
     "id": "W17G08",
     "week": 17,
-    "away": "Broncos",
-    "home": "Chargers",
+    "away": "Chargers",
+    "home": "Broncos",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2297,8 +2297,8 @@
   {
     "id": "W17G16",
     "week": 17,
-    "away": "Packers",
-    "home": "Vikings",
+    "away": "Vikings",
+    "home": "Packers",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2315,8 +2315,8 @@
   {
     "id": "W18G02",
     "week": 18,
-    "away": "Patriots",
-    "home": "Jets",
+    "away": "Jets",
+    "home": "Patriots",
     "slot": "SNF",
     "official": null,
     "notes": "No Current Notes"
@@ -2378,8 +2378,8 @@
   {
     "id": "W18G09",
     "week": 18,
-    "away": "Cardinals",
-    "home": "49ers",
+    "away": "49ers",
+    "home": "Cardinals",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2396,8 +2396,8 @@
   {
     "id": "W18G11",
     "week": 18,
-    "away": "Raiders",
-    "home": "Chargers",
+    "away": "Chargers",
+    "home": "Raiders",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2405,8 +2405,8 @@
   {
     "id": "W18G12",
     "week": 18,
-    "away": "Bears",
-    "home": "Vikings",
+    "away": "Vikings",
+    "home": "Bears",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2414,8 +2414,8 @@
   {
     "id": "W18G13",
     "week": 18,
-    "away": "Cowboys",
-    "home": "Commanders",
+    "away": "Commanders",
+    "home": "Cowboys",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2423,8 +2423,8 @@
   {
     "id": "W18G14",
     "week": 18,
-    "away": "Seahawks",
-    "home": "Rams",
+    "away": "Rams",
+    "home": "Seahawks",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
@@ -2432,8 +2432,8 @@
   {
     "id": "W18G15",
     "week": 18,
-    "away": "Broncos",
-    "home": "Chiefs",
+    "away": "Chiefs",
+    "home": "Broncos",
     "slot": "TNF",
     "official": null,
     "notes": "No Current Notes"
@@ -2441,8 +2441,8 @@
   {
     "id": "W18G16",
     "week": 18,
-    "away": "Texans",
-    "home": "Colts",
+    "away": "Colts",
+    "home": "Texans",
     "slot": "Not Aired",
     "official": null,
     "notes": "No Current Notes"
