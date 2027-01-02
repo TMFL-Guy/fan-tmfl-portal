@@ -929,5 +929,17 @@
     "h": 10,
     "ot": true,
     "otCount": 1
+  },
+  "W13G07": {
+    "a": 17,
+    "h": 20,
+    "ot": true,
+    "otCount": 1
+  },
+  "W13G04": {
+    "a": 14,
+    "h": 13,
+    "ot": false,
+    "otCount": 0
   }
 }
